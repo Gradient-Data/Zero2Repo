@@ -741,6 +741,17 @@ def test_build_that_could_not_read_a_directory_lacks_coverage(tmp_path):
     assert out_lines(r) == [f"./locked/l.txt:{hid} locked"], r.describe()
     assert len(_warnings(r, COVERAGE_WARNING)) == 1, r.describe()
 
+    # Enumeration can succeed while reading one admitted regular file fails.
+    # Coverage must reject that partial build too (FP-07.11). Restore access
+    # before querying, so fallback has a positive result to demonstrate.
+    with make_unreadable(root / "locked/l.txt"):
+        build_index(root)
+    r = tg(["--stats", hid, "."], cwd=root)
+    assert_exit(r, "match")
+    assert read_stats(r)["path"] == "scan", r.describe()
+    assert out_lines(r) == [f"./locked/l.txt:{hid} locked"], r.describe()
+    assert len(_warnings(r, COVERAGE_WARNING)) == 1, r.describe()
+
 
 # F07.T18
 def test_unusable_server_falls_back_with_complete_results(tmp_path):

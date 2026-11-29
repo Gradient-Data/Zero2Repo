@@ -59,7 +59,7 @@ def test_capture_declarations_and_lookup(capture_api):
 
 def test_optional_absence_and_empty_participation(capture_api):
     """F08.T03: skipped, empty and nonempty captures are distinct, without stale spans."""
-    assert_success_cases(capture_api, [
+    cases = [
         capture_case(r"L(?P<part>[ab]+)?R", [
             (b"LaR LR LbbR", [[[0, 3], [1, 2]], [[4, 6], None], [[7, 11], [8, 10]]]),
             (b"LR", [[[0, 2], None]]),
@@ -70,7 +70,18 @@ def test_optional_absence_and_empty_participation(capture_api):
             (b"LR LaaR", [[[0, 2], [1, 1]], [[3, 7], [4, 6]]]),
         ]),
         capture_case(r"(?P<part>a*)", [(b"", [[[0, 0], [0, 0]]])]),
-    ])
+    ]
+    # Pin lookup results to the same independently specified spans, including
+    # participating empty groups and an empty whole match. Reading spans alone
+    # cannot establish what direct indexed/named access returns.
+    for request, expected in cases:
+        for action, rows in zip(list(request["actions"]), list(expected)):
+            lookup = dict(action, op="lookup", indices=[0, 1, 2],
+                          names=["part", "missing"])
+            request["actions"].append(lookup)
+            expected.append([{"by_index": row + [None],
+                              "by_name": [row[1], None]} for row in rows])
+    assert_success_cases(capture_api, cases)
 
 
 def test_adjacent_mandatory_capture_allocation(capture_api):

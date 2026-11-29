@@ -169,8 +169,8 @@ def test_f13_t07(tmp_path):
     # FP-13.05: combining multi-node work with array submission is refused, while
     # the same multi-node calls without array grouping succeed.
     with object_store("s3") as store, batch_stand_in(tmp_path, _s3_environment()) as (service, _):
-        baseline = batch_config("multi", "q-baseline", store.url("scratch-a"),
-                                num_nodes=2, min_array_size=10)
+        # No array grouping configured: "configured array grouping" with multi-node work may itself be refused.
+        baseline = batch_config("multi", "q-baseline", store.url("scratch-a"), num_nodes=2)
         calls = "[remote_area.options(executor='multi')(index, 3, {!r}) for index in (1, 2, 3)]"
         status, value = run_in_client(tmp_path, baseline, calls.format(str(tmp_path / "base")))
         assert status == "RESULT" and [item["area"] for item in value] == [3, 6, 9]

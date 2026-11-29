@@ -11,7 +11,7 @@ from _helpers import isolated_state, save_and_load
 from F01_helpers import SAMPLE_COUNT, assert_close, assert_frequency
 from F02_helpers import assert_parameter_domain, learn_parameter
 from F06_helpers import LearnedNetwork, DependentNetwork, fit_mapping
-from torch.distributions import constraints
+from velnora.distributions import constraints
 
 
 @pytest.fixture(autouse=True)

@@ -5,10 +5,10 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import make_environment, run_command, run_python, write_json, write_text
-from F01_helpers import require_no_runnable_artifact, require_source_error
+from F00_source_support import require_no_runnable_artifact, require_source_error
 from F00_candidate import require_native_program
-from F03_helpers import ConfigurationSession, require_success, native_probe_config
-from F04_helpers import (delivery_source, call_delivered, run_delivered_program,
+from F00_configuration_support import ConfigurationSession, require_success, native_probe_config
+from F00_delivery_support import (delivery_source, call_delivered, run_delivered_program,
                          target_source, consume_translation, require_invocation_error,
                          require_native_failure)
 
@@ -43,7 +43,7 @@ def test_translation_only_delivery(tmp_path):
         require_success(session.command('compile', source, '--language', target,
                                         '--convert-only', '--output', output))
         # Neither the destination nor the source location receives a runnable artifact.
-        require_no_runnable_artifact(root)
+        require_no_runnable_artifact(root, native_only=True)
         if target == 'python':
             result = run_command([sys.executable, output / 'submitted.py'], cwd=output, env=session.env)
             require_success(result)
@@ -54,7 +54,7 @@ def test_translation_only_delivery(tmp_path):
     root.mkdir()
     source = write_text(root, 'submitted.py', 'counter: int = 29\nratio: float = 1.5\nenabled: bool = True\n')
     require_success(session.command('compile', source, '--language', 'c++', '--convert-only'))
-    require_no_runnable_artifact(root)
+    require_no_runnable_artifact(root, native_only=True)
     translated = target_source(root, 'c++')
     assert translated.is_file()
     # Use the published native declarations, rather than matching source text.

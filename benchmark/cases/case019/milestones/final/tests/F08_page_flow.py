@@ -192,15 +192,18 @@ def test_repeated_side_and_chapter_decorations(tmp_path, observer):
 
 
 def test_parts_selection_order_empty_omission_and_insertion(tmp_path, observer):
-    for parts in (['front','empty','contents','tail'], ['tail','contents','empty','front'],
-                  ['contents','tail']):
+    # Reuse the existing part arrangements to check each insertion position.
+    for position, parts in enumerate((['front','empty','contents','tail'],
+                                      ['tail','contents','empty','front'],
+                                      ['contents','tail'])):
         snap = flow_snapshot(tmp_path / ('parts'+''.join(parts)),[Paragraph('Main')],observer,
             parts=parts,part_options={
                 'front':dict(flowables=[Paragraph('Front')]),
                 'tail':dict(flowables=[Paragraph('Tailfirst'),Paragraph('Taillast')]),
-                'empty':dict(drop_if_empty=True)}, inserts=[('tail','Inserted',1)])
+                'empty':dict(drop_if_empty=True)}, inserts=[('tail','Inserted',position)])
         texts = {'front':['Front'],'contents':['Main'],
-                 'tail':['Tailfirst','Inserted','Taillast'],'empty':[]}
+                 'tail':['Tailfirst','Taillast'],'empty':[]}
+        texts['tail'].insert(position, 'Inserted')
         expected = [word for part in parts for word in texts[part]]
         assert pdf_plain_text(snap).split() == expected
         assert len(snap['pages']) == len(parts)-('empty' in parts)

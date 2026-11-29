@@ -542,12 +542,13 @@ def test_conditional_configuration(tmp_path):
                 ('Match localnetwork 192.0.2.0/24', 'node-one', False),
                 ('Match !localnetwork 127.0.0.0/8', 'node-one', False),
                 ('Match canonical', 'node-one', False),
-                ('Match final', 'node-one', True),
             ]
             for condition, host, matches in conditions:
                 path = config_file(tmp_path, base + condition + '\nRemoteCommand selected\nMatch all\nRemoteCommand unselected\n')
                 result = await configured_report(path, host=host)
                 assert result['command'] == ('selected' if matches else 'unselected'), condition
+            path = config_file(tmp_path, base + 'Match final\nRemoteCommand selected\n')
+            assert (await configured_report(path, host='node-one'))['command'] == 'selected'
             path = config_file(tmp_path, base + 'RemoteCommand earlier\nMatch final\nRemoteCommand later\nSetEnv FINAL=applied\n')
             result = await configured_report(path)
             assert result['command'] == 'earlier'
@@ -791,12 +792,11 @@ def test_canonical_conditions_and_reverse_server_configuration(tmp_path):
     async def scenario():
         observations = []
         async with config_listener() as (listener, _):
-            for enabled, expected in [('yes', 'canonical-block'), ('no', 'ordinary-block')]:
+            for enabled, expected in [('yes', {'CANONICAL': 'applied'}), ('no', {})]:
                 path = config_file(tmp_path, f'Port {listener.get_port()}\n'
                     f'CanonicalizeHostname {enabled}\nCanonicalDomains example\n'
-                    'CanonicalizeFallbackLocal no\nMatch canonical\nRemoteCommand canonical-block\n'
-                    'Match all\nRemoteCommand ordinary-block\n')
-                assert (await configured_report(path, host='node'))['command'] == expected
+                    'CanonicalizeFallbackLocal no\nMatch canonical\nSetEnv CANONICAL=applied\n')
+                assert (await configured_report(path, host='node'))['environment'] == expected
         key, _ = certificate_identity()
         for threshold in (0, 1):
             for host_pattern, alias_pattern, follows in [('*', '*', True),

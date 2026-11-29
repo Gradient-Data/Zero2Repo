@@ -28,8 +28,12 @@ RST_BODY = '''Headingmarker
 Bodymarker Plainmarker *Emphasismarker* **Strongmarker** ``Codemarker``.
 
 * Bulletmarker
+* Bulletsecond
+* Bulletthird
 
 1. Orderedmarker
+2. Orderedsecond
+3. Orderedthird
 
 Quoteintro
 
@@ -181,8 +185,12 @@ def test_commonmark_blocks_inline_images_and_links(tmp_path, observer):
 Bodymarker Plainmarker *Emphasismarker* **Strongmarker** `Codemarker`.
 
 - Bulletmarker
+- Bulletsecond
+- Bulletthird
 
 1. Orderedmarker
+2. Orderedsecond
+3. Orderedthird
 
 > Quotemarker
 
@@ -261,10 +269,11 @@ def test_utf8_parsing_independent_of_template_and_styles(tmp_path, observer):
             snap = observe_pdf(destination.with_suffix('.pdf'), env=observer)
             assert_source_words(snap, 'Café naïve résumé', 'Bodymarker', 'Publicationtitle')
             title, body = token_box(snap, 'Publicationtitle'), token_box(snap, 'Bodymarker')
-            if template is Article:
-                assert title['page'] == body['page']
-            else:
-                assert title['page'] < body['page']
+            if reader is ReStructuredTextReader:
+                if template is Article:
+                    assert title['page'] == body['page']
+                else:
+                    assert title['page'] < body['page']
             assert_token_style(snap, 'Bodymarker', size=13, color=0xff0000 if index == 0 else 0x0000ff)
 
 

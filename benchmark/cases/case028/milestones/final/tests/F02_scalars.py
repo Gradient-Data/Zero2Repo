@@ -77,6 +77,9 @@ def test_constants_precision_enumeration_and_refusal(f02_compare, f01_driver):
     for good, bad, type_name, expected in [
         ("const x = uint8(255); x", "const x = uint8(256)", "uint8", 255),
         ("const x int8 = -128; var result = x; result", "const x int8 = -129", "int8", -128),
+        # Floating constants also have a representability limit, on both sides.
+        ("const x = float32(1.5); x", "const x = float32(1e50)", "float32", 1.5),
+        ("const x float32 = -1.5; x", "const x float32 = -1e50", "float32", -1.5),
         ("21 / 3", "21 / 0", "int", 7),
     ]:
         records, _ = f01_driver([

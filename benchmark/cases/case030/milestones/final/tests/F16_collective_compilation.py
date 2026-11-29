@@ -47,9 +47,9 @@ def test_nonzero_root_and_root_only_function_delivery(tmp_path):
         else:
             for x, y in ((comm.rank + 2, 3 * comm.rank - 4),
                          (-5 - comm.rank, comm.rank + 7)):
-                assert function(x, y) == x * x - 3 * y + 7
+                assert function(x, y) == x * x - 3 * y + 7 + root_input.OFFSET
 
     # Fresh jobs and folders keep both arms identical except for delivery mode.
     for root_only in (False, True):
         collective_observation(tmp_path / str(root_only), ROOT_SOURCE, OTHER_SOURCE,
-                               check, root_only=root_only)
+                               check, root_only=root_only, partitioned=True)

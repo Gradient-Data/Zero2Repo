@@ -124,7 +124,8 @@ def test_f19_t05():
             with pytest.raises(ValueError):
                 read_array(call_public(seeded, **dict(kwargs, **{field: bad})))
     assert np.isfinite(read_array(call_public(laplacian.eigenfunctions, x, [2.2, 3.1], [2, 3]))).all()
-    for ell, m in [([2.2], [2, 3]), ([2.2, 3.1], [2])]:
+    # Lengths that mismatch the two input axes under every reading (no one-entry broadcast case).
+    for ell, m in [([2.2, 3.1, 2.8], [2, 3]), ([2.2, 3.1], [2, 3, 4])]:
         with pytest.raises(ValueError):
             read_array(call_public(laplacian.eigenfunctions, x, ell, m))
     cosines, sines = call_public(laplacian.eigenfunctions_periodic, x[:, 0], 1.3, 4)

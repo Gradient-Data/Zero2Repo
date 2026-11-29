@@ -1,4 +1,4 @@
-# feature: F03
+# feature: F00
 """Compiler configuration observations through the public command line."""
 import copy
 import re
@@ -76,7 +76,8 @@ def native_probe_config(session, exported, value):
 #error The configured macro is required
 #endif
 void f03_emit(int);
-static void __attribute__((constructor)) f03_initialize(void) { f03_emit(F03_VALUE); }
+int f03_identity(int);
+static void __attribute__((constructor)) f03_initialize(void) { f03_emit(f03_identity(F03_VALUE)); }
 ''')
     library_source = write_text(native, 'probe.c', '''
 #include <stdio.h>
@@ -91,6 +92,16 @@ void f03_emit(int value) {
     require_success(run_command([compiler, '-c', '-fPIC', library_source, '-o', obj], cwd=native))
     archive = native / 'libprobe.a'
     require_success(run_command(['ar', 'rcs', archive, obj], cwd=native))
+    # The header also needs a second library, available only through
+    # the configured link name and search directory. Neither setting may be
+    # accepted and then ignored; dependencies remain independently necessary.
+    linked_source = write_text(native, 'linked.c',
+                               'int f03_identity(int value) { return value; }\n')
+    linked_obj = native / 'linked.o'
+    require_success(run_command([compiler, '-c', '-fPIC', linked_source,
+                                 '-o', linked_obj], cwd=native))
+    require_success(run_command(['ar', 'rcs', native / 'liblinkedprobe.a',
+                                 linked_obj], cwd=native))
     # A caller-provided compiler driver delegates every build to the real GNU
     # toolchain; the required macro makes its selection observable in the build.
     driver = write_text(native, 'compiler-driver',
@@ -101,6 +112,10 @@ void f03_emit(int value) {
     config['c']['general_flags'] += ['-include', header.name, f'-DF03_VALUE={value}']
     config['c']['include'] = [str(native)]
     config['c']['dependencies'] = [str(archive)]
+    # Added to the exported family libraries: the configuration names what is linked, and a
+    # product runtime that needs a family library (e.g. the math library) keeps it.
+    config['c']['libs'] = [*config['c'].get('libs', []), 'linkedprobe']
+    config['c']['libdir'] = [*config['c'].get('libdir', []), str(native)]
     path = write_json(session.root, f'custom_{value}.json', config)
     return path
 

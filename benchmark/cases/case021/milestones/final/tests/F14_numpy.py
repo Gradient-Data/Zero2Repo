@@ -175,5 +175,5 @@ np.testing.assert_array_equal(subject.valid(np.array([-4., 1.5, 8.])), [-11., 0.
                 return values[0]
         '''))
         rejected = translate_source(project, path)
-        assert rejected.returncode != 0
+        assert rejected.returncode == 1
         assert source_diagnostics(rejected, path), rejected.text('stderr')

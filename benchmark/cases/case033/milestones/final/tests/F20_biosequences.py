@@ -12,7 +12,7 @@ from velnora.contrib.mue.statearrangers import Profile
 from _helpers import invoke, isolated_state
 from F01_helpers import assert_close
 from F16_helpers import epidemic_cpu_threads
-from F20_helpers import (fasta_sequences, hmm_enumeration, alignment_probability,
+from F20_helpers import (monte_carlo_evaluation, fasta_sequences, hmm_enumeration, alignment_probability,
     sequence_trace, sequence_draws, normal_site, profile_components,
     fixed_evaluation, predictive_sequence_score)
 
@@ -93,21 +93,23 @@ def test_f20_t04(epidemic_cpu_threads):
             train = BiosequenceDataset(['AB', 'AAB', 'B'], alphabet='AB')
             test = BiosequenceDataset(['BA', 'BBB'], alphabet='AB', max_length=3)
             model = ProfileHMM(2, 2) if kind == 'profile' else FactorMuE(3, 2, 2, latent_seq_length=2, inverse_temp_prior=1., z_prior_distribution=kind)
-            result, expected = fixed_evaluation(model, train, test)
-            assert len(result) == 4
-            assert_close(torch.as_tensor(result[0]), expected[0].sum())
-            assert_close(torch.as_tensor(result[1]), expected[1].sum())
+            assert len(invoke(model.evaluate, train, test).value) == 4
+            monte_carlo_evaluation(model, train, test)
 
 
 def test_f20_t05(epidemic_cpu_threads):
     for kind in ('profile', 'Normal', 'Laplace'):
         with isolated_state(seed=205, dtype=torch.float64):
-            train = BiosequenceDataset(['A', 'ABB', 'BA'], alphabet='AB', max_length=5)
-            test = BiosequenceDataset(['BBBB', 'AB'], alphabet='AB', max_length=5)
+            # Equal recorded lengths within a dataset (shorter than the padded length): the perplexity of one
+            # evaluate call then follows from that call's own summed evidence, whatever draws it used.
+            train = BiosequenceDataset(['AB', 'BA', 'BB'], alphabet='AB', max_length=5)
+            test = BiosequenceDataset(['BBB', 'ABA'], alphabet='AB', max_length=5)
             model = ProfileHMM(2, 2) if kind == 'profile' else FactorMuE(5, 2, 2, latent_seq_length=2, inverse_temp_prior=1., z_prior_distribution=kind)
-            result, expected = fixed_evaluation(model, train, test)
-            for actual, evidence, ds in zip(result[2:], expected, (train, test)):
-                assert_close(torch.as_tensor(actual), np.exp(np.mean(-evidence/ds.L_data.numpy())))
+            for _ in range(3):
+                result = [float(v) for v in invoke(model.evaluate, train, test).value]
+                for evidence, actual, ds in ((result[0], result[2], train), (result[1], result[3], test)):
+                    count, length = len(ds.L_data), float(ds.L_data[0])
+                    assert_close(torch.as_tensor(actual), np.exp(-evidence/(count*length)))
 
 
 def test_f20_t06(epidemic_cpu_threads):

@@ -1,11 +1,11 @@
-# feature: F11
+# feature: F00
 """Numerical array observations and independent statistical checks."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from F00_oracle import host_numpy as np
-from F01_helpers import translate_and_observe
-from F02_helpers import python_namespace
+from F00_source_support import translate_and_observe
+from F00_scalar_support import python_namespace
 
 
 def require_array_result(actual, expected, *, exact=False, order=None):
@@ -74,6 +74,18 @@ def require_independent_pairs(a, low, high, *, discrete=False):
     A stratified or arithmetic sequence that is uniform only marginally fails.
     """
     pairs = a[:a.size // 2 * 2].reshape(-1, 2)
+    require_pair_distribution(pairs, low, high, discrete=discrete)
+
+
+def require_pair_distribution(pairs, low, high, *, discrete=False):
+    """Joint CDF for independent pairs, including pairs from separate calls.
+
+    The same Hoeffding bound applies to independent coordinate pairs drawn
+    across calls. At most 81 boundaries per probe, with a .04 margin and
+    8192 pairs, give false rejection below 1e-9 per probe.
+    """
+    pairs = np.asarray(pairs)
+    assert pairs.ndim == 2 and pairs.shape[1] == 2
     assert pairs.shape[0] >= 8192
     if discrete:
         edges = [(edge, (edge-low+1)/(high-low)) for edge in range(low, high - 1)]

@@ -82,12 +82,32 @@ def test_tree_reasons_shared_dependencies_and_cycles(tmp_path):
              'tree-left': ['tree-shared'], 'tree-right': ['tree-shared'],
              'tree-shared': ['tree-end'], 'tree-end': [],
              'cycle-a': ['cycle-b'], 'cycle-b': ['cycle-a']}
-    wheels = [factory.create(n, dependencies=[d + '==1.0' for d in deps])[1]
+    majors = {name: i + 1 for i, name in enumerate(graph)}
+    versions = {name: str(major) + '.2' for name, major in majors.items()}
+    requirements = {name: f'>={major}.2,<{major + 1}' for name, major in majors.items()}
+    wheels = [factory.create(n, versions[n],
+              dependencies=[d + requirements[d] for d in deps])[1]
               for n, deps in graph.items()]
     env = project_environment(tmp_path / 'env')
     with distribution_index(tmp_path / 'index', wheels) as url:
-        path = dependency_project(tmp_path / 'project', url, standard=['tree-root==1.0'])
+        path = dependency_project(tmp_path / 'project', url, standard=['tree-root==' + versions['tree-root']])
         dependency_lock(path, env)
+        def observed_tree(*arguments):
+            constraints = []
+            report = inspection_tree(succeeded(project_cli(path, env, *arguments)).stdout,
+                                     constraints=constraints)
+            assert constraints
+            for ancestry, constraint in constraints:
+                name = ancestry[-1]
+                major = majors[name]
+                if len(ancestry) == 1:
+                    equivalent_constraint(constraint, [versions[name]],
+                                          [f'{major}.1', f'{major}.3'])
+                else:
+                    equivalent_constraint(constraint, [versions[name], f'{major}.9'],
+                                          [f'{major}.1', str(major + 1)])
+            return report
+
         expected = Counter({(p, cycle): 1 for p, cycle in [
             (('tree-root',), False),
             (('tree-root', 'tree-left'), False),
@@ -99,12 +119,12 @@ def test_tree_reasons_shared_dependencies_and_cycles(tmp_path):
             (('tree-root', 'cycle-a'), False),
             (('tree-root', 'cycle-a', 'cycle-b'), False),
             (('tree-root', 'cycle-a', 'cycle-b', 'cycle-a'), True)]})
-        assert inspection_tree(succeeded(project_cli(path, env, 'show', '--tree')).stdout) == expected
-        assert inspection_tree(succeeded(project_cli(path, env, 'show', 'tree-root', '--tree')).stdout) == expected
+        assert observed_tree('show', '--tree') == expected
+        assert observed_tree('show', 'tree-root', '--tree') == expected
         reasons = inspection_rows(path, env, '--why')
         assert set(reasons['tree-shared']['required_by']) == {'tree-left', 'tree-right'}
         assert set(reasons['tree-end']['required_by']) == {'tree-shared'}
-        why = inspection_tree(succeeded(project_cli(path, env, 'show', 'tree-shared', '--tree', '--why')).stdout)
+        why = observed_tree('show', 'tree-shared', '--tree', '--why')
         assert why == Counter({(p, False): 1 for p in [
             ('tree-left',), ('tree-left', 'tree-shared'), ('tree-left', 'tree-shared', 'tree-end'),
             ('tree-right',), ('tree-right', 'tree-shared'), ('tree-right', 'tree-shared', 'tree-end')]})

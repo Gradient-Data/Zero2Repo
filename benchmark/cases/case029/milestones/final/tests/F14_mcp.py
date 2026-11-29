@@ -116,11 +116,20 @@ async def test_f14_t04(tmp_path):
         assert {ctx["selected"] for _, ctx, _ in seen} == {"inspect", "erase"}
     left, right = LocalCatalog(tmp_path / "left", name="left"), LocalCatalog(tmp_path / "right", name="right")
     async with left.client() as a, right.client() as b:
+        # The qualified spelling is the product's: read it from the offered tools, then require six
+        # distinct names, each naming exactly one (server, tool) pair.
+        probe = RecordingModel("Probe.")
+        await run_agent(Agent(name="MCP application", model=probe, mcp_servers=[a, b],
+                              mcp_config={"include_server_in_tool_names": True}))
+        names = {t.name for t in probe.requests[0]["tools"]}
+        assert len(names) == 6, names
+        qualified = {(s, t): [n for n in names if s in n and t in n]
+                     for s in ("left", "right") for t in ("write", "inspect", "erase")}
+        assert all(len(found) == 1 for found in qualified.values()), qualified
         for owner in ("left", "right"):
-            _, model = await mcp_turn([a, b], name=f"mcp_{owner}__write", value=owner,
+            _, model = await mcp_turn([a, b], name=qualified[(owner, "write")][0], value=owner,
                                      config={"include_server_in_tool_names": True})
-            assert {t.name for t in model.requests[0]["tools"]} == {
-                f"mcp_{s}__{t}" for s in ("left", "right") for t in ("write", "inspect", "erase")}
+            assert {t.name for t in model.requests[0]["tools"]} == names
             assert json.loads(tool_outputs(model.requests[1])["remote"][0]["text"]) == {
                 "server": owner, "tool": "write", "reversed": owner[::-1]}
     for peer in (left, right):
@@ -146,14 +155,16 @@ async def test_f14_t05(tmp_path):
             _, model = await mcp_turn([server])
         output = tool_outputs(model.requests[1])["remote"]
         if prefer and structured and not is_error:
-            assert json.loads(output) == structured
+            # The structured content is carried as text: a string, or input_text blocks holding it.
+            text = output if isinstance(output, str) else "".join(
+                part["text"] for part in output if part.get("type") == "input_text")
+            assert json.loads(text) == structured
         else:
             assert output[0] == {"type": "input_text", "text": "Remote text."}
             assert output[1] == {"type": "input_image", "image_url": f"data:image/png;base64,{png}"}
-            embedded = json.loads(output[2]["text"])
-            assert embedded["type"] == "resource"
-            assert embedded["resource"]["text"] == "Embedded body."
-            assert embedded["resource"]["uri"] == "memo://embedded"
+            # Other content kinds are conveyed as a textual representation of the returned content.
+            assert output[2]["type"] == "input_text"
+            assert "Embedded body." in output[2]["text"] and "memo://embedded" in output[2]["text"]
 
 
 @pytest.mark.asyncio
@@ -186,8 +197,10 @@ async def test_f14_t06(tmp_path):
             if kind == "input":
                 assert json.loads(data.context.tool_arguments) == {"value": value}
             else:
-                assert data.output["type"] == "text"
-                assert json.loads(data.output["text"]) == {
+                # The reviewed output's container form is the product's; its text is the server's result.
+                parts = data.output if isinstance(data.output, list) else [data.output]
+                texts = [part["text"] if isinstance(part, dict) else getattr(part, "text", part) for part in parts]
+                assert json.loads(texts[0]) == {
                     "server": "catalog", "tool": "write", "reversed": value[::-1]}
             seen.append(data)
             if action == "allow":
@@ -252,7 +265,7 @@ async def test_f14_t08(tmp_path):
         assert len(good.records(good.starts)) == 1
         failing.settings["enabled"] = True
         failing.save()
-        assert set(await invoke(manager.reconnect)) == {a, b}
+        assert set(await invoke(manager.reconnect, failed_only=True)) == {a, b}
         assert manager.failed_servers == [] and manager.errors == {}
         assert len(good.records(good.starts)) == 1
         assert len(failing.records(failing.starts)) == 1
@@ -262,6 +275,12 @@ async def test_f14_t08(tmp_path):
         for server, catalog in ((a, good), (b, failing)):
             _, model = await mcp_turn([server], value="reconnected")
             assert json.loads(tool_outputs(model.requests[1])["remote"][0]["text"])["server"] == catalog.settings["name"]
+    async with MCPServerManager(servers=[good.client()], strict=True) as healthy:
+        assert healthy.failed_servers == [] and healthy.errors == {}
+        assert len(healthy.active_servers) == 1
+        result, model = await mcp_turn(healthy.active_servers, value="strict-success")
+        assert result.final_output == "Finished."
+        assert json.loads(tool_outputs(model.requests[1])["remote"][0]["text"])["reversed"] == "strict-success"[::-1]
     failing.settings["enabled"] = False
     failing.save()
     strict = MCPServerManager(servers=[failing.client(), good.client()], strict=True)

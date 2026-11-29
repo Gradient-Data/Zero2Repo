@@ -229,20 +229,21 @@ def test_remote_storage_options_and_access_refusal(tmp_path):
     authorization = 'Basic ' + base64.b64encode(credentials).decode('ascii')
     with serve_files(root, authorization=authorization) as url:
         location = url + '/records.jsonl'
-        assert loaded_members(
-            'json', data_files=location,
-            storage_options={'headers': {'Authorization': authorization}},
-            cache_dir=str(tmp_path / 'authorized-cache'),
-        ) == {'train': [-15, 68, 207]}
-        # Separate caches prevent a previously downloaded source from granting
-        # access on either refusal path. Consume inside the failure observation.
-        assert_invalid(lambda: list(load_dataset(
-            'json', data_files=location, split='train',
-            cache_dir=str(tmp_path / 'anonymous-cache'),
-        )), (FileNotFoundError,))
-        assert_invalid(lambda: list(load_dataset(
-            'json', data_files=location, split='train',
-            storage_options={'headers': {'Authorization': 'Basic ' +
-                             base64.b64encode(b'reader:invalid').decode('ascii')}},
-            cache_dir=str(tmp_path / 'denied-cache'),
-        )), (FileNotFoundError,))
+        # Authentication must also reach the separate incremental-loading path.
+        for streaming in (False, True):
+            assert loaded_members(
+                'json', data_files=location, streaming=streaming,
+                storage_options={'headers': {'Authorization': authorization}},
+                cache_dir=str(tmp_path / f'authorized-cache-{streaming}'),
+            ) == {'train': [-15, 68, 207]}
+            # Independent caches prevent earlier access granting either refusal.
+            assert_invalid(lambda: list(load_dataset(
+                'json', data_files=location, split='train', streaming=streaming,
+                cache_dir=str(tmp_path / f'anonymous-cache-{streaming}'),
+            )), (FileNotFoundError,))
+            assert_invalid(lambda: list(load_dataset(
+                'json', data_files=location, split='train', streaming=streaming,
+                storage_options={'headers': {'Authorization': 'Basic ' +
+                                 base64.b64encode(b'reader:invalid').decode('ascii')}},
+                cache_dir=str(tmp_path / f'denied-cache-{streaming}'),
+            )), (FileNotFoundError,))

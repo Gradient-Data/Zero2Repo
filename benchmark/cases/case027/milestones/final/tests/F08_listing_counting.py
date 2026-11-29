@@ -207,7 +207,18 @@ def _regular_files(root, hidden=False, ignored=()):
 def test_count_files_counts_and_skips(tmp_path):
     n_bin = len(BINARY_EXTENSIONS) + 1
     root = _count_tree(tmp_path / "w", n_bin)
-    r = run_trisift(["count-files", "."], cwd=root)
+    # Counting admits source paths without reading their contents (FP-08.05).
+    # Exclude ignore-rule files from the observer: reading those is necessary.
+    from F00_observations import ReadEvents
+    observed = [root / p for p in ("t1.txt", "t2.rs", "nul.txt", "edge.dat2", "bins/mixed.JpEg")]
+    with ReadEvents(observed) as events:
+        r = run_trisift(["count-files", "."], cwd=root)
+        assert_exit(r, "match")
+        assert events.accessed() == set(), r.describe()
+        control = tg(["--no-index", "x", "t1.txt"], cwd=root)
+        assert_exit(control, "match")
+        assert control.stdout == b"x\n", control.describe()
+        assert events.accessed() == {root / "t1.txt"}
     assert_exit(r, "match")
     c = parse_count_files(r)
     total = _regular_files(root, ignored={"ign.txt", "igdir"})

@@ -25,13 +25,13 @@ def test_static_blocks_functions_and_queries(tmp_path):
     for site, continuation in [('call_a', 'after_a'), ('call_b', 'after_b')]:
         assert main.get_call_target(a(site)) == a('worker')
         assert main.get_call_return(a(site)) == a(continuation)
-    assert a('worker') in set(cfg.kb.functions.callgraph.successors(p.entry))
+    assert set(cfg.kb.functions.callgraph.successors(p.entry)) == {a('worker')}
     assert p.entry in set(cfg.kb.functions.callgraph.predecessors(a('worker')))
     node = cfg.model.get_any_node(a('choose_zero'))
     assert node.function_address == a('choose')
     assert cfg.kb.functions.floor_func(a('choose_zero')).addr == a('choose')
-    assert a('choose') in {n.addr for n in cfg.model.get_predecessors(node)}
-    assert {a('choose_zero'), a('choose_nonzero')} <= {
+    assert {n.addr for n in cfg.model.get_predecessors(node)} == {a('choose')}
+    assert {a('choose_zero'), a('choose_nonzero')} == {
         n.addr for n in cfg.model.get_successors(cfg.model.get_any_node(a('choose')))}
 
 
@@ -149,9 +149,16 @@ def test_data_references_and_knowledge_edits(tmp_path):
     cfg = p.analyses.CFGFast(**recovery_options(data_references=True, cross_references=True))
     for instruction, destination in [('worker_read', 'datum'), ('string_ref', 'message')]:
         source, target = a(instruction), a(destination)
-        assert (source, target) in {(r.ins_addr, r.dst) for r in p.kb.xrefs.get_xrefs_by_dst(target)}
-        assert (source, target) in {(r.ins_addr, r.dst) for r in p.kb.xrefs.get_xrefs_by_ins_addr(source)}
+        by_target = list(p.kb.xrefs.get_xrefs_by_dst(target))
+        by_source = list(p.kb.xrefs.get_xrefs_by_ins_addr(source))
+        assert (source, target) in {(r.ins_addr, r.dst) for r in by_target}
+        assert (source, target) in {(r.ins_addr, r.dst) for r in by_source}
+        assert all(r.dst == target for r in by_target)
+        assert all(r.ins_addr == source for r in by_source)
         assert target in cfg.model.memory_data
+    absent = a('orphan')
+    assert not list(p.kb.xrefs.get_xrefs_by_dst(absent))
+    assert not list(p.kb.xrefs.get_xrefs_by_ins_addr(absent))
     data = cfg.model.memory_data[a('message')]
     assert data.content == b'control flow reference'
     function = p.kb.functions[a('choose')]

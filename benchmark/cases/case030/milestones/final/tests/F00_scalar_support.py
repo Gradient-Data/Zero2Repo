@@ -1,4 +1,4 @@
-# feature: F02
+# feature: F00
 """Scalar oracles and observations through compiled public entries."""
 import math
 import numbers
@@ -8,7 +8,7 @@ from pathlib import Path
 # The acceptance runner also collects helper modules independently.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from F01_helpers import compile_source, require_native_program
+from F00_source_support import compile_source, require_native_program
 from _helpers import run_command
 
 

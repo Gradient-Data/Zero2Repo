@@ -6,10 +6,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _helpers import write_text
-from F01_helpers import translate_and_observe
-from F02_helpers import require_scalar
-from F11_helpers import require_array_result
-from F05_helpers import interactive_session, load_session_module, require_exception
+from F00_source_support import translate_and_observe
+from F00_scalar_support import require_scalar
+from F00_array_support import require_array_result
+from F00_interactive_support import interactive_session, load_session_module, require_exception
 
 
 def test_generic_alternatives_and_context(tmp_path):

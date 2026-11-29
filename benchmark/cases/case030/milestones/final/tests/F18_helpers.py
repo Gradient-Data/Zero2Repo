@@ -7,9 +7,9 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import run_command, write_text
-from F01_helpers import translate_and_observe
-from F03_helpers import require_success
-from F04_helpers import (delivery_source, call_delivered, run_delivered_program,
+from F00_source_support import translate_and_observe
+from F00_configuration_support import require_success
+from F00_delivery_support import (delivery_source, call_delivered, run_delivered_program,
                          delivered_extension, target_source)
 
 
@@ -60,6 +60,7 @@ def cleanup_layout(seed, root):
     shutil.copytree(seed, root)
     shutil.copytree(seed, root / 'child')
     shutil.copytree(seed, root / 'child' / 'grandchild')
+    shutil.copytree(seed, root / 'child' / 'grandchild' / 'deeper')
 
 
 def cleanup_snapshot(root):

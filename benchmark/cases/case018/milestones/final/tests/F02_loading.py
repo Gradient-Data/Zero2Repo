@@ -271,8 +271,21 @@ def test_patch_registration_export_and_instruction_view():
         assert block.bytes == data
         assert [insn.mnemonic.lower() for insn in block.capstone.insns] == ["xor"]
 
+    # Replacing a patch after inspecting instructions must refresh the view.
+    replacements[address] = b"\x31\xc9"
+    project.kb.patches.add_patch(address, replacements[address])
+    assert project.factory.block(address, size=2).bytes == replacements[address]
+    assert project.kb.patches.apply_patches_to_binary() == patched(replacements)
+
     project.kb.patches.remove_patch(address)
     assert project.kb.patches.get_patch(address) is None
+    # The removed patch no longer shows: inspection reads the original bytes again (instruction
+    # boundaries of the original code are not assumed, so the block is read without a size and
+    # compared up to the still-registered second replacement).
+    restored = project.factory.block(address).bytes
+    upto = min(len(restored), second - address)
+    assert upto and restored[:upto] == original[offset:offset + upto]
+    assert project.factory.block(second, size=2).bytes == replacements[second]
     assert project.kb.patches.get_patch(second).new_bytes == replacements[second]
     assert project.kb.patches.apply_patches_to_binary() == patched([second])
     project.kb.patches.remove_patch(second)

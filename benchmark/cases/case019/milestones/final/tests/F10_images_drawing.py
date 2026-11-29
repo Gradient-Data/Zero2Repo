@@ -43,7 +43,9 @@ def test_image_formats_positions_appearance_and_profiles(tmp_path, observer):
             page = dict(background=BackgroundImage(str(asset),width=80*PT))
         snap = image_snapshot(root,elements,observer,page=page)
         pixels = page_pixels(root,observer)
-        red = color_extent(pixels, (255,127,127) if fmt=='png' else (255,0,0))
+        # The supplied profile maps the source red primary to green.
+        primary = (127,255,127) if fmt=='png' else (0,255,0) if fmt=='jpg' else (255,0,0)
+        red = color_extent(pixels, primary)
         blue = color_extent(pixels,(0,0,255))
         assert red[2]-red[0] == pytest.approx(40,abs=2)
         assert blue[2]-blue[0] == pytest.approx(40,abs=2)
@@ -81,18 +83,21 @@ def test_image_dimensions_scaling_and_resolution(tmp_path, observer):
 def test_image_rotation_fit_and_fill(tmp_path, observer):
     asset=tmp_path/'art.png'
     image_asset(asset)
-    for angle in (90,180):
+    for angle in (37,90,180):
         root=tmp_path/f'rotate{angle}'
         image_snapshot(root,[Image(str(asset),rotate=angle)],observer)
         pixels=page_pixels(root,observer)
         red=color_extent(pixels,(255,0,0)); blue=color_extent(pixels,(0,0,255))
         bounds=artwork_extent(pixels)
+        import math
+        cosine, sine = math.cos(math.radians(angle)), math.sin(math.radians(angle))
         assert (bounds[2]-bounds[0],bounds[3]-bounds[1])==pytest.approx(
-            (40,80) if angle==90 else (80,40),abs=1)
-        if angle==90:
-            assert blue[3] <= red[1]+1
-        else:
-            assert blue[2] <= red[0]+1
+            (80*abs(cosine)+40*abs(sine), 80*abs(sine)+40*abs(cosine)), abs=1)
+        # The two equal colored halves have centers 40 points apart before
+        # rotation. Their displacement proves the direction as well as angle.
+        assert ((blue[0]+blue[2]-red[0]-red[2])/2,
+                (blue[1]+blue[3]-red[1]-red[3])/2) == pytest.approx(
+                    (40*cosine, -40*sine), abs=1)
     # A 240x180 area limits fitting by width and filling by height; a 360x60
     # area reverses both, so neither mode can follow one fixed dimension.
     wide=dict(left_margin=0*PT,right_margin=0*PT,top_margin=30*PT,bottom_margin=150*PT)

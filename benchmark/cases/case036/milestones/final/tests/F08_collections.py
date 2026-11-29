@@ -160,18 +160,18 @@ def test_collection_relationship_assertions():
     ${a}=    Evaluate    ['oak','elm','oak']
     ${tuple}=    Evaluate    ('oak','elm','oak')
     Lists Should Be Equal    ${a}    ${tuple}
-    Lists Should Be Equal    ${a}    ['elm','oak','oak']    ignore_order=True
-    List Should Contain Sub List    ${a}    ['elm','elm','oak']
+    Lists Should Be Equal    ${a}    ${{ ['elm','oak','oak'] }}    ignore_order=True
+    List Should Contain Sub List    ${a}    ${{ ['elm','elm','oak'] }}
     List Should Contain Value    ${a}    elm
     List Should Not Contain Value    ${a}    ash
-    List Should Not Contain Duplicates    ['oak','elm']
-    Lists Should Be Equal    [{'Branch':['LEAF']}]    [{'branch':['leaf']}]    ignore_case=True
+    List Should Not Contain Duplicates    ${{ ['oak','elm'] }}
+    Lists Should Be Equal    ${{ [{'Branch':['LEAF']}] }}    ${{ [{'branch':['leaf']}] }}    ignore_case=True
     ${a}=    Evaluate    {'name':'Oak','nested':{'LEAF':['Green']},'skip':1}
     ${b}=    Evaluate    {'NAME':'oak','NESTED':{'leaf':['green']},'skip':99}
-    Dictionaries Should Be Equal    ${a}    ${b}    ignore_case=True    ignore_keys=['skip']
-    Dictionaries Should Be Equal    {'Name':'Oak'}    {'name':'Oak'}    ignore_case=KEYS
-    Dictionaries Should Be Equal    {'Name':'Oak'}    {'Name':'oak'}    ignore_case=VALUES
-    Dictionary Should Contain Sub Dictionary    ${a}    {'name':'Oak'}
+    Dictionaries Should Be Equal    ${a}    ${b}    ignore_case=True    ignore_keys=${{ ['skip'] }}
+    Dictionaries Should Be Equal    ${{ {'Name':'Oak'} }}    ${{ {'name':'Oak'} }}    ignore_case=KEYS
+    Dictionaries Should Be Equal    ${{ {'Name':'Oak'} }}    ${{ {'Name':'oak'} }}    ignore_case=VALUES
+    Dictionary Should Contain Sub Dictionary    ${a}    ${{ {'name':'Oak'} }}
     Dictionary Should Contain Key    ${a}    name
     Dictionary Should Not Contain Key    ${a}    absent
     Dictionary Should Contain Item    ${a}    name    Oak
@@ -179,28 +179,28 @@ def test_collection_relationship_assertions():
     Dictionary Should Not Contain Value    ${a}    Ash
 '''
         rejected = {
-            'Positions': "Lists Should Be Equal    ['oak','elm']    ['elm','oak']",
-            'Occurrences': "Lists Should Be Equal    ['oak','oak','elm']    ['oak','elm','elm']    ignore_order=True",
-            'List Missing': "List Should Contain Sub List    ['oak']    ['elm']",
-            'Later Missing': "List Should Contain Sub List    ['oak','elm']    ['elm','ash']",
-            'List Case': "Lists Should Be Equal    ['Oak']    ['oak']",
-            'Duplicates': "List Should Not Contain Duplicates    ['oak','oak']",
-            'Contains': "List Should Contain Value    ['oak']    elm",
-            'Not Contains': "List Should Not Contain Value    ['oak']    oak",
-            'Dict Missing': "Dictionary Should Contain Key    {'oak':1}    elm",
-            'Dict Extra': "Dictionary Should Not Contain Key    {'oak':1}    oak",
-            'Item': "Dictionary Should Contain Item    {'oak':1}    oak    ${2}",
-            'Value': "Dictionary Should Contain Value    {'oak':1}    ${2}",
-            'Not Value': "Dictionary Should Not Contain Value    {'oak':1}    ${1}",
-            'Dict Keys': "Dictionaries Should Be Equal    {'oak':1}    {'elm':1}",
-            'Dict Values': "Dictionaries Should Be Equal    {'oak':'old-value'}    {'oak':'new-value'}",
-            'Dict Subset': "Dictionary Should Contain Sub Dictionary    {'oak':1}    {'oak':2}",
-            'Subset Missing': "Dictionary Should Contain Sub Dictionary    {'oak':1}    {'oak':1,'elm':1}",
-            'Dict Case': "Dictionaries Should Be Equal    {'Name':'Oak'}    {'name':'Oak'}",
-            'Excluded Only': "Dictionaries Should Be Equal    {'oak':1,'skip':1}    {'oak':2,'skip':2}    ignore_keys=['skip']",
-            'Ambiguous': "Dictionaries Should Be Equal    {'oak':1,'OAK':2}    {'oak':1}    ignore_case=KEYS",
-            'Keys Only': "Dictionaries Should Be Equal    {'Name':'Oak'}    {'name':'oak'}    ignore_case=KEYS",
-            'Values Only': "Dictionaries Should Be Equal    {'Name':'Oak'}    {'name':'oak'}    ignore_case=VALUES",
+            'Positions': "Lists Should Be Equal    ${{ ['oak','elm'] }}    ${{ ['elm','oak'] }}",
+            'Occurrences': "Lists Should Be Equal    ${{ ['oak','oak','elm'] }}    ${{ ['oak','elm','elm'] }}    ignore_order=True",
+            'List Missing': "List Should Contain Sub List    ${{ ['oak'] }}    ${{ ['elm'] }}",
+            'Later Missing': "List Should Contain Sub List    ${{ ['oak','elm'] }}    ${{ ['elm','ash'] }}",
+            'List Case': "Lists Should Be Equal    ${{ ['Oak'] }}    ${{ ['oak'] }}",
+            'Duplicates': "List Should Not Contain Duplicates    ${{ ['oak','oak'] }}",
+            'Contains': "List Should Contain Value    ${{ ['oak'] }}    elm",
+            'Not Contains': "List Should Not Contain Value    ${{ ['oak'] }}    oak",
+            'Dict Missing': "Dictionary Should Contain Key    ${{ {'oak':1} }}    elm",
+            'Dict Extra': "Dictionary Should Not Contain Key    ${{ {'oak':1} }}    oak",
+            'Item': "Dictionary Should Contain Item    ${{ {'oak':1} }}    oak    ${2}",
+            'Value': "Dictionary Should Contain Value    ${{ {'oak':1} }}    ${2}",
+            'Not Value': "Dictionary Should Not Contain Value    ${{ {'oak':1} }}    ${1}",
+            'Dict Keys': "Dictionaries Should Be Equal    ${{ {'oak':1} }}    ${{ {'elm':1} }}",
+            'Dict Values': "Dictionaries Should Be Equal    ${{ {'oak':'old-value'} }}    ${{ {'oak':'new-value'} }}",
+            'Dict Subset': "Dictionary Should Contain Sub Dictionary    ${{ {'oak':1} }}    ${{ {'oak':2} }}",
+            'Subset Missing': "Dictionary Should Contain Sub Dictionary    ${{ {'oak':1} }}    ${{ {'oak':1,'elm':1} }}",
+            'Dict Case': "Dictionaries Should Be Equal    ${{ {'Name':'Oak'} }}    ${{ {'name':'Oak'} }}",
+            'Excluded Only': "Dictionaries Should Be Equal    ${{ {'oak':1,'skip':1} }}    ${{ {'oak':2,'skip':2} }}    ignore_keys=${{ ['skip'] }}",
+            'Ambiguous': "Dictionaries Should Be Equal    ${{ {'oak':1,'OAK':2} }}    ${{ {'oak':1} }}    ignore_case=KEYS",
+            'Keys Only': "Dictionaries Should Be Equal    ${{ {'Name':'Oak'} }}    ${{ {'name':'oak'} }}    ignore_case=KEYS",
+            'Values Only': "Dictionaries Should Be Equal    ${{ {'Name':'Oak'} }}    ${{ {'name':'oak'} }}    ignore_case=VALUES",
         }
         cases += ''.join(f'{name}\n    {statement}\n' for name, statement in rejected.items())
         root = collection_run(d, cases, failures=tuple(rejected))
@@ -235,7 +235,7 @@ def test_collection_pattern_selection_and_assertions():
     ${v}=    Get Matches    ${a}    regexp=ab[0-9]    ignore_case=True
     Check    ${v}    ['ab7 tail','ab7','AB7','ab7']
     Should Contain Match    ${a}    a?7
-    Should Not Contain Match    ['AB7']    ab?
+    Should Not Contain Match    ${{ ['AB7'] }}    ab?
     ${v}=    Get Matches    ${a}    *
     Check    ${v}    ['ab7 tail','xab7','ab7','AB7','a b7','ab7']
     ${v}=    Get Matches    ${a}    absent*
@@ -246,13 +246,13 @@ def test_collection_pattern_selection_and_assertions():
     Should Not Contain Match    ${a}    absent*
     Check    ${a}    ['ab7 tail','xab7','ab7','AB7','a b7',17,None,'ab7']
 No Match
-    Should Contain Match    ['xab7']    regexp=ab[0-9]
+    Should Contain Match    ${{ ['xab7'] }}    regexp=ab[0-9]
 Unexpected Match
-    Should Not Contain Match    ['ab7']    ab?
+    Should Not Contain Match    ${{ ['ab7'] }}    ab?
 Case Significant
-    Should Contain Match    ['AB7','a b7']    ab?
+    Should Contain Match    ${{ ['AB7','a b7'] }}    ab?
 Nontext
-    Should Contain Match    [17,None]    *
+    Should Contain Match    ${{ [17,None] }}    *
 ''', failures=('No Match','Unexpected Match','Case Significant','Nontext'))
 
 

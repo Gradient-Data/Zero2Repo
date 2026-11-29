@@ -46,7 +46,14 @@ def assert_block_semantics(snapshot):
                         'Bulletmarker', 'Orderedmarker', 'Quotemarker', 'Literalmarker')
     assert token_spans(snapshot, 'Headingmarker')['size'] > token_spans(snapshot, 'Bodymarker')['size']
     assert token_spans(snapshot, 'Nestedmarker')['size'] < token_spans(snapshot, 'Headingmarker')['size']
-    assert list_label_text(snapshot, 'Bulletmarker').strip()
+    for items in (('Bulletmarker', 'Bulletsecond', 'Bulletthird'),
+                  ('Orderedmarker', 'Orderedsecond', 'Orderedthird')):
+        positions = []
+        for item in items:
+            assert list_label_text(snapshot, item).strip()
+            box = token_box(snapshot, item)
+            positions.append((box['page'], box['y']))
+        assert positions[0] < positions[1] < positions[2], positions
     assert '1' in list_label_text(snapshot, 'Orderedmarker')
     assert token_box(snapshot, 'Quotemarker')['x0'] > token_box(snapshot, 'Bodymarker')['x0']
     assert token_spans(snapshot, 'Literalmarker')['flags'] & 8

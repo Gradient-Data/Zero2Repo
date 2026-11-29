@@ -71,7 +71,9 @@ def test_status_and_first_error():
     source = ('def first():\n    return absent_first\n\n'
               'def second():\n    value: int = "wrong"\n    return value\n')
     with workspace() as root:
-        clean = check_source(root, ['--code', 'def good(value: int) -> int:\n    return value\n'])
+        write_files(root, {'good.py': 'def good(value: int) -> int:\n    return value\n'})
+        clean = check_source(root, ['--json-output', str(root / 'clean.json'), str(root / 'good.py')])
+        assert not (root / 'clean.json').exists(), clean
         assert clean.returncode == 0, clean
         assert not clean.stderr, clean
         result, findings = reported_findings(root, ['--code', source])
@@ -152,6 +154,23 @@ def test_json_and_markdown_exports():
                                    (str(root / 'alpha.py'), 5, 'undefined_name'),
                                    (str(root / 'beta.py'), 3, 'incompatible_assignment')],
                         sources={str(root / name): body for name, body in files.items()})
+        for finding in findings:
+            # The presentations may carry ANSI SGR styling, as on stderr (plain_stderr).
+            finding = {**finding, **{key: re.sub(r'\x1b\[[0-9;]*m', '', finding[key])
+                                     for key in ('message', 'concise_message')}}
+            path, line, category = finding['filename'], finding['lineno'], finding['code']
+            assert detailed_headers(finding['message']) == [(path, str(line))], finding
+            assert f'(code: {category})' in finding['message'], finding
+            assert files[path.rsplit('/', 1)[-1]].splitlines()[line - 1].strip() in finding['message'], finding
+            concise = concise_headers(finding['concise_message'])
+            assert len(concise) == 1, finding
+            name, position, column, explanation, code = concise[0]
+            assert (name, int(position), code) == (path, line, category), finding
+            assert_source_column(int(column), files[path.rsplit('/', 1)[-1]].splitlines()[line - 1])
+            subjects = {('alpha.py', 2): ('absent_alpha',),
+                        ('alpha.py', 5): ('absent_again',),
+                        ('beta.py', 3): ('value', 'int', 'str')}[path.rsplit('/', 1)[-1], line]
+            assert any(subject in explanation for subject in subjects), finding
         document = read_text(root / 'report.md', result=result)
         sections = re.split(r'^### (.+) \((\d+) failures\)\s*$', document, flags=re.MULTILINE)
         assert len(sections) == 7, document

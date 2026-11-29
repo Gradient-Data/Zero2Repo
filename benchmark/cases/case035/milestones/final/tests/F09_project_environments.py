@@ -64,9 +64,13 @@ def test_interpreter_selection_auto_search_and_no_implicit_download(tmp_path):
         succeeded(project_cli(project, env, "env", "use", str(alternate)))
         assert project_observation(project, env)["version"] == releases[0]["version"]
         selected = reported_environment(project, env)
+        # Clearing restores automatic selection; with an active external environment that selection is
+        # observable (it is reused only once no explicit selection remains), whereas without one an
+        # existing project environment may be reused.
+        cleared = external_environment(tmp_path / "external-after-clear", env)
+        assert Path(project_observation(project, with_external(env, cleared))["prefix"]) == selected
         succeeded(project_cli(project, env, "env", "use", "system"))
-        assert project_observation(project, env)["version"] == direct_observation(sys.executable, project, env)["version"]
-        assert reported_environment(project, env) != selected
+        assert Path(project_observation(project, with_external(env, cleared))["prefix"]) == cleared
         refused(project_cli(project, env, "env", "use", str(tmp_path / "missing-python")), "missing-python")
         restricted = environment_project(tmp_path / "restricted", ">=3.12,<3.13")
         refused(project_cli(restricted, env, "env", "use", sys.executable), ">=3.12,<3.13")
@@ -119,7 +123,9 @@ def test_disabled_creation_selection_precedence(tmp_path):
     env, storage = environment_settings(tmp_path)
     project = environment_project(tmp_path / "project")
     save_setting(project, env, "virtualenvs.in-project", "true", local=True)
-    succeeded(project_cli(project, env, "env", "use", sys.executable))
+    # Create the in-project environment without an explicit selection: an explicit selection would
+    # override the active external environment below (the documents' precedence).
+    succeeded(project_cli(project, env, "install"))
     local = reported_environment(project, env)
     external = external_environment(tmp_path / "external", env)
     active = with_external(env, external)

@@ -153,7 +153,7 @@ def exercise(s):
         }.items():
             path = project.write(name + '.pyx', dedent(source))
             result = translate_source(project, path)
-            assert result.returncode != 0
+            assert result.returncode == 1
             assert source_diagnostics(result, path), result.text('stderr')
 
 
@@ -184,5 +184,5 @@ assert measure(subject.acquire_no, values) == 1
                           '        with gil(condition):\n            pass\n')
             path = project.write('runtime_' + keyword + '.pyx', source)
             result = translate_source(project, path)
-            assert result.returncode != 0
+            assert result.returncode == 1
             assert source_diagnostics(result, path), result.text('stderr')

@@ -529,6 +529,19 @@ def test_raster_drawing_and_image_codecs(f01_driver, f10_native):
         must(jpeg.Encode(&sink,picture,&jpeg.Options{Quality:100}));out[fmt.Sprint("jpeg",variant)] = append([]byte(nil),sink.Bytes()...);sink.Reset()
         must(gif.Encode(&sink,picture,&gif.Options{NumColors:256}));out[fmt.Sprint("gif",variant)] = append([]byte(nil),sink.Bytes()...);sink.Reset()
     }
+    // Grayscale detail separates quality handling from chroma subsampling and
+    // palette choices. Only the effect of quality is compared, never JPEG bytes.
+    detail:=image.NewRGBA(image.Rect(0,0,64,64))
+    for y:=0;y<64;y++{for x:=0;x<64;x++{
+        v:=uint8((x*31+y*47+(x*y)%53)%256)
+        detail.Set(x,y,color.RGBA{R:v,G:v,B:v,A:255})
+    }}
+    for _,quality:=range []int{10,100}{
+        must(jpeg.Encode(&sink,detail,&jpeg.Options{Quality:quality}))
+        out[fmt.Sprint("quality",quality)] = append([]byte(nil),sink.Bytes()...);sink.Reset()
+    }
+    must(gif.Encode(&sink,detail,&gif.Options{NumColors:4}))
+    out["limitedGIF"] = append([]byte(nil),sink.Bytes()...)
 ''')
 
     def decoder(encoded):
@@ -568,6 +581,27 @@ def test_raster_drawing_and_image_codecs(f01_driver, f10_native):
         out[name] = []any{decoded.Bounds(),order}
         config,_,err:=image.DecodeConfig(bytes.NewReader(encoded[name]));must(err);dimensions[name]=[]int{config.Width,config.Height}
     }}
+    qualityErrors:=[]int64{}
+    for _,quality:=range []int{10,100}{
+        decoded,err:=jpeg.Decode(bytes.NewReader(encoded[fmt.Sprint("quality",quality)]));must(err)
+        if decoded.Bounds()!=image.Rect(0,0,64,64){panic("quality image dimensions")}
+        var squared int64
+        for y:=0;y<64;y++{for x:=0;x<64;x++{
+            r,g,b,_:=decoded.At(x,y).RGBA()
+            expected:=int64((x*31+y*47+(x*y)%53)%256)
+            for _,component:=range []uint32{r,g,b}{delta:=int64(component/257)-expected;squared+=delta*delta}
+        }}
+        qualityErrors=append(qualityErrors,squared)
+    }
+    out["quality_improves_detail"] = qualityErrors[1]<qualityErrors[0]
+    limited,err:=gif.Decode(bytes.NewReader(encoded["limitedGIF"]));must(err)
+    if limited.Bounds()!=image.Rect(0,0,64,64){panic("limited GIF dimensions")}
+    used:=map[[4]uint32]bool{}
+    for y:=0;y<64;y++{for x:=0;x<64;x++{
+        r,g,b,a:=limited.At(x,y).RGBA();used[[4]uint32{r,g,b,a}]=true
+    }}
+    // Quantizers may choose different palettes; the caller's maximum is fixed.
+    out["gif_color_limit"] = len(used)<=4
     config,_,err:=image.DecodeConfig(bytes.NewReader(encoded["png"]));must(err);dimensions["png"]=[]int{config.Width,config.Height}
     out["dimensions"] = dimensions
     _,err=png.Decode(bytes.NewReader([]byte("not image")));out["badpng"] = err!=nil

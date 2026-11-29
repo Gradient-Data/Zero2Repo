@@ -197,7 +197,7 @@ def test_f03_t05():
     with temporary_project() as project:
         path = project.write('variable.pyx', 'def invalid(int n):\n    cdef int values[n]\n    return 1\n')
         rejected = translate_source(project, path)
-        assert rejected.returncode != 0
+        assert rejected.returncode == 1
         assert source_diagnostics(rejected, path), rejected.text('stderr')
 
 
@@ -229,6 +229,11 @@ def test_f03_t07():
                                      (s.packed, TypeError, ((),(1,),(1,2,3)))):
                 for value in values:
                     rejects(kind, fn, value)
+            # Unsized inputs must enforce the same cardinality as sequences;
+            # checking len() alone misses a converter that truncates iterators.
+            for make in (iter, lambda xs: (x for x in xs)):
+                for values in ([], [1, 2], [1, 2, 3, 4]):
+                    rejects(IndexError, s.array, make(values))
             for fn, value in ((s.record, {'count':2**200,'weight':1}),
                               (s.array, [1,2**200,3]),
                               (s.packed, (2**200,1))):

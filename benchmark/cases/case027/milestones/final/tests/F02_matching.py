@@ -275,6 +275,15 @@ def test_replace_expands_captures_and_never_modifies_files(tmp_path):
     twice = f"{k1}={v1} {k2}={v2}"
     write_lines(tmp_path / "twice.txt", [twice])
     assert selected(["-r", "$2:$1", numbered, "twice.txt"], tmp_path) == [f"{v1}:{k1} {v2}:{k2}"]
+
+    # Replacement must expand captures on the backtracking path too, including
+    # automatic selection when the pattern needs lookaround (FP-02.08/02.10).
+    for engine, suffix in ((["-P"], ""), ([], r"(?= |$)")):
+        assert selected([*engine, "-r", "$2:$1", numbered + suffix, "twice.txt"], tmp_path) == [
+            f"{v1}:{k1} {v2}:{k2}"]
+        assert selected([*engine, "-o", "-r", "[${key}]", named + suffix, "twice.txt"], tmp_path) == [
+            f"[{k1}]", f"[{k2}]"]
+    assert (tmp_path / "twice.txt").read_text() == twice + "\n"
     assert sha256_of(path) == before
     assert path.read_text() == "".join(line + "\n" for line in lines)
 

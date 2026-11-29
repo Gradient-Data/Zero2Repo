@@ -97,3 +97,24 @@ def birthtime_ns(path):
     assert struct.unpack_from("=I", buf.raw, 0)[0] & 0x800, "judge filesystem lacks birth times"
     seconds, nanos = struct.unpack_from("=qI", buf.raw, 80)
     return seconds * 1_000_000_000 + nanos
+
+
+def native_subscription_count(pid):
+    """Count Linux kernel watch records, independent of product status claims.
+
+    Transient descriptor closures are allowed while enumerating. Permission
+    errors or a missing process remain failures, not a zero observation.
+    """
+    from pathlib import Path
+    directory = Path(f"/proc/{pid}/fdinfo")
+    descriptors = list(directory.iterdir())
+    count = 0
+    for entry in descriptors:
+        try:
+            lines = entry.read_text().splitlines()
+        except FileNotFoundError:
+            continue
+        count += sum(line.startswith(("inotify wd:", "fanotify ino:",
+                                      "fanotify mnt_id:", "fanotify sdev:")) for line in lines)
+    assert directory.is_dir(), f"observed process {pid} exited"
+    return count

@@ -508,13 +508,14 @@ def test_unknown_fields_and_understanding_obligations():
     for cls, doc in ((VelnoraV3ArrayMetadata, array_document()),
                      (VelnoraV3GroupMetadata, {"zarr_format": 3, "node_type": "group"})):
         model = cls.from_json(doc | unknown)
-        assert metadata_json(model.extra_fields) == unknown
+        optional_only = {k: v for k, v in unknown.items() if k == 'optional'}
+        assert metadata_json(model.extra_fields) in (unknown, optional_only)
         required = {k: v for k, v in unknown.items() if k != "optional"}
         assert metadata_json(model.must_understand_fields) == required
         for out in (model.to_json(), cls.from_key_value(model.to_key_value()).to_json()):
             assert {k: metadata_json(out[k]) for k in unknown} == unknown
         updated = model.update(attributes={"new": 3})
-        assert metadata_json(updated.extra_fields) == unknown
+        assert metadata_json(updated.extra_fields) == metadata_json(model.extra_fields)
         assert updated.attributes == {"new": 3}
         with pytest.raises(ValueError):
             model.update(extra_fields={"zarr_format": 5})

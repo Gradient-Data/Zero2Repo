@@ -235,13 +235,40 @@ def test_f05_t08():
         with velnora.plate('separate', 3):
             velnora.sample('independent', velnora.distributions.Normal(0., 1.))
 
-    for aggregate in (False, True):
-        result = get_dependencies(model, model_kwargs={'aggregate': aggregate})
-        assert result['prior_dependencies'] == {
-            'a': {'a': set()}, 'b': {'a': set(), 'b': set()},
-            'observed': {'b': set(), 'observed': set()},
-            'independent': {'independent': set()}}
-        assert result['posterior_dependencies'] == {
-            'a': {'a': set(), 'b': set()},
-            'b': {'b': {'population'} if aggregate else set(), 'observed': set()},
-            'independent': {'independent': set()}}
+    # The Contract fixes the shape {site: {neighbor: set_of_population_names}} but not which population names a
+    # set holds: the groups a dependence is confined to, or the groups whose members it couples. Either encoding
+    # is accepted when it is used consistently: one value C marks dependence confined to corresponding members of
+    # 'population' (and the matching value for 'separate'), and the coupling the aggregate creates in the
+    # posterior is marked by the other value (PRD: the result distinguishes the two).
+    results = {aggregate: get_dependencies(model, model_kwargs={'aggregate': aggregate})
+               for aggregate in (False, True)}
+    for result in results.values():
+        assert {k: set(v) for k, v in result['prior_dependencies'].items()} == {
+            'a': {'a'}, 'b': {'a', 'b'}, 'observed': {'b', 'observed'}, 'independent': {'independent'}}
+        assert {k: set(v) for k, v in result['posterior_dependencies'].items()} == {
+            'a': {'a', 'b'}, 'b': {'b', 'observed'}, 'independent': {'independent'}}
+    plain = results[False]
+    confined = plain['prior_dependencies']['a']['a']
+    assert confined in (set(), {'population'}), confined
+    coupled = {'population'} if confined == set() else set()
+    separate = set() if confined == set() else {'separate'}
+    for field, site, neighbor in (('prior_dependencies', 'b', 'a'), ('prior_dependencies', 'b', 'b'),
+                                  ('prior_dependencies', 'observed', 'b'),
+                                  ('prior_dependencies', 'observed', 'observed'),
+                                  ('posterior_dependencies', 'a', 'a'), ('posterior_dependencies', 'a', 'b'),
+                                  ('posterior_dependencies', 'b', 'b'), ('posterior_dependencies', 'b', 'observed')):
+        assert plain[field][site][neighbor] == confined, (field, site, neighbor, plain[field])
+    joint = results[True]
+    for field, site, neighbor in (('prior_dependencies', 'a', 'a'), ('prior_dependencies', 'b', 'a'),
+                                  ('prior_dependencies', 'b', 'b'), ('posterior_dependencies', 'a', 'a'),
+                                  ('posterior_dependencies', 'a', 'b')):
+        assert joint[field][site][neighbor] == confined, (field, site, neighbor, joint[field])
+    # The shared observation lies outside the group: its own entry names no group.
+    assert joint['prior_dependencies']['observed']['observed'] == set(), joint['prior_dependencies']
+    for field, site, neighbor in (('prior_dependencies', 'observed', 'b'), ('posterior_dependencies', 'b', 'observed')):
+        assert joint[field][site][neighbor] in (set(), {'population'}), (field, site, neighbor, joint[field])
+    # The aggregate couples the group members in the posterior.
+    assert joint['posterior_dependencies']['b']['b'] == coupled, joint['posterior_dependencies']
+    for result in results.values():
+        assert result['prior_dependencies']['independent']['independent'] == separate, result
+        assert result['posterior_dependencies']['independent']['independent'] == separate, result

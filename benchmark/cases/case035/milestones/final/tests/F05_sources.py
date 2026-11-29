@@ -83,8 +83,13 @@ def test_primary_candidates_and_source_precedence(tmp_path):
     _, lower = factory.create('combined-package', '1.0')
     _, higher = factory.create('combined-package', '2.0')
     _, shared = factory.create('shared-release', '1.0')
+    other_factory = DistributionFactory(tmp_path / 'other-build')
+    other_source, other_shared = other_factory.create('shared-release', '1.0')
+    (other_source / 'shared_release' / '__init__.py').write_text(
+        'def value():\n    return "second repository contents"\n')
+    succeeded(project_cli(other_source, other_factory.env, 'build', '--format', 'wheel'))
     env = project_environment(tmp_path / 'env')
-    with distribution_index(tmp_path / 'a', [lower, shared]) as a, distribution_index(tmp_path / 'b', [higher, shared]) as b:
+    with distribution_index(tmp_path / 'a', [lower, shared]) as a, distribution_index(tmp_path / 'b', [higher, other_shared]) as b:
         # Reverse the order from identical initial states to measure precedence.
         for name, sources, shared_origin in [
             ('ab', [('first', a + '/simple/', 'primary'), ('second', b + '/simple/', 'primary')], 'first'),
@@ -95,6 +100,12 @@ def test_primary_candidates_and_source_precedence(tmp_path):
             assert Version(records['combined-package']['version']) == Version('2.0')
             assert records['combined-package']['source']['reference'] == 'second'
             assert records['shared-release']['source']['reference'] == shared_origin
+            # Identical identities at different sources must retain their origin
+            # through installation, rather than just reporting a source label.
+            succeeded(project_cli(path, env, 'install', '--no-root'))
+            values = installed_values(path, env, ['shared-release'])['values']
+            assert values == {'shared-release': ('shared-release:1.0' if shared_origin == 'first'
+                                                else 'second repository contents')}
 
 
 def test_supplemental_candidate_gating_and_transitive_conflict(tmp_path):

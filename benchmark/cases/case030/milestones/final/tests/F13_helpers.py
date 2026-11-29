@@ -6,8 +6,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import run_command, run_python, write_text
-from F03_helpers import require_success
-from F04_helpers import delivered_extension
+from F00_configuration_support import require_success
+from F00_delivery_support import delivered_extension
 from F00_candidate import require_native_program
 
 
@@ -81,7 +81,11 @@ if __name__ == '__main__':
 def invalid(x: int):
     return nonexistent_name + x
 ''')
-    files = ['chosen/kernel.py', 'chosen/runner.py']
+    # A selected independent module is also a requested deliverable, even
+    # when no executable imports it. Preserve the dependent program as well.
+    write_text(root, 'chosen/standalone.py',
+               'def evaluate(x: int):\n    return 4 * x + 23\n')
+    files = ['chosen/kernel.py', 'chosen/runner.py', 'chosen/standalone.py']
     write_text(root, 'selection.txt', '\n'.join(files) + '\n')
     return files
 
@@ -114,6 +118,8 @@ def check_selected_delivery(output, session):
     assert extension_values(output / 'chosen', 'kernel',
         ['module.calculate(9, 4)', 'module.calculate(-5, 8)',
          'module.calculate(2, -7)'], session) == ([], [76, 8, 32])
+    assert extension_values(output / 'chosen', 'standalone',
+        ['module.evaluate(-3)', 'module.evaluate(8)'], session) == ([], [11, 55])
 
 
 def directory_project(root, *, cycle=False):

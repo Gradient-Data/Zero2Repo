@@ -21,22 +21,28 @@ def observer(tmp_path):
 def test_note_reference_order_labels_and_links(tmp_path, observer):
     first_declared = make_note('Declaredfirstbody', id='earlier', style='body')
     second_declared = make_note('Declaredsecondbody', id='later', style='body')
+    third = make_note('Thirdnotebody', id='third', style='body')
+    fourth = make_note('Fourthnotebody', id='fourth', style='body')
     explicit = make_note('Explicitnotebody', style='body')
     destination = tmp_path / 'labels'
     snap = note_snapshot(destination, [
-        first_declared, second_declared,
+        first_declared, second_declared, third, fourth,
         Paragraph(['Firstcall', NoteMarkerByID('later'), ' End']),
         Paragraph(['Secondcall ', NoteMarkerByID('earlier'), ' End']),
         Paragraph(['Namedcall ', NoteMarkerWithNote(explicit,
             custom_label=SingleStyledText('Harbor'), style='explicit'), ' End']),
         explicit,
-        Paragraph(['Againcall ', NoteMarkerByID('later'), ' End'])], observer)
+        Paragraph(['Againcall ', NoteMarkerByID('later'), ' End']),
+        Paragraph(['Thirdcall ', NoteMarkerByID('third'), ' End']),
+        Paragraph(['Fourthcall ', NoteMarkerByID('fourth'), ' End'])], observer)
     links = resolved_internal_links(destination.with_suffix('.pdf'), observer)
     for anchor, label, body in (
             ('Firstcall', '1', 'Declaredsecondbody'),
             ('Secondcall', '2', 'Declaredfirstbody'),
             ('Namedcall', 'Harbor', 'Explicitnotebody'),
-            ('Againcall', '1', 'Declaredsecondbody')):
+            ('Againcall', '1', 'Declaredsecondbody'),
+            ('Thirdcall', '3', 'Thirdnotebody'),
+            ('Fourthcall', '4', 'Fourthnotebody')):
         assert compact_line(snap, anchor) == anchor + label + 'End'
         assert list_label_text(snap, body) == label
         assert_note_destination(snap, links, anchor, body, label)

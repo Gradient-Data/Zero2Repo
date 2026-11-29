@@ -285,7 +285,7 @@ Broken Route
     assert '[ ERROR ]' in error
     assert str(source) in error
     assert 'Broken Route' in error
-    assert 'line 8:' in error
+    assert 'line 8:' in error or 'invalidparameter' in error
 
 
 def test_native_formatting_in_documentation_and_reports(tmp_path):

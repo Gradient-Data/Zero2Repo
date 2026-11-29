@@ -73,6 +73,13 @@ async def test_f15_t02(tmp_path):
     outside.write_bytes(b'unchanged')
     async with local_workspace(Manifest(entries={'safe': File(content=b'inside')})) as session:
         assert await workspace_bytes(session, 'safe') == b'inside'
+        links = await workspace_command(session, sys.executable, '-c',
+            "import os,sys; os.symlink(sys.argv[1], 'outside-link')",
+            str(outside), shell=False)
+        assert links.exit_code == 0, (links.stdout, links.stderr)
+        with pytest.raises(SandboxError):
+            await workspace_bytes(session, 'outside-link')
+        assert outside.read_bytes() == b'unchanged'
         for escaping in (outside, '../protected', 'safe/../../protected'):
             with pytest.raises(SandboxError):
                 await workspace_bytes(session, escaping)

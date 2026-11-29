@@ -182,7 +182,8 @@ async def test_f05_t04():
             return ToolGuardrailFunctionOutput.raise_exception("input-audit")
 
         guard = ToolInputGuardrail(check, name="tool-input-review")
-        tool.tool_input_guardrails = [guard]
+        tool.tool_input_guardrails = [
+            ToolInputGuardrail(lambda data: ToolGuardrailFunctionOutput.allow("precheck")), guard]
         model = RecordingModel([function_call(tool.name, {"value": "requested"}, "guarded")], "Continued.")
         agent = Agent(name="Worker", model=model, tools=[tool])
         if mode == "stop":
@@ -215,7 +216,8 @@ async def test_f05_t05():
             return ToolGuardrailFunctionOutput.raise_exception("output-audit")
 
         guard = ToolOutputGuardrail(check, name="tool-output-review")
-        tool.tool_output_guardrails = [guard]
+        tool.tool_output_guardrails = [
+            ToolOutputGuardrail(lambda data: ToolGuardrailFunctionOutput.allow("precheck")), guard]
         model = RecordingModel([function_call(tool.name, {"value": "produced"}, "guarded")], "Continued.")
         agent = Agent(name="Worker", model=model, tools=[tool])
         if mode == "stop":

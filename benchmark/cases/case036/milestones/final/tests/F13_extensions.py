@@ -232,7 +232,7 @@ const chosen=Array.from(doc.querySelectorAll('.test')).find(test=>
 return {messages:Array.from(chosen.querySelectorAll('.messages td.message')).map(e=>e.textContent),
         docs:Array.from(chosen.querySelectorAll('.metadata td.doc')).map(e=>e.textContent)};
 ''')
-    assert content['messages'] == ['replacement-content']
+    assert [m for m in content['messages'] if m != 'review accepted'] == ['replacement-content']
     assert content['docs'] == ['edited descendant documentation']
 
 

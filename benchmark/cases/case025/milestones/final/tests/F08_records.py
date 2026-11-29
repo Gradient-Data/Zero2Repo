@@ -26,8 +26,8 @@ def test_declarations_and_construction():
         def use():
             Record(name='a', active=True)
             Record(name='a', active=True, count=2)
-            Record(active=True)  # E: incompatible_call
-            Record(name='a')  # E: incompatible_call
+            Record(active=True)  # E: incompatible_call|incompatible_argument
+            Record(name='a')  # E: incompatible_call|incompatible_argument
             Record(name='a', active=True, count='bad')  # E: incompatible_argument
             good: Record = {'name': 'a', 'active': True}
             missing: Record = {'active': True}  # E: incompatible_assignment
@@ -39,11 +39,11 @@ def test_declarations_and_construction():
             Optional()
             class Invalid(TypedDict):
                 a: 42  # E: invalid_annotation
-                b: Required[NotRequired[int]]  # E: invalid_qualifier
-                c: Required[Required[int]]  # E: invalid_qualifier
-                d: NotRequired[NotRequired[int]]  # E: invalid_qualifier
-                e: ReadOnly[ReadOnly[int]]  # E: invalid_qualifier
-                f: ClassVar[int]  # E: invalid_qualifier
+                b: Required[NotRequired[int]]  # E: invalid_qualifier|invalid_typeddict
+                c: Required[Required[int]]  # E: invalid_qualifier|invalid_typeddict
+                d: NotRequired[NotRequired[int]]  # E: invalid_qualifier|invalid_typeddict
+                e: ReadOnly[ReadOnly[int]]  # E: invalid_qualifier|invalid_typeddict
+                f: ClassVar[int]  # E: invalid_qualifier|invalid_typeddict
     ''')
 
 

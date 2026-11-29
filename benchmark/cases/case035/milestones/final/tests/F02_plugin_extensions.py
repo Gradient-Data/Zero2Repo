@@ -33,7 +33,8 @@ def test_project_plugin_contributions_and_disabling(tmp_path):
     env = project_environment(tmp_path)
     addon = local_dependency(tmp_path / "addon")
     env = make_environment(env, updates={"ACCEPTANCE_ADDON": str(addon)})
-    env = installed_plugin(tmp_path, env, PROJECT_EXTENSION, group="velnora.plugin")
+    env = installed_plugin(tmp_path, env, PROJECT_EXTENSION, group="velnora.plugin",
+        additional_targets=("DescriptionExtension",))
     # Fresh, equivalent projects prevent earlier command state from forming the contrast.
     for disabled in (False, True):
         project = write_project(tmp_path / ("disabled" if disabled else "enabled"), PROJECT)

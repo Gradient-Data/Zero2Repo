@@ -26,14 +26,17 @@ def test_meson_dependency_and_toolchain_usage(tmp_path):
                  'extern char usage_link_value, caller_link_value;'))
     # Both selections are read, since Meson has a build type of its own by default.
     for configuration in ('Release', 'Debug'):
-        write_file(root / 'meson.build', '''project('consumer', 'c')
+        write_file(root / 'probe.cpp', '#if TOOLCHAIN_CXX != 5\n#error Caller C++ flags were not applied\n#endif\n')
+        write_file(root / 'meson.build', '''project('consumer', 'c', 'cpp')
 assert(get_option('buildtype') == '%s', 'Build configuration was not applied')
 assert(host_machine.system() == 'linux' and host_machine.cpu_family() == 'x86_64', 'Target platform was not applied')
 dep = dependency('nativeusage', method: 'pkg-config')
 executable('app', 'main.c', dependencies: dep)
+static_library('cxxprobe', 'probe.cpp')
 ''' % configuration.lower())
         cli_success(client, 'install', root, '-nr', *CMAKE_SETTINGS, '-s', 'build_type='+configuration,
                     '-c', 'tools.build:cflags=["-DTOOLCHAIN_COMPILE=13"]',
+                    '-c', 'tools.build:cxxflags=["-DTOOLCHAIN_CXX=5"]',
                     '-c', 'tools.build:exelinkflags=["-Wl,--defsym,caller_link_value=17"]')
         build = 'build-' + configuration
         native_command(client, root, 'meson', 'setup', build,
@@ -181,16 +184,25 @@ def test_autotools_dependency_and_toolchain_usage(tmp_path):
 #error Wrong target platform
 #endif
 ''' + source)
+        write_file(root / 'probe.cpp', '#if TOOLCHAIN_CXX != 5\n#error Caller C++ flags were not applied\n#endif\n' +
+                   ('#ifndef NDEBUG\n#error Release must disable assertions\n#endif\n'
+                    if configuration == 'Release' else
+                    '#ifdef NDEBUG\n#error Debug must retain assertions\n#endif\n'))
         write_file(root / 'Makefile.in', '''CC = @CC@
+CXX = @CXX@
 CPPFLAGS = @CPPFLAGS@
 CFLAGS = @CFLAGS@
+CXXFLAGS = @CXXFLAGS@
 LDFLAGS = @LDFLAGS@
 LIBS = @LIBS@
-app: main.c
+app: main.c probe.o
 \t$(CC) $(CPPFLAGS) $(CFLAGS) main.c -o app $(LDFLAGS) $(LIBS)
+probe.o: probe.cpp
+\t$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c probe.cpp -o probe.o
 ''')
         args = (*CMAKE_SETTINGS, '-s', 'build_type='+configuration,
                 '-c', 'tools.build:cflags=["-DTOOLCHAIN_COMPILE=13"]',
+                '-c', 'tools.build:cxxflags=["-DTOOLCHAIN_CXX=5"]',
                 '-c', 'tools.build:exelinkflags=["-Wl,--defsym,caller_link_value=17"]')
         cli_success(client, 'install', root, '-nr', *args)
         cli_success(client, 'build', root, '-nr', *args)

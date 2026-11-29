@@ -175,6 +175,18 @@ for flavor in ('pseudocode', 'rust', 'go'):
     assert again.kb.functions.function(name='continued_arithmetic').addr == addr
     assert again.kb.comments[addr] == 'review continued'
     assert again.kb.bookmarks.get_bookmark(addr).label == 'continued bookmark'
+    durable = run_python('''
+import sys
+from velnora.velnoradb import VelnoraDB
+q = VelnoraDB(nullpool=True).load(sys.argv[1])
+addr = int(sys.argv[2])
+assert q.kb.functions.function(name='continued_arithmetic').addr == addr
+assert q.kb.functions.function(name='saved_arithmetic') is None
+assert q.kb.comments[addr] == 'review continued'
+assert q.kb.bookmarks.get_bookmark(addr).label == 'continued bookmark'
+''', args=[str(db), str(addr)], timeout=90)
+    assert durable.returncode == 0, durable.stderr.decode()
+
 
 
 def test_execution_state_serialization_preserves_meaning_and_execution(tmp_path):

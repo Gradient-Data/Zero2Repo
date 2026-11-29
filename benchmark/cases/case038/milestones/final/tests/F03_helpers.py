@@ -12,8 +12,8 @@ def compiled_pattern(pattern, **options):
 
 def xml_content(element):
     """Read expanded names and mixed content without serialization choices."""
-    return (element.tag, dict(element.attrib), element.text,
-            [(xml_content(child), child.tail) for child in element])
+    return (element.tag, dict(element.attrib), element.text or '',
+            [(xml_content(child), child.tail or '') for child in element])
 
 
 # Unicode 16.0 UCD DerivedAge.txt and UnicodeData.txt: one newly assigned

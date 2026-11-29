@@ -86,16 +86,22 @@ def test_uninitialized_and_zero_policies():
     for options in (set(), {velnora.options.ZERO_FILL_UNCONSTRAINED_MEMORY},
                     {velnora.options.ZERO_FILL_UNCONSTRAINED_REGISTERS}):
         state = project.factory.blank_state(add_options=options)
-        for expression, zero_option in (
-                (state.memory.load(0x420000, 3), velnora.options.ZERO_FILL_UNCONSTRAINED_MEMORY),
-                (state.registers.load("r12"), velnora.options.ZERO_FILL_UNCONSTRAINED_REGISTERS)):
+        for expression, other, reread, zero_option in (
+                (state.memory.load(0x420000, 3), state.memory.load(0x430000, 3),
+                 state.memory.load(0x420000, 3), velnora.options.ZERO_FILL_UNCONSTRAINED_MEMORY),
+                (state.registers.load("r12"), state.registers.load("r13"),
+                 state.registers.load("r12"), velnora.options.ZERO_FILL_UNCONSTRAINED_REGISTERS)):
             assert expression.size() == (24 if zero_option == velnora.options.ZERO_FILL_UNCONSTRAINED_MEMORY else 64)
             if zero_option in options:
                 assert state.solver.eval_one(expression) == 0
+                assert state.solver.eval_one(other) == 0
             else:
                 assert expression.symbolic
                 for value in (0, 1, (1 << expression.size()) - 1, 0x5A39):
                     assert state.solver.satisfiable(extra_constraints=[expression == value])
+                assert state.solver.satisfiable(extra_constraints=[
+                    expression == 0, other == (1 << other.size()) - 1])
+            assert not state.solver.satisfiable(extra_constraints=[expression != reread])
 
 
 def test_copy_isolation():

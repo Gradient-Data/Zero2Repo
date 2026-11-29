@@ -93,7 +93,9 @@ async def test_f08_t01():
 async def test_f08_t02():
     # Uninspectable arguments require manual review without invoking the policy.
     # Approval of ordinary JSON still follows normal invocation validation.
-    cases = [("", "default"), ("   ", "invalid"), ("{", "invalid"),
+    # An empty argument string must pause for manual review; whether approval then runs the declared
+    # defaults or refuses it as invalid arguments is not fixed by the documents, so either is accepted.
+    cases = [("", "either"), ("   ", "invalid"), ("{", "invalid"),
              ("[]", "invalid"), ('{"number":NaN}', "nan"),
              ('{"number":Infinity}', "infinity"), ('{"number":-Infinity}', "negative infinity")]
     for arguments, outcome in cases:
@@ -121,7 +123,16 @@ async def test_f08_t02():
             assert policies == [] and effects == []
             continue
         state.approve(pending_calls(state)["numeric"])
-        if outcome == "invalid":
+        if outcome == "either":
+            try:
+                result = await execution_run(agent, state)
+            except ModelBehaviorError:
+                assert effects == []
+            else:
+                assert result.final_output == "Finished numeric."
+                assert tool_outputs(model.requests[-1])["numeric"] == "Application executed."
+                assert effects == [2.5]
+        elif outcome == "invalid":
             with pytest.raises(ModelBehaviorError):
                 await execution_run(agent, state)
             assert effects == []

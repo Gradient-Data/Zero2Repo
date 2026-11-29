@@ -26,7 +26,7 @@ entry = command.load()
 ready.write_text('loaded', encoding='utf-8')
 sys.argv[0] = 'velnora'
 try:
-    entry()
+    sys.exit(entry())
 except ImportError:
     ready.unlink()
     raise

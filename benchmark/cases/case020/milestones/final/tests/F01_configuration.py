@@ -210,7 +210,17 @@ def test_setting_domains_extensions_and_required_values(tmp_path):
     assert named_node(report, None)['settings']['deployment_tier'] == 'production'
     assert named_node(report, None)['info_invalid'] is None
     cli_success(client, 'install', '.', '-nr', '-s', 'deployment_tier=production')
-    for args in (('-s', 'unknown_axis=on', '-s', 'deployment_tier=staging'),
+    # Vary each built-in domain independently; no Cartesian product is needed.
+    for setting, values in (('arch', ('x86', 'x86_64', 'armv8')),
+                            ('build_type', ('Debug', 'Release', 'RelWithDebInfo', 'MinSizeRel'))):
+        for value in values:
+            node = named_node(graph_document(client, '.', '-s', 'deployment_tier=staging',
+                                            '-s', setting + '=' + value), None)
+            assert node['settings'][setting] == value
+            assert node['info_invalid'] is None
+    for args in (('-s', 'arch=InvalidArchitecture', '-s', 'deployment_tier=staging'),
+                 ('-s', 'build_type=InvalidMode', '-s', 'deployment_tier=staging'),
+                 ('-s', 'unknown_axis=on', '-s', 'deployment_tier=staging'),
                  ('-s', 'deployment_tier=invalid'),
                  ('-s', 'os=InvalidPlatform', '-s', 'deployment_tier=staging')):
         cli_rejection(client, 'graph', 'info', '.', '-nr', '--format=json', *args)

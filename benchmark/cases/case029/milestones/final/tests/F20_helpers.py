@@ -32,7 +32,7 @@ def workflow_source(kind, directory):
         custom = Handoff(tool_name="dynamic_route", tool_description="Runtime destination",
                          input_json_schema={"type": "object", "properties": {}},
                          on_invoke_handoff=resolve, agent_name="Dynamic destination")
-        root = Agent(name="Intake", tools=[workflow_tool("Validate")],
+        root = Agent(name="Intake", tools=[],
                      mcp_servers=[LocalCatalog(directory / "root", name="Directory").client()],
                      handoffs=[direct, custom])
     elif kind == "identities":
@@ -45,6 +45,10 @@ def workflow_source(kind, directory):
         root = Agent(name="Entry", handoffs=[first, handoff(second)])
     else:
         raise ValueError(f"Unknown workflow: {kind}")
+    if kind == "expansion":
+        # Re-render the same live definition after it gains a resource.
+        draw_graph(root)
+        root.tools.append(workflow_tool("Validate"))
     graph = draw_graph(root)
     if kind == "expansion":
         graph.save(filename=str(directory / "workflow.gv"))

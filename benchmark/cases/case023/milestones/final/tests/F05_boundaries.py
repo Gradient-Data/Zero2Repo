@@ -139,6 +139,16 @@ def test_word_transitions_in_each_character_mode(option_matching, unicode16):
         for atom, accepts in ((r"\w", is_word), (r"\W", lambda c: not is_word(c))):
             for atom_input in atom_inputs:
                 cases.extend(boundary_atom_cases(atom_input, atom, accepts, mode, is_word))
+        # Positive-count repetition must retain assertions at both ends of
+        # the selected run, including starts/ends inside an otherwise longer run.
+        repeated_text = "qqqq!!q!!!_99  q"
+        if mode != "Ascii":
+            repeated_text += "ééé!猫猫猫qΩΩΩ  "
+        for atom, accepts, repeat, maximum in (
+                (r"\w", is_word, "+", None),
+                (r"\W", lambda c: not is_word(c), "{1,3}", 3)):
+            cases.extend(boundary_atom_cases(repeated_text, atom, accepts, mode, is_word,
+                                             repeat=repeat, maximum=maximum))
     # Assertions between two consuming atoms are enforced there as well.
     for pattern, data, spans in ((r"q\bq", "qq", []), (r"!\b!", "!!", []),
                                  (r"ab\bcd", "abcd", []), (r"q\B!", "q!", []),

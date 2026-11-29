@@ -55,7 +55,7 @@ def test_agent_identity_and_certificate_modifications(tmp_path):
             key = velnora.read_private_key(path)
             cert = velnora.read_certificate(cert_path)
             async with velnora.connect_agent(str(socket)) as agent:
-                await agent.add_keys([(key, cert), velnora.read_private_key(other)])
+                await agent.add_keys([key, (key, cert), velnora.read_private_key(other)])
                 expected = {blob, cert_blob, other_blob}
                 assert agent_inventory(env) == expected
                 keys = {key.public_data: key for key in await agent.get_keys()}

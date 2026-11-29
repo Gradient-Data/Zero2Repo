@@ -25,12 +25,21 @@ def test_highest_artifact_version_for_current_name(tmp_path):
                                             project / "dist", version))
     artifacts.extend(versioned_artifacts(tmp_path / "foreign", env,
         project / "dist", "99.0", name="foreign-subject"))
+    # A release may contain more than one wheel build as well as its sdist: add a second wheel of the
+    # latest release that differs only by its Python tag (the published wheel-name form).
+    latest_wheel = next(path for path in artifacts
+        if path.suffix == '.whl' and distribution_identity(path) == ('build-subject', Version('1.10')))
+    fields = latest_wheel.name.split('-')
+    other_tag = 'py2.py3' if fields[2] != 'py2.py3' else 'py3'
+    additional = latest_wheel.with_name('-'.join([*fields[:2], other_tag, *fields[3:]]))
+    shutil.copyfile(latest_wheel, additional)
+    artifacts.append(additional)
     identities = {path: distribution_identity(path) for path in artifacts}
     latest = max(version for name, version in identities.values()
                  if name == "build-subject")
     expected = [path for path, (name, version) in identities.items()
                 if name == "build-subject" and version == latest]
-    assert len(expected) == 2
+    assert len(expected) == 3
     with package_repository(expected[0]) as repository:
         publishing_target(project, env, repository)
         succeeded(publish_call(project, env, "--repository", "private"))

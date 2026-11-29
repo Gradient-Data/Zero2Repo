@@ -70,10 +70,12 @@ def test_caption_lists_order_numbered_only_and_final_pages(tmp_path, observer):
                 Figure([Paragraph('Artworktwo'), Caption('Mountain')]),
                 Figure([Paragraph('Artworkthree'), Caption('Unlistedfigure', style='unnumbered')]),
                 TableWithCaption([Table(TableBody([table_row('Cellthree')])),
-                                  Caption('Unlistedtable', style='unnumbered')])]
+                                  Caption('Unlistedtable', style='unnumbered')]),
+                PageBreak(), Figure([Paragraph('Artworklast'), Caption('Wildflower')]),
+                TableWithCaption([Table(TableBody([table_row('Celllast')])), Caption('Basin')])]
         snap = navigation_snapshot(tmp_path / f'lists{populated}', elements, observer)
-        assert_navigation(snap, 'FIG', [('1', 'Seabird'), ('2', 'Mountain')] if populated else [])
-        assert_navigation(snap, 'TAB', [('1', 'Rainfall'), ('2', 'Altitude')] if populated else [])
+        assert_navigation(snap, 'FIG', [('1', 'Seabird'), ('2', 'Mountain'), ('3', 'Wildflower')] if populated else [])
+        assert_navigation(snap, 'TAB', [('1', 'Rainfall'), ('2', 'Altitude'), ('3', 'Basin')] if populated else [])
         content_line(snap, 'Listboundary')
         if populated:
             content_line(snap, 'Unlistedfigure')

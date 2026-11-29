@@ -237,6 +237,20 @@ def test_build_order_grouping_prerequisites_and_reduction(tmp_path):
         reduced = build_plan(client, grouping=grouping, reduced=True)
         assert reduced['reduced'] is True
         assert_chain_plan(reduced, {'top'})
+    # A join must retain every prerequisite, including when a cached branch is reduced away.
+    installation_package(client, tmp_path / 'side', 'side')
+    installation_package(client, tmp_path / 'join', 'join', body='    requires = "base/1.0", "side/1.0"\n')
+    for grouping in ('recipe', 'configuration'):
+        for reduced in (False, True):
+            plan = build_plan(client, grouping=grouping, reduced=reduced, reference='join/1.0')
+            names = {'side', 'join'} if reduced else {'base', 'side', 'join'}
+            rows = assert_chain_plan(plan, names)
+            levels = {ref.split('/')[0]: level for level, ref, _ in rows}
+            entries = {entry['ref'].split('/')[0]: entry for group in plan['order'] for entry in group}
+            key = 'ref' if grouping == 'recipe' else 'pref'
+            for name in names - {'join'}:
+                assert levels[name] < levels['join'], plan
+                assert entries[name][key] in entries['join']['depends'], plan
     # A reduced plan keeps a prerequisite that is built below an available intermediate binary.
     cli_success(client, 'install', '--requires=top/1.0', '-nr', '--build=missing')
     installation_package(client, tmp_path / 'apex', 'apex', body='''    def requirements(self):

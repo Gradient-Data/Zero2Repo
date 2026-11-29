@@ -181,8 +181,8 @@ class TestAlgorithm(unittest.TestCase):
                 name = 'aes%d_%s' % (bits, mode)
                 oid = '2.16.840.1.101.3.4.1.%d' % (offset + number)
                 if mode == 'ccm':
-                    params = {'aes_nonce': b'nonce-123456', 'aes_icvlen': 12}
-                    encoded = seq(octets(b'nonce-123456'), integer(12))
+                    params = {'aes_nonce': b'nonce-123456', 'aes_icvlen': 16}
+                    encoded = seq(octets(b'nonce-123456'), integer(16))
                 else:
                     # Non-structured modes deliberately receive an open value.
                     params = iv16 if mode in ('cbc', 'ofb') else OctetString(iv16)

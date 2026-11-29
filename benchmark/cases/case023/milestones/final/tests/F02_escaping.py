@@ -14,6 +14,10 @@ def test_literal_escaping_and_append(escaping, matching):
     # Ordinary punctuation, including characters that begin other escapes
     # when preceded by a backslash, must remain literal as well.
     literals.append("a<b>c\"%',/:;=@`")
+    # A literal remains complete beyond small fixed working buffers, including
+    # operators and multibyte scalars after the ordinary-text prefix.
+    literals.append("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+                    r"\.+*?()|[]{}^$#&-~_" + "é猫🦉")
     prefix = "(?:L|R):"
     specs = [{"text": text, "prefix": prefix} for text in literals]
     observations = escaping.json(specs).value

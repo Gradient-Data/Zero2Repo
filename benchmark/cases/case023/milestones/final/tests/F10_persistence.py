@@ -56,7 +56,9 @@ def test_restore_matching_on_new_inputs(persistence_api, unicode16):
     for pattern, options, warm, rows in cases:
         print("Persistence case:", pattern, options, flush=True)
         request = option_request(pattern, [operation("find_all", warm[0])], **options)
-        data = saved_bytes(save_observed(persistence_api, request, [warm[1]]))
+        data = saved_bytes(save_observed(persistence_api, request, [warm[1]],
+            after_actions=[operation("find_all", text) for text, _ in rows],
+            after_expected=[spans for _, spans in rows]))
         restore_observed(persistence_api, data,
                          [operation("find_all", text) for text, _ in rows],
                          [spans for _, spans in rows])

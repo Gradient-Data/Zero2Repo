@@ -16,6 +16,7 @@ def test_native_exports_results_and_shared_mutation(f09_host):
         "Current": reflect.ValueOf(&parcel),
         "Parcel": reflect.ValueOf((*Parcel)(nil)),
         "Ratio": reflect.ValueOf(float64(1.0/10.0)),
+        "Negative": reflect.ValueOf(float64(-1.0/10.0)),
         "Pair": reflect.ValueOf(func(n int, s string) (string, int) { return s + s, n*3 }),
         "Sum": reflect.ValueOf(func(base int, xs ...int) int {
             for _, x := range xs { base += x }; return base
@@ -23,10 +24,14 @@ def test_native_exports_results_and_shared_mutation(f09_host):
         "Bump": reflect.ValueOf(func(p *int, n int) { *p += n }),
         "Rename": reflect.ValueOf(func(p *Parcel, s string) { p.Label = s; p.Count++ }),
     }})
-    engine.ImportPackageConsts(map[string]map[string]string{"host": {"Ratio": "1/10"}})
+    engine.ImportPackageConsts(map[string]map[string]string{"host": {
+        "Ratio": "1/10", "Negative": "-1/10",
+    }})
     eval(`import "host"`, false)
     eval(`host.Shared`, true)
     eval(`host.Ratio * 3 == 0.3`, true)
+    // Both need exact registration: rounded binary floats fail these equalities.
+    eval(`host.Negative * 3 == -0.3`, true)
     eval(`s, n := host.Pair(7, "go"); host.Shared = s; host.Current.Count += 4`, false)
     eval(`s`, true)
     eval(`n`, true)
@@ -49,7 +54,7 @@ def test_native_exports_results_and_shared_mutation(f09_host):
 ''')
     assert observed == [
         {"Type": kind, "Value": value} for kind, value in [
-            ("string", "initial"), ("bool", True), ("string", "gogo"), ("int", 21),
+            ("string", "initial"), ("bool", True), ("bool", True), ("string", "gogo"), ("int", 21),
             ("string", "gogo"), ("int", 7),
             ("string", "host-update"), ("string", "host-side"), ("int", 12), ("int", 5),
             ("int", 5), ("int", 13), ("int", 4), ("int", 10),

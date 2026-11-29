@@ -47,6 +47,12 @@ def request_material(request):
                 else:
                     texts.extend(part['text'] for part in content
                                  if part['type'] in ('input_text', 'output_text'))
+    # Tool declarations also reach the model; which carrier holds skill or memory text is the product's.
+    for declared in request.get('tools') or []:
+        for field in ('name', 'description'):
+            value = declared.get(field) if isinstance(declared, dict) else getattr(declared, field, None)
+            if isinstance(value, str):
+                texts.append(value)
     return '\n'.join(texts)
 
 

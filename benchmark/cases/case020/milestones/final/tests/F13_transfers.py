@@ -270,6 +270,7 @@ def test_metadata_transfer_preserves_identity_and_empty_selection_reports(tmp_pa
         for value in ('initial metadata', 'updated metadata'):
             for reference in (node['ref'], binary_reference(node)):
                 write_file(transfer_path(publisher, reference, 'metadata') / 'notes' / 'keep.txt', value + reference)
+                write_file(transfer_path(publisher, reference, 'metadata') / 'notes' / 'second.txt', 'second ' + value + reference)
             traffic[0].clear()
             upload_report(publisher, '*', '--metadata=notes/*')
             writes = artifact_writes(traffic[0])
@@ -281,6 +282,7 @@ def test_metadata_transfer_preserves_identity_and_empty_selection_reports(tmp_pa
             for reference in (node['ref'], binary_reference(node)):
                 folder = transfer_path(reader, reference, 'metadata')
                 assert read_bytes(folder / 'notes' / 'keep.txt') == (value + reference).encode()
+                assert read_bytes(folder / 'notes' / 'second.txt') == ('second ' + value + reference).encode()
                 assert not (folder / 'private' / 'omit.txt').exists()
             assert selected_artifacts({'store0': remote_snapshot(publisher)}, 'store0') == before
         # The download pattern selects too: metadata the server holds outside it stays there.

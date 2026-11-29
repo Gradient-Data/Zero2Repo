@@ -2,7 +2,7 @@
 """Neural workloads using public module attributes and forward calls."""
 import velnora
 import torch
-from torch.distributions import constraints
+from velnora.distributions import constraints
 from velnora.nn import VelnoraModule, VelnoraParam, VelnoraSample
 
 

@@ -37,6 +37,13 @@ def test_instruction_and_procedure_edits(tmp_path):
         assert result.returncode == expected, result.stderr
         assert result.stdout == b'recovered data!\n'
 
+    # A subsequent edit after an earlier rendering must also be materialized.
+    reassembler.append_procedure('added_adjust', 'xor $7,%eax\nret\n')
+    reassembler.insert_asm(point, 'call added_adjust\n')
+    _, later = execute_reconstruction(tmp_path, reassembler.assembly(), name='edited_again')
+    assert [result.returncode for result in later] == [53 ^ 7, 56 ^ 7]
+    assert all(result.stdout == b'recovered data!\n' for result in later)
+
 
 def test_appended_data_content_size_and_permissions(tmp_path):
     project = reconstruction_input(tmp_path)

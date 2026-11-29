@@ -374,8 +374,9 @@ def test_json_stream(tmp_path):
             path = message["data"]["path"]["text"]
             printed[path] = printed.get(path, 0) + len(raw)
 
-    # Per-file statistics on the end message.
+    # Per-file statistics on the end message; these text files report no NUL.
     for data in _by_kind(msgs, "end"):
+        assert data["binary_offset"] is None, data
         path = data["path"]["text"]
         stats = data["stats"]
         assert (stats["matched_lines"], stats["matches"]) == expected_counts[path]

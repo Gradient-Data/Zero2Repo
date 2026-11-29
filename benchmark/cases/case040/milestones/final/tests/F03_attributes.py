@@ -203,7 +203,7 @@ def test_nested_hyperlink_scope_and_removal():
                                      (replacement, ['C', (removed, 'D'), 'E']), 'F']), outer)
     text, rows = resolved_render(screen, widget, 6)
     assert text == (b'ABCDEF',)
-    assert [(a.hyperlink.uri, a.hyperlink.id) for a in rows[0]] == [
+    assert [('', '') if a.hyperlink is None else (a.hyperlink.uri, a.hyperlink.id) for a in rows[0]] == [
         ('https://example.org/outer', 'group'), ('https://example.org/outer', 'group'),
         ('https://example.org/inner', 'part'), ('', ''),
         ('https://example.org/inner', 'part'), ('https://example.org/outer', 'group')]

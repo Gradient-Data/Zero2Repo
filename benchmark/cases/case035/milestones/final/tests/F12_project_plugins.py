@@ -18,20 +18,29 @@ from F12_helpers import (global_extension, plugin_contribution, provisioning_pro
 def test_required_plugins_reuse_provision_and_disable(tmp_path, current_product_wheel):
     env = provisioning_environment(tmp_path, current_product_wheel)
     wheel = provisioning_wheel(tmp_path / 'release', env, '2.0.0')
+    newer = provisioning_wheel(tmp_path / 'release-newer', env, '3.0.0')
+    companion = provisioning_wheel(tmp_path / 'companion', env, '1.0.0',
+        name='independent-extension', command='independent-count')
     global_env = global_extension(tmp_path / 'global', env)
     # The installed compatible release has no obtainable distribution or cache.
     shutil.rmtree(tmp_path / 'global' / 'plugin-source')
     cache = tmp_path / 'cache'
     if cache.exists():
         shutil.rmtree(cache)
-    with provisioning_repository(tmp_path, env, [wheel]) as url:
+    with provisioning_repository(tmp_path, env, [wheel, newer, companion]) as url:
         reused = provisioning_project(tmp_path / 'reuse', url, 'acceptance-extension="^1.0"')
         succeeded(project_cli(reused, global_env, 'install'))
         plugin_contribution(reused, global_env, '1.0.0')
         for label, active in (('missing', env), ('different', global_env)):
-            project = provisioning_project(tmp_path / label, url, 'acceptance-extension="^2.0"')
+            project = provisioning_project(tmp_path / label, url, 'acceptance-extension="^2.0"\nindependent-extension="^1.0"')
             succeeded(project_cli(project, active, 'install'))
             plugin_contribution(project, active, '2.0.0')
+            plugin_contribution(project, active, '1.0.0', command='independent-count')
+            declaration = project / 'pyproject.toml'
+            declaration.write_text(declaration.read_text().replace('^2.0', '^3.0'))
+            succeeded(project_cli(project, active, 'install'))
+            plugin_contribution(project, active, '3.0.0')
+            plugin_contribution(project, active, '1.0.0', command='independent-count')
         disabled = provisioning_project(tmp_path / 'disabled', url, 'acceptance-extension="^2.0"')
         succeeded(project_cli(disabled, global_env, '--no-plugins', 'install'))
         # Re-enabling loading alone must still see the original global release.

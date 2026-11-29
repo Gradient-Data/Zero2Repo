@@ -19,16 +19,16 @@ from F13_helpers import (maintenance_document, maintenance_requirements, mainten
 
 def test_add_groups_optional_and_requirement_attributes(tmp_path):
     factory = DistributionFactory(tmp_path / 'build')
-    wheels = [factory.create(n)[1] for n in ('main-member', 'group-member', 'extra-member', 'legacy-member', 'child-member')]
+    wheels = [factory.create(n)[1] for n in ('main-member', 'companion-member', 'group-member', 'extra-member', 'legacy-member', 'child-member')]
     wheels += [factory.create('parent-member', extras={'fast': ['child-member==1.0']})[1]]
     editable, _ = factory.create('editable-member')
     env = project_environment(tmp_path / 'env')
     with distribution_index(tmp_path / 'index', wheels) as url:
         project = dependency_project(tmp_path / 'project', url)
-        succeeded(project_cli(project, env, 'add', 'main-member==1.0'))
-        assert set(maintenance_requirements(maintenance_document(project)['project']['dependencies'])) == {'main-member'}
-        assert maintenance_versions(project) == {'main-member': Version('1.0')}
-        maintenance_installed(project, env, {'main-member': '1.0'})
+        succeeded(project_cli(project, env, 'add', 'main-member==1.0', 'companion-member==1.0'))
+        assert set(maintenance_requirements(maintenance_document(project)['project']['dependencies'])) == {'main-member', 'companion-member'}
+        assert maintenance_versions(project) == {n: Version('1.0') for n in ('main-member', 'companion-member')}
+        maintenance_installed(project, env, {'main-member': '1.0', 'companion-member': '1.0'})
         succeeded(project_cli(project, env, 'add', 'group-member==1.0', '--group', 'audit'))
         doc = maintenance_document(project)
         assert set(maintenance_requirements(doc['dependency-groups']['audit'])) == {'group-member'}
@@ -141,8 +141,15 @@ include-groups=["audit"]
                               absent=('first-parent', 'exclusive-leaf', 'duplicated-member'))
         succeeded(project_cli(project, env, 'remove', 'audit-member', '--group', 'audit'))
         doc = maintenance_document(project)
-        assert not doc.get('dependency-groups')
-        assert 'legacy' not in doc.get('tool', {}).get(legacy_key(), {}).get('group', {})
+        # The emptied group is removed together with every reference to it. Whether a group left empty only
+        # because its reference was removed is deleted as well is not fixed: it may stay, empty.
+        groups = doc.get('dependency-groups') or {}
+        assert 'audit' not in groups, groups
+        assert all(entries == [] for entries in groups.values()), groups
+        legacy = doc.get('tool', {}).get(legacy_key(), {}).get('group', {})
+        assert 'audit' not in legacy, legacy
+        assert 'audit' not in legacy.get('legacy', {}).get('include-groups', []), legacy
+        assert not legacy.get('legacy', {}).get('dependencies'), legacy
         assert set(maintenance_lock(project)) == {'retained-parent', 'shared-leaf'}
         maintenance_installed(project, env, {'shared-leaf': '1.0', 'retained-parent': '1.0'}, absent=('audit-member',))
         # A dependency present in two declarations must be removed from both.
@@ -236,7 +243,7 @@ def test_lock_only_and_preview_modes_preserve_their_scopes(tmp_path):
                 result = succeeded(project_cli(project, env, '--no-cache', command, *arguments, *flags))
                 if mode == 'dry-run':
                     expected_record, = operation_lines(report)
-                    assert expected_record in operation_lines(result.stdout), result.stdout
+                    assert {line for line in operation_lines(result.stdout) if not line[-1]} == {expected_record}, result.stdout
                     assert maintenance_files(project) == before
                 else:
                     assert maintenance_versions(project) == {n: Version(v) for n, v in expected.items()}

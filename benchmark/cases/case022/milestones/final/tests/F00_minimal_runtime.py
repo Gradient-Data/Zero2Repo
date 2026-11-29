@@ -21,7 +21,25 @@ def minimal_runtime_python(source, *, args=(), timeout=90):
     installed distributions; no availability flags or import hooks are patched.
     A product with a bundled decoder can still return the correct decoded data.
     """
-    pending = ['velnora']
+    # The product's base runtime is what importing it (and the product modules the script names)
+    # loads in the full environment: the documents never ask a product to declare its
+    # dependencies in its distribution metadata, so declared requirements alone are not enough.
+    # The script's own third-party imports are base runtime too. Optional decoders that the
+    # product loads only when it decodes stay absent.
+    modules = sorted({line.split()[1].split('.')[0]
+                      for line in source.splitlines() if line.startswith(('import ', 'from '))
+                      and not line.startswith('from __future__')})
+    product = sorted({line.split()[1] for line in source.splitlines()
+                      if line.startswith(('import velnora', 'from velnora'))} | {'velnora'})
+    probe = run_command([sys.executable, '-c', 'import importlib, json, sys\n'
+                         'sys.path.insert(0, "/app/src")\n'
+                         'for name in sys.argv[1:]: importlib.import_module(name)\n'
+                         'print(json.dumps(sorted({m.split(".")[0] for m in sys.modules})))', *product],
+                        timeout=timeout)
+    assert probe.returncode == 0, probe.stdout + probe.stderr
+    loaded = set(json.loads(probe.stdout.strip().splitlines()[-1])) | set(modules)
+    owners = importlib.metadata.packages_distributions()
+    pending = ['velnora', *sorted({owner for top in loaded for owner in owners.get(top, ())})]
     seen = set()
     packages = {}
     while pending:

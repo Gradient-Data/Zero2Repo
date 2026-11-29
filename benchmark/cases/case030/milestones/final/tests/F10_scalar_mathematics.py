@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from F01_helpers import translate_and_observe
-from F02_helpers import require_scalar
+from F00_source_support import translate_and_observe
+from F00_scalar_support import require_scalar
 from F10_helpers import mathematical_source
 
 

@@ -27,6 +27,23 @@ async def test_sessions_isolate_analysis_edits_and_closure(s, pid, binary, symbo
     assert projects[pid]['has_cfg'] is True
     assert projects[other]['has_cfg'] is False
     await build_analysis(s, other)
+    for key in (pid, other):
+        await tool_data(s, 'recover_calling_conventions', project_id=key)
+    # Language defaults belong to the selected session: changing one session's
+    # language leaves the other session's decompilations in its own language.
+    # The C output of the untouched session is still run, so a shared setting
+    # cannot pass by relabelling. (Go and Rust output forms are not interpreted:
+    # the documents fix their notation, not the constructs a decompiler emits.)
+    for changed, language, expected in (
+            (pid, 'go', ((pid, 'go'), (other, 'pseudocode'))),
+            (other, 'rust', ((pid, 'go'), (other, 'rust')))):
+        await tool_data(s, 'set_decompilation_flavor', project_id=changed, flavor=language)
+        for key, selected in expected:
+            dec = await tool_data(s, 'decompile_function', project_id=key, name='compute')
+            assert dec['flavor'] == selected
+            if selected == 'pseudocode':
+                for value in (0, 13):
+                    assert CObservation(c_function(dec['code'], 'compute')).run(value) == value + 9
     for key, old, new in [(pid, 'compute', 'first_compute'), (other, 'caller', 'second_caller')]:
         check_batch(await tool_data(s, 'rename', project_id=key, items=[rename_item(old, new)]), ['ok'])
     assert int((await inspect_function(s, pid, 'first_compute'))['address'], 16) == symbols['compute']
@@ -97,10 +114,17 @@ async def test_imports_exports_xrefs_and_call_relationships(s, pid, binary, symb
     await build_analysis(s, pid)
     for direction, address in [('to', symbols['message']), ('from', symbols['data_ref'])]:
         refs = await tool_data(s, 'get_xrefs', project_id=pid, address=hex(address), direction=direction)
-        assert (symbols['data_ref'], symbols['message']) in {
-            (int(r['from_address'], 16), int(r['to_address'], 16)) for r in refs['xrefs']}
+        pairs = {(int(r['from_address'], 16), int(r['to_address'], 16)) for r in refs['xrefs']}
+        assert (symbols['data_ref'], symbols['message']) in pairs
+        assert all((target if direction == 'to' else source) == address for source, target in pairs)
+    for direction in ('to', 'from'):
+        absent = await tool_data(s, 'get_xrefs', project_id=pid, address=hex(symbols['hidden_message']),
+                                 direction=direction)
+        assert absent['xrefs'] == []
     graph = await tool_data(s, 'get_callgraph', project_id=pid)
-    assert (symbols['caller'], symbols['compute']) in {(int(e['from'], 16), int(e['to'], 16)) for e in graph['edges']}
+    edges = {(int(e['from'], 16), int(e['to'], 16)) for e in graph['edges']}
+    assert {target for source, target in edges if source == symbols['caller']} == {symbols['compute']}
+    assert not {target for source, target in edges if source == symbols['compute']}
     assert {symbols[n] for n in ('caller', 'compute')} <= {int(n['address'], 16) for n in graph['nodes']}
 
 

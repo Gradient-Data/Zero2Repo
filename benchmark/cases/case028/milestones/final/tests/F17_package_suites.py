@@ -10,43 +10,11 @@ from F17_helpers import F12Proxy, f10_cli, f17_run, f17_sources
 
 
 def test_suite_timeout_default_override_and_disabled(f17_run):
-    # F17.T04. Configuration and real expiration are separate observations.
-    # TestMain brackets suite startup; the read delay is measured rather than
-    # accepting an arbitrary positive deadline. Actual default expiration is
-    # intentionally not observed (it alone exceeds the replay budget).
-    configuration = f17_sources('''package suite
-import ("fmt"; "os"; "testing"; "time")
-var started time.Time
-func TestMain(m *testing.M) {
-    started = time.Now()
-    os.Exit(m.Run())
-}
-func TestDeadline(t *testing.T) {
-    deadline, ok := t.Deadline()
-    remaining := -int64(time.Since(deadline))
-    observed := int64(time.Since(started))
-    note(fmt.Sprintf("%t %d %d", ok, remaining, observed))
-}
-''')
-    replacement = 17 + secrets.randbelow(13)
-    for flags, seconds in (((), 600), ((f"-timeout={replacement}s",), replacement),
-                           (("-timeout=0",), None)):
-        suite = f17_run(configuration, ("-v", *flags))
-        suite.passed(["TestDeadline"])
-        assert len(suite.effects) == 1, suite
-        enabled, remaining_ns, observed_ns = suite.effects[0].split()
-        remaining_ns, observed_ns = int(remaining_ns), int(observed_ns)
-        # Fail explicitly if scheduling prevents a discriminating observation.
-        assert 0 <= observed_ns <= 2_000_000_000, suite
-        if seconds is None:
-            assert enabled == "false", suite
-        else:
-            assert enabled == "true", suite
-            assert seconds * 1_000_000_000 - observed_ns <= remaining_ns <= seconds * 1_000_000_000, suite
-
-    # Identical finite workloads; only the timeout differs. Independent host
-    # monotonic intervals start at the execution marker, not process launch.
-    workload_seconds = 5 + secrets.randbelow(3)
+    # F17.T04. Observe expiration and completion, rather than trusting a
+    # reported deadline. The same finite source runs under every setting.
+    # Running beyond the ten-minute default is necessary to distinguish a
+    # reported setting from a hidden fixed execution cap. Arms run concurrently.
+    workload_seconds = 620 + secrets.randbelow(3)
     finished = "clock-finished-" + secrets.token_hex(8)
     files = f17_sources('''package suite
 import ("fmt"; "testing"; "time")
@@ -56,26 +24,29 @@ func TestClock(t *testing.T) {
     note("FINISHED")
 }
 '''.replace("WORKLOAD", str(workload_seconds)).replace("FINISHED", finished))
-    options = {"short": ("-timeout=2s",), "long": ("-timeout=15s",),
-               "disabled": ("-timeout=0",)}
-    with ThreadPoolExecutor(max_workers=3) as executor:
+    options = {"default": (), "short": ("-timeout=2s",),
+               "long": ("-timeout=660s",), "disabled": ("-timeout=0",)}
+    with ThreadPoolExecutor(max_workers=4) as executor:
         pending = {name: executor.submit(f17_run, files, ("-v", *flags),
-                                        timeout=45, start_marker=b"clock-start\n")
+                                        timeout=700, start_marker=b"clock-start\n")
                    for name, flags in options.items()}
         outcomes = {name: future.result() for name, future in pending.items()}
-    suite = outcomes["short"]
-    assert suite.process.returncode == 2, suite.process
-    assert b"panic: test timed out after 2s\n" in suite.process.stderr, suite.process
-    assert suite.cases("run") == ["TestClock"], suite.events
-    assert suite.effects == [], suite
-    # Half a second allows marker delivery/startup; up to two seconds allows
-    # scheduling at termination, still strictly before the finite workload.
-    assert 1.5 <= suite.suite_elapsed <= 4, suite
+    for name, duration, lower, upper in (("short", b"2s", 1.5, 4),
+                                         ("default", b"10m0s", 595, 615)):
+        suite = outcomes[name]
+        assert suite.process.returncode == 2, suite.process
+        assert b"panic: test timed out after " + duration + b"\n" in suite.process.stderr, suite.process
+        assert suite.cases("run") == ["TestClock"], suite.events
+        assert suite.effects == [], suite
+        # Host monotonic time starts at the execution marker. The margins
+        # allow delivery and scheduler delay, while the default still expires
+        # before the identical finite workload can complete.
+        assert lower <= suite.suite_elapsed <= upper, suite
     for name in ("long", "disabled"):
         suite = outcomes[name]
         suite.passed(["TestClock"])
         assert suite.effects == [finished], suite
-        assert workload_seconds - 0.5 <= suite.suite_elapsed <= workload_seconds + 5, suite
+        assert workload_seconds - 0.5 <= suite.suite_elapsed <= workload_seconds + 20, suite
 
 
 def test_local_default_import_targets_and_source_selection(f17_run, tmp_path):
@@ -156,9 +127,14 @@ func ExampleNoOutput() { note("not executable") }
         "TestZulu", "TestAlpha", "TestMiddle"], baseline.events
     assert [effect for effect in baseline.effects if effect in ("zulu", "child", "middle")] == [
         "zulu", "child", "middle"], baseline
-    selected = f17_run(files, ("-v", "-run=^$", "-bench=^BenchmarkCompute$", "-benchtime=1x"))
-    assert selected.process.returncode == 0, selected.process
-    assert selected.effects == ["bench:17"], selected
+    for iterations in (1, 7):
+        selected = f17_run(files, ("-v", "-run=^$", "-bench=^BenchmarkCompute$",
+                                  f"-benchtime={iterations}x"))
+        assert selected.process.returncode == 0, selected.process
+        # Calibration may invoke the benchmark before the requested run.
+        # Read the final loop's actual computed effect, not reported timing/N.
+        assert selected.effects and selected.effects[-1] == f"bench:{17*iterations}", selected
+        assert all(effect.startswith("bench:") for effect in selected.effects), selected
     # For three tests, each of the six permutations has probability 1/6.
     # With 128 independent fresh runs, the probability of missing any order
     # is at most 6*(5/6)**128 < 4.5e-10. The chance a bin reaches 64 is
@@ -293,7 +269,9 @@ func BenchmarkFailure(b *testing.B) { note("benchmark"); BENCH }
     # Go testing does not start benchmarks after ordinary tests have failed.
     bench_failure = f17_run(f17_sources(failing), (*flags, "-run=^$"))
     assert bench_failure.process.returncode == 1, bench_failure.process
-    assert bench_failure.cases("fail") == ["BenchmarkFailure"], bench_failure.events
+    # The Contract fixes no name form for benchmark records; Go appends the GOMAXPROCS suffix.
+    assert [re.sub(r"-\d+$", "", name) for name in bench_failure.cases("fail")] == ["BenchmarkFailure"], \
+        bench_failure.events
     assert bench_failure.effects == ["benchmark"], bench_failure
 
     # Go's Output is an ordered sequence; Unordered output is a multiset,

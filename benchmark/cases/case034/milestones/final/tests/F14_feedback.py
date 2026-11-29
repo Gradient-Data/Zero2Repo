@@ -62,8 +62,10 @@ def test_integral_action_and_dimensions():
 
 def test_supplied_estimator_and_state_dimensions():
     plant = ct.ss([[-1]], [[1]], [[1]], [[0]], inputs=['u'], outputs=['y'], name='plant')
-    estimator = ct.ss([[-3]], [[1, 2]], [[1]], [[0, 0]],
-                      inputs=['u', 'y'], outputs=['estimate'], name='observer')
+    # The same estimator with its inputs in the product's estimator convention (measurements, then known
+    # controls), so wiring it by signal name or by position gives one result.
+    estimator = ct.ss([[-3]], [[2, 1]], [[1]], [[0, 0]],
+                      inputs=['y', 'u'], outputs=['estimate'], name='observer')
     ctrl, closed = ct.create_statefbk_iosystem(plant, np.array([[2.]]), estimator=estimator)
     assert_allclose(ctrl.output(0, [], [1, .5, -.4]), [3.3])
     t = np.linspace(0, 2, 41)

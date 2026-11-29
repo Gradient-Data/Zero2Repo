@@ -103,7 +103,7 @@ def test_name_validation_collisions_and_unchanged_edits(tmp_path):
                   key=lambda v: -1 if v.arg_index is None else v.arg_index)
     args = [v for v in args if v.kind == 'argument']
     original = function.name
-    for invalid in ('', '9start', 'has-dash', 'has space'):
+    for invalid in ('', '9start', 'has-dash', 'has space', 'naïve', 'λvalue'):
         with pytest.raises(InvalidNameError):
             rename_function(project, function, invalid)
         with pytest.raises(InvalidNameError):

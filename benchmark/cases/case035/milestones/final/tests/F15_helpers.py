@@ -33,7 +33,7 @@ def equivalent_constraint(text, accepted, rejected):
     assert all(Version(v) not in spec for v in rejected), text
 
 
-def inspection_tree(text):
+def inspection_tree(text, *, constraints=None):
     """Read root/name lines and four-column tree edges, retaining ancestry."""
     paths = []
     stack = []
@@ -47,10 +47,14 @@ def inspection_tree(text):
             stack = stack[:depth]
             stack.append(canonicalize_name(match[2]))
             paths.append((tuple(stack), bool(re.search(r'\s\([^()]+\)\s*$', match[3]))))
+            if constraints is not None:
+                constraints.append((tuple(stack), re.sub(r'\s\([^()]+\)\s*$', '', match[3]).strip()))
         else:
             match = re.fullmatch(r'([A-Za-z0-9_.-]+) (\S+)(?: .*)?', line)
             assert match, text
             Version(match[2])
+            if constraints is not None:
+                constraints.append(((canonicalize_name(match[1]),), '==' + match[2]))
             stack = [canonicalize_name(match[1])]
             paths.append((tuple(stack), False))
     return Counter(paths)

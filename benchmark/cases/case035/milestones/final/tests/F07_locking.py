@@ -184,7 +184,7 @@ def test_integrity_and_unusable_locks_require_explicit_regeneration(tmp_path):
         recorded['package'][0]['files'][0]['hash'] = algorithm + ':' + '0' * len(digest)
         # Consume earlier supported formats in fresh environments, rather than
         # merely accepting their version labels during project validation.
-        for version in ('1.0', '2.0'):
+        for version in ('1.0', '2.9'):
             supported = tmp_path / ('supported-format-' + version)
             shutil.copytree(path, supported, ignore=shutil.ignore_patterns('.venv'))
             (supported / 'velnora.lock').write_text(relabelled(version))
@@ -196,6 +196,7 @@ def test_integrity_and_unusable_locks_require_explicit_regeneration(tmp_path):
             ('integrity', valid),
             ('recorded-identity', dumps(recorded)),
             ('unreadable', '[metadata\n'),
+            ('too-old', relabelled('0.9')),
             ('unsupported', relabelled('3.0'))]:
             target = tmp_path / label
             shutil.copytree(path, target, ignore=shutil.ignore_patterns('.venv'))

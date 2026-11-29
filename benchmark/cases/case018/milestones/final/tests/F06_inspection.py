@@ -33,9 +33,14 @@ def test_disassembly_extents_and_instruction_limits():
             assert second.mnemonic.lower() == 'add'
             assert second.reg_name(second.operands[0].reg).lower() == 'eax'
             assert second.operands[1].imm == 5
-    supplied = project.factory.block(base + 0x80, byte_string=bytes.fromhex('b863000000'), size=5)
-    assert supplied.instruction_addrs == [base + 0x80]
-    assert supplied.capstone.insns[0].insn.operands[1].imm == 99
+    for address in (base, base + 0x80):
+        supplied = project.factory.block(address, byte_string=bytes.fromhex('b863000000'), size=5)
+        assert supplied.instruction_addrs == [address]
+        assert supplied.capstone.insns[0].insn.operands[1].imm == 99
+        offset = project.arch.registers['rax'][0]
+        registers, memory = evaluate_vex_effects(supplied.vex, {}, {}, only_offsets=[offset])
+        assert registers[offset] == 99
+        assert memory == {}
 
 
 def test_undecodable_bytes_do_not_invent_instructions():

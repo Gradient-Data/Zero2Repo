@@ -8,9 +8,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from F00_oracle import host_numpy as np
 from _helpers import write_text
-from F01_helpers import translate_and_observe
-from F02_helpers import python_namespace
-from F05_helpers import interactive_session, load_session_module, require_exception
+from F00_source_support import translate_and_observe
+from F00_scalar_support import python_namespace
+from F00_interactive_support import interactive_session, load_session_module, require_exception
 from F09_helpers import OBJECT_SOURCE, REFERENCE_SOURCE, OPERATOR_SPECS, operator_program
 
 
@@ -38,6 +38,18 @@ def test_class_initialization_methods_and_properties(tmp_path):
                     expected.initialize(7)
                     assert obj.extra == expected.extra
                     assert obj.total == expected.total
+                    # Keep two separately constructed instances alive. A
+                    # per-class singleton or shared allocation must not make a
+                    # later construction/update replace the first one's state.
+                    other = cls(value + 9, size)
+                    expected_other = reference.State(value + 9, size)
+                    for amount in (0, -5):
+                        other.update(amount)
+                        expected_other.update(amount)
+                        for actual, oracle in ((obj, expected), (other, expected_other)):
+                            assert (actual.value, actual.extra, actual.total) == (
+                                oracle.value, oracle.extra, oracle.total)
+                            np.testing.assert_array_equal(actual.data, oracle.data)
 
         interactive_session(root / 'session', exercise)
 

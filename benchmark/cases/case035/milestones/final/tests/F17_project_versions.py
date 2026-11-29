@@ -34,12 +34,15 @@ def test_read_replace_preview_and_invalid_version(tmp_path):
 
 def test_stable_release_and_initial_prerelease_increments(tmp_path):
     env = project_environment(tmp_path / "environment")
-    for rule, expected in (
-        ("major", "3.0.0"), ("minor", "2.7.0"), ("patch", "2.6.10"),
-        ("premajor", "3.0.0a0"), ("preminor", "2.7.0a0"),
-        ("prepatch", "2.6.10a0"),
+    for initial, rule, expected in (
+        ("7.8.9", "major", "8.0.0"),
+        ("12.19.99", "minor", "12.20.0"),
+        ("0.0.9", "patch", "0.0.10"),
+        ("0.9.9", "premajor", "1.0.0a0"),
+        ("4.9.8", "preminor", "4.10.0a0"),
+        ("8.2.9", "prepatch", "8.2.10a0"),
     ):
-        project = version_project(tmp_path / rule, "2.6.9")
+        project = version_project(tmp_path / rule, initial)
         check_version_change(project, env, rule, expected)
 
 

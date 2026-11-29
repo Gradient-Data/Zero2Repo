@@ -32,7 +32,7 @@ def exercise(s):
         for kind in ('def', 'cpdef'):
             path = project.write('bad_boundary.pyx', f'{kind} bad(int *value):\n    pass\n')
             result = translate_source(project, path)
-            assert result.returncode != 0
+            assert result.returncode == 1
             assert source_diagnostics(result, path), result.text('stderr')
 
 
@@ -77,7 +77,7 @@ def invoke(int x):
                           'int (*pointer)(int) noexcept'):
             path = project.write('incompatible.pyx', template.format(signature=signature))
             result = translate_source(project, path)
-            assert result.returncode != 0
+            assert result.returncode == 1
             assert source_diagnostics(result, path), result.text('stderr')
 
 

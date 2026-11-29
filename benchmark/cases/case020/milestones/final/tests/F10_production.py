@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import shlex
+import secrets
 import sys
 
 from _helpers import read_bytes, read_json, write_file
@@ -13,7 +14,7 @@ from F05_helpers import dependency_recipe, dependency_edge
 from F06_helpers import binary_reference
 from F10_helpers import (archive_input, consume_artifact, create_production, digest_source,
                          git_source_repository, production_failure, production_recipe,
-                         source_recipe, standard_digests, consumer_test_recipe)
+                         source_recipe, standard_digests, consumer_test_recipe, canonical_local_coordinates)
 
 
 def test_source_materialization_and_rejection(tmp_path):
@@ -33,7 +34,10 @@ def test_source_materialization_and_rejection(tmp_path):
 def test_archive_extraction_patch_and_failures(tmp_path):
     client = recipe_client(tmp_path)
     archive = archive_input(tmp_path / 'http')
-    patch = '--- a/value.txt\n+++ b/value.txt\n@@ -1 +1 @@\n-copper\n+silver\n'
+    # Separate hunks and files distinguish partial application from the full patch.
+    patch = ('--- a/value.txt\n+++ b/value.txt\n@@ -1 +1 @@\n-copper\n+silver\n'
+             '@@ -5 +5 @@\n-bronze\n+gold\n'
+             '--- a/nested/changed.txt\n+++ b/nested/changed.txt\n@@ -1 +1 @@\n-oak\n+pine\n')
     with configuration_http(archive.parent) as url:
         def prepare(folder, address, diff):
             root = source_recipe(folder, '''        from velmora.tools.files import get, patch
@@ -45,7 +49,8 @@ def test_archive_extraction_patch_and_failures(tmp_path):
         for name in ('sources.zip', 'sources.tar.gz'):
             root = prepare(tmp_path / ('valid-' + name), url + '/' + name, patch)
             cli_success(client, 'source', root)
-            assert read_bytes(root / 'selected-source/value.txt') == b'silver\n'
+            assert read_bytes(root / 'selected-source/value.txt') == b'silver\nstable-1\nstable-2\nstable-3\ngold\n'
+            assert read_bytes(root / 'selected-source/nested/changed.txt') == b'pine\n'
             assert read_bytes(root / 'selected-source/nested/keep.txt') == b'unchanged\n'
         missing = prepare(tmp_path / 'unavailable', url + '/unavailable.zip', patch)
         production_failure(client, 'source', missing, affected='specimen/2.7')
@@ -57,7 +62,9 @@ def test_download_standard_integrity_algorithms(tmp_path):
     client = recipe_client(tmp_path)
     # Binary data spans many digest blocks and common read buffers, including NULs and
     # non-UTF8 bytes, so only a digest of the complete ordered bytes matches.
-    payload = bytes(range(256)) * 800 + b'ordered final bytes\x00\xff'
+    # Fresh, nonperiodic blocks make byte order observable and avoid memorized digests.
+    # Correct hashing has no statistical tolerance: the independent digest is exact.
+    payload = bytes(range(256)) + secrets.token_bytes(205123) + b'ordered final bytes\x00\xff'
     write_file(tmp_path / 'http/payload.bin', payload)
     digests = standard_digests(payload)
     with configuration_http(tmp_path / 'http') as url:
@@ -111,7 +118,7 @@ def test_git_commit_branch_tag_and_recorded_acquisition(tmp_path):
         assert git_command(selected, client.env, 'rev-parse', 'HEAD') == commit
         coordinates = read_json(receipt)
         assert coordinates['commit'] == commit
-        assert Path(coordinates['url']).resolve() == repository.resolve()
+        assert canonical_local_coordinates(receipt)['url'] == str(repository.resolve())
         replay = source_recipe(tmp_path / ('replay-%s' % index), '''        from velmora.tools.scm import Git
         git = Git(self)
         git.clone(%r, target=".")
@@ -139,10 +146,10 @@ def test_git_capture_respects_selected_scope(tmp_path):
         save(self, %r, json.dumps(dict(url=url, commit=commit)))
 ''' % (str(repository / 'scope'), str(receipt)))
     cli_success(client, 'source', root)
-    assert read_json(receipt) == {'url': str(repository), 'commit': expected}
+    assert canonical_local_coordinates(receipt) == {'url': str(repository), 'commit': expected}
     write_file(repository / 'value.txt', 'outside selected scope\n')
     cli_success(client, 'source', root)
-    assert read_json(receipt) == {'url': str(repository), 'commit': expected}
+    assert canonical_local_coordinates(receipt) == {'url': str(repository), 'commit': expected}
     # A new, never committed file inside the scope is an uncommitted change too.
     added = write_file(repository / 'scope/added.txt', 'never committed\n')
     production_failure(client, 'source', root, affected='specimen/2.7', cause=str(repository / 'scope'))

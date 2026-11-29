@@ -268,6 +268,13 @@ def test_rebuild_reflects_current_tree(tmp_path):
     r, _ = _indexed_answer(root, keep)
     assert out_lines(r) == [f"./keep.txt:{keep}"]
 
+    # These accepted controls preserve a complete publication (FP-06 scope,
+    # FP-06.02). Reuse the rebuilt corpus rather than just checking exit status.
+    for flag in ("--force", "--hidden"):
+        build_index(root, [flag])
+        assert _files_listing(root)[1] == ["./edit.txt", "./keep.txt", "./new.txt"]
+        assert out_lines(_indexed_answer(root, edited_new)[0]) == [f"./edit.txt:{edited_new}"]
+
 
 # F06.T08
 def test_index_directory_layout_and_missing_lookup(tmp_path):

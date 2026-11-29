@@ -1,4 +1,4 @@
-# feature: F04
+# feature: F00
 """Native delivery observations and independent source consumers."""
 import importlib.machinery
 import json
@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import run_command, run_python, write_text
-from F03_helpers import require_success
+from F00_configuration_support import require_success
 from F00_candidate import require_native_extension, require_native_program
 
 DELIVERY_SOURCE = '''def calculate(x: int, y: int) -> int:

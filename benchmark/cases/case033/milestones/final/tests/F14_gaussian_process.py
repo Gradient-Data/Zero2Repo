@@ -146,7 +146,9 @@ def test_f14_t04():
         for approx in ['DTC', 'FITC', 'VFE', None]:
             velnora.clear_param_store()
             kernel = gp_kernel()
-            model = m.SparseGPRegression(x, y, kernel, u, noise=torch.tensor(.4), approx=approx, jitter=0.)
+            # None stands for the omitted option (the Contract lists only DTC, FITC and VFE as values).
+            model = m.SparseGPRegression(x, y, kernel, u, noise=torch.tensor(.4), jitter=0.,
+                                         **({} if approx is None else {'approx': approx}))
             kuu = bilinear_cov(u, u, kernel)
             kuf = bilinear_cov(u, x, kernel)
             q = kuf.T @ np.linalg.solve(kuu, kuf)

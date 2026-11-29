@@ -96,14 +96,25 @@ optional-group="1.0"
             seed_installation(project, seeded_env, wheels)
             succeeded(project_cli(project, seeded_env, 'install', '--only-root'))
             before = installation_state(project, seeded_env, names)['installed']
+            assert installation_probe(project, seeded_env,
+                'import sample_project,json; print(json.dumps(sample_project.main()))') == 0
             assert 'pip' in before and 'sample-project' in before
             succeeded(project_cli(project, seeded_env, action, '--no-root'))
             after = installation_state(project, seeded_env, ['required-package'])
             assert after['values'] == {'required-package': 'required-package:1.0'}
             assert after['installed']['pip'] == before['pip']
             assert after['installed']['sample-project'] == before['sample-project']
+            # Retained distribution metadata alone does not preserve an editable root.
+            assert installation_probe(project, seeded_env,
+                'import sample_project,json; print(json.dumps(sample_project.main()))') == 0
             for name in names[1:]:
                 assert (name in after['installed']) == (action == 'install')
+            # Exercise the retained installer, including a real installation after sync.
+            succeeded(run_cli((str(installation_python(project, seeded_env)), '-m', 'pip'),
+                ('install', '--no-index', '--no-deps', '--no-compile', '--force-reinstall', str(wheels[-1])),
+                cwd=project.parent, env=make_environment(seeded_env, remove=('PYTHONPATH',)), timeout=120))
+            assert installation_state(project, seeded_env, ['unrelated-package'])['values'] == {
+                'unrelated-package': 'unrelated-package:1.0'}
         # A real system-site environment exposes an external distribution. Sync
         # may remove local packages but must leave this external package intact.
         project = installation_clone(template, tmp_path / 'system-project')
@@ -336,10 +347,13 @@ def test_dry_run_reports_actions_without_applying_changes(tmp_path):
             before_environment = snapshot_tree(project / '.venv')
             result = succeeded(project_cli(project, env, action, '--no-root', '--dry-run'))
             lines = operation_lines(result.stdout)
-            assert ('Installing', 'preview-install', (Version('1.0'),), False) in lines, result.stdout
-            assert ('Updating', 'preview-update', (Version('1.0'), Version('2.0')), False) in lines, result.stdout
-            # Only synchronization proposes removing the unrelated installed package.
-            assert (('Removing', 'preview-remove', (Version('1.0'),), False) in lines) == (action == 'sync'), result.stdout
+            expected = {
+                ('Installing', 'preview-install', (Version('1.0'),), False),
+                ('Updating', 'preview-update', (Version('1.0'), Version('2.0')), False),
+            }
+            if action == 'sync':
+                expected.add(('Removing', 'preview-remove', (Version('1.0'),), False))
+            assert {line for line in lines if not line[-1]} == expected, result.stdout
             assert snapshot_files([project / 'pyproject.toml', project / 'velnora.lock']) == before_files
             assert snapshot_tree(project / '.venv') == before_environment
             assert installation_state(project, env)['installed'] == before_packages

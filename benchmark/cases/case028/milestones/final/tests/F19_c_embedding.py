@@ -40,16 +40,19 @@ def test_c_empty_result_error_and_host_continuation(f19_c_driver):
         ("after-error.go", "total + 4"),
         ("continue.go", "advance()"),
         ("continued.go", "total"),
+        ("runtime-error.go", 'panic("C-boundary failure")'),
+        ("after-panic.go", "total + 6"),
     ])
-    for index in (0, 1, 2, 3, 4, 6, 7, 8):
+    for index in (0, 1, 2, 3, 4, 6, 7, 8, 10):
         assert records[index]["status"] == 0, records[index]
         assert records[index]["error"] is None, records[index]
     for index, expected in [(0, "31"), (1, ""), (4, "17"),
-                            (6, "21"), (8, "29")]:
+                            (6, "21"), (8, "29"), (10, "35")]:
         f19_c_result(records[index], expected)
-    failure = records[5]
-    assert failure["status"] == -1, failure
-    assert failure["result"] is None, failure
-    assert isinstance(failure["error"], str) and failure["error"], failure
+    for index in (5, 9):
+        failure = records[index]
+        assert failure["status"] == -1, failure
+        assert failure["result"] is None, failure
+        assert isinstance(failure["error"], str) and failure["error"], failure
     # Error prose is not a contract; the separate error parameter and status
     # are. Subsequent exact results above prove the host continued real work.

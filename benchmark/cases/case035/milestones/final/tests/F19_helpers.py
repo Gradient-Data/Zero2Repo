@@ -132,3 +132,52 @@ print(json.dumps({'version': p.version, 'requirements': p.requires,
               for f in p.files if str(f).startswith('velnora/') and str(f).endswith('.py')}}))'''
     return parse_json(succeeded(run_python(env['F12_RUNTIME_PYTHON'], source,
                                           cwd=project, env=env)).stdout)
+
+
+def preview_versions(text, before, artifacts, *, roots):
+    """Check proposed releases against the independent repository artifacts."""
+    from packaging.utils import parse_wheel_filename
+    from packaging.version import Version
+    from packaging.requirements import Requirement
+    from zipfile import ZipFile
+    from _helpers import parse_metadata
+
+    available = set()
+    dependencies = {}
+    for artifact in artifacts:
+        name, version, _, _ = parse_wheel_filename(artifact.name)
+        available.add((name, version))
+        with ZipFile(artifact) as archive:
+            metadata, = [member for member in archive.namelist()
+                         if member.endswith('.dist-info/METADATA')]
+            requirements = parse_metadata(archive.read(metadata)).get_all('Requires-Dist', [])
+        dependencies.setdefault(name, []).extend(Requirement(text) for text in requirements)
+    # Union available release alternatives, allowing any compatible solution.
+    # Traverse applicable requirements and requested extras from the real roots;
+    # include earlier releases so legitimate removals remain observable.
+    relevant = {canonicalize_name(name) for name in roots}
+    pending = [(name, frozenset()) for name in relevant]
+    visited = set()
+    while pending:
+        name, extras = pending.pop()
+        if (name, extras) in visited:
+            continue
+        visited.add((name, extras))
+        for requirement in dependencies.get(name, ()):
+            if requirement.marker is not None and not any(
+                    requirement.marker.evaluate({'extra': extra}) for extra in {'', *extras}):
+                continue
+            dependency = canonicalize_name(requirement.name)
+            relevant.add(dependency)
+            pending.append((dependency, frozenset(requirement.extras)))
+    operations = operation_lines(text)
+    for action, name, versions, skipped in operations:
+        if not skipped:
+            assert name in relevant, (name, relevant)
+        if skipped or action == 'Removing':
+            assert name in before and Version(before[name]) == versions[0], (name, versions, before)
+        else:
+            assert (name, versions[-1]) in available, (name, versions, available)
+            if action in ('Updating', 'Downgrading'):
+                assert name in before and Version(before[name]) == versions[0], (name, versions, before)
+    return operations

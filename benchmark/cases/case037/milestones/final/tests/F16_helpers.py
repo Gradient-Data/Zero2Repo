@@ -152,7 +152,15 @@ def display_options(display, **overrides):
 async def remote_display(display, address):
     host, suffix = display.rsplit(':', 1)
     number = int(suffix.split('.')[0])
-    reader, writer = await bounded(asyncio.open_connection(address, 6000 + number))
+    candidates = [address] + [info[4][0] for info in socket.getaddrinfo(host.strip('[]'), None, type=socket.SOCK_STREAM)
+                              if info[4][0] != address]
+    for index, candidate in enumerate(dict.fromkeys(candidates)):
+        try:
+            reader, writer = await bounded(asyncio.open_connection(candidate, 6000 + number))
+            break
+        except OSError:
+            if index == len(dict.fromkeys(candidates)) - 1:
+                raise
     try:
         yield reader, writer
     finally:

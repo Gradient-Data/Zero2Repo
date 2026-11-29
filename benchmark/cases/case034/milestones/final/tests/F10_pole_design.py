@@ -46,7 +46,9 @@ def test_poles_zeros_damping_and_maps():
             assert_unordered_roots(data[i].zeros, zeros[i])
             assert_unordered_roots(complex_coordinates(plot.lines[i, 0]), roots[i])
             assert_unordered_roots(complex_coordinates(plot.lines[i, 1]), zeros[i])
-            assert plot.lines[i, 0][0].get_label() == ['oscillator', 'square'][i]
+            # A pole label identifies its own system label (and not the other's); extra words are allowed.
+            names, label = ['oscillator', 'square'], plot.lines[i, 0][0].get_label()
+            assert names[i] in label and names[1 - i] not in label, label
 
 
 def test_root_locus_data_plots_and_rejection():

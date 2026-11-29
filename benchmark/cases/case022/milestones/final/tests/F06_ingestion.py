@@ -123,6 +123,8 @@ def test_projection_and_row_conditions(tmp_path):
              ([('key', '>', 3)], ['d']), ([('key', '>=', 3)], ['c', 'd']),
              ([('key', 'in', [1, 4])], ['a', 'd']), ([('key', 'not in', [1, 4])], ['b', 'c']),
              ([('key', '>', 1), ('key', '<', 4)], ['b', 'c']),
+             # Each predicate must use its own column, even with projection.
+             ([('key', '>=', 2), ('label', '!=', 'c')], ['b', 'd']),
              ([[('key', '<', 2)], [('key', '>', 3)]], ['a', 'd'])]
     for format_name in ['parquet', 'vortex']:
         path = write_binary_table(tmp_path, format_name, table)

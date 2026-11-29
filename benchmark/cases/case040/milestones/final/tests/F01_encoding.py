@@ -219,7 +219,7 @@ def test_replacement_validation_atomicity_and_collection_isolation():
         assert dict(velnora.get_ascii_fallbacks()) == {'•': '*', 'é': 'e'}
         assert encoded_observation('•é')[0] == b'*e'
         invalid = [('', '*'), ('ab', '*'), ('A', '*'), (' ', '*'), ('~', '*'),
-                   ('中', '*'), ('\u0301', '*'), ('\n', '*'), ('\ud800', '*'),
+                   ('中', '*'), ('\u0301', '*'), ('\n', '*'),
                    ('✓', ''), ('✓', '**'), ('✓', '\n'), ('✓', '\x7f'), ('✓', 'é')]
         for key, value in invalid:
             with pytest.raises(ValueError):

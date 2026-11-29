@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 import shutil
 import sys
+import sysconfig
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import make_environment, run_command, write_text
 from F00_candidate import PRODUCT_ROOT
-from F03_helpers import require_success
+from F00_configuration_support import require_success
 
 
 PYTHON_PROGRAM = '''
@@ -33,16 +34,19 @@ def calculate(n: int):
     else:
         total += a[1]
     return total, a, values
+
+if __name__ == '__main__':
+    print(calculate(4)[0])
+    print(calculate(6)[0])
 '''
 
 
 def require_python_only(root):
     """Check delivery trees, excluding the sibling installation copy."""
-    import os
     for path in root.rglob('*'):
         if path.is_file():
             assert not any(path.name.endswith(s) for s in importlib.machinery.EXTENSION_SUFFIXES), path
-            assert not os.access(path, os.X_OK), path
+            assert path.read_bytes()[:4] != b"\x7fELF", path
 
 
 def read_python_calls(root, module, expression, *, runtime=None):
@@ -68,17 +72,28 @@ print(json.dumps(values, default=encode))
 
 
 def isolated_python_support(root):
-    """Expose NumPy and the real public decorator module, without Zelvori runtime."""
-    import numpy
+    """Expose Python annotation support and dependencies without native artifacts."""
     root.mkdir()
-    numpy_package = Path(numpy.__file__).parent
-    (root / 'numpy').symlink_to(numpy_package, target_is_directory=True)
-    libraries = numpy_package.parent / 'numpy.libs'
-    if libraries.exists():
-        (root / 'numpy.libs').symlink_to(libraries, target_is_directory=True)
-    package = root / 'zelvori'
-    package.mkdir()
-    # Namespace package containing only the original annotation support, not
-    # the translator, OpenMP extensions, or any generated native artifacts.
-    shutil.copyfile(PRODUCT_ROOT / 'zelvori/decorators.py', package / 'decorators.py')
+    def ignore_native(directory, names):
+        ignored = []
+        for name in names:
+            path = Path(directory) / name
+            if name in {'__pycache__', '.git', '.agents', '.aws', '.codex'}:
+                ignored.append(name)
+            elif path.is_file():
+                with path.open('rb') as stream:
+                    native = stream.read(4) == b'\x7fELF'
+                if native or path.suffix == '.pyc' or any(
+                        name.endswith(s) for s in importlib.machinery.EXTENSION_SUFFIXES):
+                    ignored.append(name)
+        return ignored
+    shutil.copytree(PRODUCT_ROOT, root, ignore=ignore_native,
+                    copy_function=shutil.copyfile, dirs_exist_ok=True)
+    # Retain ordinary installed dependencies without exposing another installed
+    # copy of any candidate module whose native artifacts were removed above.
+    product_modules = {path.name.split('.')[0] for path in PRODUCT_ROOT.iterdir()}
+    for dependency in Path(sysconfig.get_path('purelib')).iterdir():
+        if dependency.name.split('.')[0] not in product_modules:
+            (root / dependency.name).symlink_to(dependency,
+                                              target_is_directory=dependency.is_dir())
     return root

@@ -7,7 +7,7 @@ from _helpers import make_environment, parse_metadata, read_zip, run_cli
 from F01_helpers import BUILD_SYSTEM, project_cli, succeeded, write_project
 
 
-def installed_plugin(root, env, source, *, group, target="Extension"):
+def installed_plugin(root, env, source, *, group, target="Extension", additional_targets=()):
     package = write_project(root / "plugin-source", '''[project]
 name = "acceptance-extension"
 version = "1.0.0"
@@ -15,7 +15,7 @@ requires-python = ">=3.9"
 dependencies = ["velnora"]
 [project.entry-points."''' + group + '''"]
 acceptance = "acceptance_extension:''' + target + '''"
-''' + BUILD_SYSTEM, module="acceptance_extension")
+''' + "".join('extra' + str(i) + ' = "acceptance_extension:' + name + '"\n' for i, name in enumerate(additional_targets)) + BUILD_SYSTEM, module="acceptance_extension")
     (package / "acceptance_extension" / "__init__.py").write_text(source, encoding="utf-8")
     succeeded(project_cli(package, env, "--no-plugins", "build", "--format", "wheel"))
     wheels = list((package / "dist").glob("*.whl"))
@@ -37,9 +37,12 @@ from poetry.core.packages.directory_dependency import DirectoryDependency
 class Extension(Plugin):
     def activate(self, velnora, io):
         velnora.package.version = Version.parse("4.7.2")
-        velnora.package.description = "Metadata supplied by an installed extension"
         velnora.package.add_dependency(DirectoryDependency(
             "local-addon", Path(os.environ["ACCEPTANCE_ADDON"])))
+
+class DescriptionExtension(Plugin):
+    def activate(self, velnora, io):
+        velnora.package.description = "Metadata supplied by an installed extension"
 '''
 
 APPLICATION_EXTENSION = '''from pathlib import Path

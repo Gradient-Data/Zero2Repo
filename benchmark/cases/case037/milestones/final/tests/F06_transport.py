@@ -68,6 +68,13 @@ def test_tcp_and_connected_socket_roles(tmp_path):
     assert run_async(scenario(), timeout=40) == 'test_tcp_and_connected_socket_roles'
 
 
+async def closure(conn):
+    try:
+        await bounded(conn.wait_closed())
+    except (velnora.MACError, velnora.ProtocolError, velnora.ConnectionLost):
+        pass
+
+
 def test_invalid_transport_and_ciphertext_integrity():
     async def scenario():
         for banner, packet, failure in (
@@ -126,14 +133,14 @@ def test_invalid_transport_and_ciphertext_integrity():
                                 state['corrupt'] = True
                                 result = await bounded(process.communicate(
                                     b'corrupted response must not arrive'))
-                                await bounded(conn.wait_closed())
+                                await closure(conn)
                                 assert isinstance(await bounded(closed), velnora.MACError)
                                 assert result[0] != b'received:corrupted response must not arrive'
                             else:
                                 state['corrupt_client'] = True
                                 process.stdin.write(b'corrupted request must not arrive')
                                 assert isinstance(await bounded(server_closed), velnora.MACError)
-                                await bounded(conn.wait_closed())
+                                await closure(conn)
                                 assert delivered == []
                             assert state['flipped']
                             assert conn.is_closed()

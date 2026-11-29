@@ -430,6 +430,7 @@ def test_uncompilable_pattern_is_an_error(tmp_path, pattern, engine):
     r = tg([*engine, pattern, "d"], cwd=tmp_path)
     assert r.code == ERROR and r.code not in (MATCH, NO_MATCH), r.describe()
     assert REGEX_ERROR_LABEL in r.err, r.describe()
+    assert r.stdout == b"", r.describe()
 
 
 # F01.T01 regression — FP-01.01, FP-01.08, FP-02.08

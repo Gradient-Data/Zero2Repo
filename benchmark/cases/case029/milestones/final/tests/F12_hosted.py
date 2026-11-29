@@ -146,11 +146,12 @@ async def test_f12_t03():
     remote = {"id": "remote-call", "type": "mcp_call", "name": "remote_lookup", "arguments": "{}", "server_label": "remote",
               "output": "Remote record.", "error": None}
     found["tools"].append({"type": "mcp", "server_label": "remote", "server_url": "https://remote.example/mcp"})
-    standalone_call = function_call("standalone", {"value": "separate"}, "standalone-call").model_copy(update={"namespace": "standalone"})
-    result, requests = await hosted_run(tools, [[search, found, deferred_call, immediate_call, standalone_call, remote], [text_message("Records returned.")]])
-    assert set(effects) == {("deferred", "archive"), ("immediate", "current"), ("standalone", "separate")}
+    # The address of a deferred tool outside any namespace is not fixed by the documents: it stays
+    # declared, but is not called.
+    result, requests = await hosted_run(tools, [[search, found, deferred_call, immediate_call, remote], [text_message("Records returned.")]])
+    assert set(effects) == {("deferred", "archive"), ("immediate", "current")}
     from F03_helpers import tool_outputs
-    assert tool_outputs(requests[-1]["body"]) == {"deferred-call": "deferred:archive", "ready-call": "immediate:current", "standalone-call": "standalone:separate"}
+    assert tool_outputs(requests[-1]["body"]) == {"deferred-call": "deferred:archive", "ready-call": "immediate:current"}
     declarations = requests[0]["body"]["tools"]
     namespace = next(item for item in declarations if item["type"] == "namespace")
     members = {item["name"]: item for item in namespace["tools"]}
@@ -531,14 +532,19 @@ async def test_f12_t12():
 
     async def approve(request):
         decisions.append((request.data.server_label, request.data.name))
-        return {"approve": True}
+        return {"approve": request.data.name == "lookup"}
 
     config = {"type": "mcp", "server_label": "server-a", "server_url": "https://a.example/mcp"}
     result, requests = await hosted_run([HostedMCPTool(tool_config=config, on_approval_request=approve)],
-        [[mcp_request("auto", "server-a")], [text_message("Callback continued.")]])
-    assert decisions == [("server-a", "lookup")]
+        [[mcp_request("auto", "server-a"), mcp_request("auto-deny", "server-a", "write")], [text_message("Callback continued.")]])
+    assert sorted(decisions) == [("server-a", "lookup"), ("server-a", "write")]
     approvals = [item for item in requests[-1]["body"]["input"] if item.get("type") == "mcp_approval_response"]
-    assert approvals == [{"type": "mcp_approval_response", "approval_request_id": "auto", "approve": True}]
+    assert len(approvals) == 2
+    # The Contract fixes type, approval_request_id and approve; other fields (a reason) are open.
+    fields = ("type", "approval_request_id", "approve")
+    assert {item["approval_request_id"]: {k: item.get(k) for k in fields} for item in approvals} == {
+        "auto": {"type": "mcp_approval_response", "approval_request_id": "auto", "approve": True},
+        "auto-deny": {"type": "mcp_approval_response", "approval_request_id": "auto-deny", "approve": False}}
     assert result.final_output == "Callback continued."
 
     tools = [HostedMCPTool(tool_config=config), HostedMCPTool(tool_config={

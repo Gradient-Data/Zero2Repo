@@ -23,6 +23,9 @@ def test_variable_locations_and_accesses(tmp_path):
         accesses = {(access.location.ins_addr, access.access_type) for access in manager.get_variable_accesses(var)}
         assert (symbol_address(project, write), VariableAccessSort.WRITE) in accesses
         assert (symbol_address(project, read), VariableAccessSort.READ) in accesses
+        unrelated = ('write_b', 'read_b') if offset == -16 else ('write_a', 'read_a', 'ref_a')
+        assert not ({symbol_address(project, label) for label in unrelated}
+                    & {location for location, _ in accesses})
     assert selected[0] != selected[1]
     accesses = {(a.location.ins_addr, a.access_type) for a in manager.get_variable_accesses(selected[0])}
     assert (symbol_address(project, 'ref_a'), VariableAccessSort.REFERENCE) in accesses

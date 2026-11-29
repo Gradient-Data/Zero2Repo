@@ -101,6 +101,10 @@ def test_creation_metadata_dependencies_interaction_and_invalid_requirements(tmp
         '[project]\nname="creation-runtime"\nversion="1.2.0"\n' + BUILD_SYSTEM)
     development = write_project(tmp_path / 'development',
         '[project]\nname="creation-development"\nversion="3.1.0"\n' + BUILD_SYSTEM)
+    runtime_second = write_project(tmp_path / 'runtime-second',
+        '[project]\nname="creation-runtime-second"\nversion="2.3.0"\n' + BUILD_SYSTEM)
+    development_second = write_project(tmp_path / 'development-second',
+        '[project]\nname="creation-development-second"\nversion="4.2.0"\n' + BUILD_SYSTEM)
     interpreter = succeeded(run_python('python',
         'import sys,json; print(json.dumps(list(sys.version_info[:2])))', cwd=tmp_path, env=env))
     major, minor = parse_json(interpreter.stdout)
@@ -109,7 +113,8 @@ def test_creation_metadata_dependencies_interaction_and_invalid_requirements(tmp
         project.mkdir()
         options = ('--name', command + '-metadata', '--description', 'Command supplied metadata',
             '--author', 'Setup Author <setup@example.org>', '--license', 'MIT',
-            '--dependency', str(runtime), '--dev-dependency', str(development))
+            '--dependency', str(runtime), '--dependency', str(runtime_second),
+            '--dev-dependency', str(development), '--dev-dependency', str(development_second))
         if command == 'init':
             options += ('--python', '>=3.11,<4')
         args = ('new', str(project), *options) if command == 'new' else ('init', '-n', *options)
@@ -124,10 +129,12 @@ def test_creation_metadata_dependencies_interaction_and_invalid_requirements(tmp
         assert SpecifierSet(metadata['requires-python']) == SpecifierSet(expected_python)
         main = maintenance_requirements(metadata['dependencies'])
         dev = maintenance_requirements(document['dependency-groups']['dev'])
-        assert set(main) == {'creation-runtime'}
-        assert set(dev) == {'creation-development'}
+        assert set(main) == {'creation-runtime', 'creation-runtime-second'}
+        assert set(dev) == {'creation-development', 'creation-development-second'}
         for requirement, target in ((main['creation-runtime'], runtime),
-                                    (dev['creation-development'], development)):
+                                    (dev['creation-development'], development),
+                                    (main['creation-runtime-second'], runtime_second),
+                                    (dev['creation-development-second'], development_second)):
             url = urlsplit(requirement.url)
             assert url.scheme == 'file'
             assert unquote(url.path) == str(target)
@@ -138,7 +145,8 @@ def test_creation_metadata_dependencies_interaction_and_invalid_requirements(tmp
         interactive.mkdir()
         answers = '\n'.join((command + '-answered', '2.7.3', 'Interactive metadata',
             'Answer Author <answer@example.org>', 'BSD-3-Clause', '>=3.10,<4',
-            'yes', str(runtime), '', 'yes', str(development), '', 'yes', ''))
+            'yes', str(runtime), str(runtime_second), '',
+            'yes', str(development), str(development_second), '', 'yes', ''))
         interactive_env = make_environment(env, remove=('VELNORA_NO_INTERACTION',))
         args = ('new', '--interactive', str(interactive)) if command == 'new' else ('init',)
         succeeded(run_cli(('velnora',), ('--no-ansi', *args),
@@ -154,10 +162,12 @@ def test_creation_metadata_dependencies_interaction_and_invalid_requirements(tmp
         assert SpecifierSet(metadata['requires-python']) == SpecifierSet('>=3.10,<4')
         main = maintenance_requirements(metadata['dependencies'])
         dev = maintenance_requirements(document['dependency-groups']['dev'])
-        assert set(main) == {'creation-runtime'}
-        assert set(dev) == {'creation-development'}
+        assert set(main) == {'creation-runtime', 'creation-runtime-second'}
+        assert set(dev) == {'creation-development', 'creation-development-second'}
         for requirement, target in ((main['creation-runtime'], runtime),
-                                    (dev['creation-development'], development)):
+                                    (dev['creation-development'], development),
+                                    (main['creation-runtime-second'], runtime_second),
+                                    (dev['creation-development-second'], development_second)):
             url = urlsplit(requirement.url)
             assert url.scheme == 'file'
             assert unquote(url.path) == str(target)

@@ -34,7 +34,7 @@ async def test_f03_t01():
     for handler in (quote, async_quote):
         tool = function_tool(handler, failure_error_function=None)
         for arguments, expected in (({"units": 7}, "standard:21"),
-                                    ({"units": 4, "label": "express"}, "express:12")):
+                                    ({"units": -4, "label": "express"}, "express:-12")):
             context = {"multiplier": 3}
             previous_calls = len(seen)
             _, model = await tool_turn(tool, arguments, context=context)
@@ -74,11 +74,11 @@ async def test_f03_t02():
 
     _, model = await tool_turn(reserve, {"units": 3})
     assert tool_outputs(model.requests[-1]) == {"application-call": "Reserved 3"}
-    for raw in ('{}', '{"units":', '{"units":0}', '{"units":[]}'):
+    for raw in ('{}', '{"units":', '{"units":0}', '{"units":-2}', '{"units":[]}'):
         seen.clear()
         call = ResponseFunctionToolCall(type="function_call", name=reserve.name,
                                        arguments=raw, call_id="invalid")
-        model = RecordingModel([call])
+        model = RecordingModel([call], "Unexpectedly accepted invalid arguments.")
         with pytest.raises(ModelBehaviorError):
             await run_agent(Agent(name="Reservations", tools=[reserve], model=model))
         assert seen == []

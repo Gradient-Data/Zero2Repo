@@ -30,6 +30,19 @@ def test_mathematical_arrangement_and_inline_baseline(tmp_path, observer):
     assert above and below
     for b in above+below:
         assert b[0] < bar[2] and b[2] > bar[0]
+    # Distinct variables retain distinct silhouettes. A renderer that replaces
+    # y with x can still draw a plausible fraction, so arrangement alone is not
+    # enough. Normalize translation/scale and tolerate raster edge differences.
+    from PIL import ImageChops, ImageFilter
+    image = page_pixels(root, observer).convert('L')
+    masks = [image.crop(tuple(round(2*v) for v in ink_union(group)))
+             .resize((64, 64)).point(lambda v: 255 if v < 180 else 0)
+             for group in (above, below)]
+    def ink_count(mask):
+        return sum(mask.histogram()[1:])
+    differences = [ink_count(ImageChops.subtract(a, b.filter(ImageFilter.MaxFilter(5))))
+                   / ink_count(a) for a, b in (masks, masks[::-1])]
+    assert max(differences) > 0, differences
 
     root = tmp_path/'root'
     math_snapshot(root,[Paragraph([Equation(r'\sqrt{x}')])],observer)

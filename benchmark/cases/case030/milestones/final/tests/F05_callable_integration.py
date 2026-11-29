@@ -6,9 +6,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _helpers import write_text
-from F01_helpers import translate_and_observe
-from F02_helpers import python_namespace
-from F05_helpers import interactive_session, load_session_module, require_exception
+from F00_source_support import translate_and_observe
+from F00_scalar_support import python_namespace
+from F00_interactive_support import interactive_session, load_session_module, require_exception
 
 
 # Reference measurement (original, C and Fortran): the interpreter took
@@ -78,13 +78,23 @@ def unresolved(x: int):
             import time
             speed = load_session_module(write_text(Path.cwd(), 'speed_input.py', SPEED_SOURCE))
             native = ezelvori(speed.churn, language=language, folder='speed')
+            # Construct the baseline separately after translation: the product
+            # receives neither this callable nor the later workload choices.
+            # Runtime inputs prevent a table of the seven old calls from
+            # masquerading as accelerated computation. The loop size stays
+            # within five percent of the stated 200000-iteration workload.
+            from random import SystemRandom
+            random = SystemRandom()
+            reference = python_namespace(SPEED_SOURCE)['churn']
             native_times, python_times = [], []
-            for seed in range(7):
+            for _ in range(7):
+                iterations = SPEED_ITERATIONS + random.randrange(-10000, 10001)
+                seed = random.randrange(1024, 2**20)
                 started = time.perf_counter()
-                observed = native(SPEED_ITERATIONS, seed)
+                observed = native(iterations, seed)
                 native_times.append(time.perf_counter() - started)
                 started = time.perf_counter()
-                expected = speed.churn(SPEED_ITERATIONS, seed)
+                expected = reference(iterations, seed)
                 python_times.append(time.perf_counter() - started)
                 assert observed == expected
             assert min(python_times) >= 3 * min(native_times), (native_times, python_times)

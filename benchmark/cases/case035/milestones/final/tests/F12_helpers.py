@@ -54,12 +54,12 @@ def provisioning_project(path, url, requirements):
     return project
 
 
-def plugin_contribution(project, env, version):
+def plugin_contribution(project, env, version, *, command="extension-count"):
     input_path = project.parent / (project.name + '-values.json')
     active = make_environment(env, updates={'ACCEPTANCE_INPUT': str(input_path)})
     for values in ([6, -4, 9], [2, 15]):
         input_path.write_text(json.dumps(values))
-        result = succeeded(project_cli(project, active, 'extension-count'))
+        result = succeeded(project_cli(project, active, command))
         assert parse_json(result.stdout) == {'release': version,
             'total': sum(values) * int(version.split('.')[0]), 'count': len(values)}
 

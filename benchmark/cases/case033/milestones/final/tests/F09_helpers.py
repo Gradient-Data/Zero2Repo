@@ -74,3 +74,41 @@ class CubicNormal(velnora.distributions.TorchDistribution):
         noise = torch.randn(sample_shape + self.batch_shape, dtype=self.loc.dtype,
                             device=self.loc.device)
         return (self.loc + noise).pow(3)
+
+
+class RecordedNormal(velnora.distributions.Normal):
+    """A normal law that records every value it generates (the generated observation, not the observed one)."""
+
+    def __init__(self, loc, scale, record, validate_args=None):
+        self.record = record
+        super().__init__(loc, scale, validate_args=validate_args)
+
+    def expand(self, batch_shape, _instance=None):
+        return RecordedNormal(self.loc.expand(batch_shape), self.scale.expand(batch_shape), self.record,
+                              self._validate_args)
+
+    def rsample(self, sample_shape=torch.Size()):
+        value = super().rsample(sample_shape)
+        self.record.append(value)
+        return value
+
+    def sample(self, sample_shape=torch.Size()):
+        value = super().sample(sample_shape)
+        self.record.append(value)
+        return value
+
+
+class RecordedCubicNormal(CubicNormal):
+    """CubicNormal that records every value it generates."""
+
+    def __init__(self, loc, record, validate_args=None):
+        self.record = record
+        super().__init__(loc, validate_args=validate_args)
+
+    def expand(self, batch_shape, _instance=None):
+        return RecordedCubicNormal(self.loc.expand(batch_shape), self.record, self._validate_args)
+
+    def rsample(self, sample_shape=torch.Size()):
+        value = super().rsample(sample_shape)
+        self.record.append(value)
+        return value

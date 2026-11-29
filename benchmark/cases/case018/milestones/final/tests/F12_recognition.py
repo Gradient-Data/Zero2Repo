@@ -38,16 +38,21 @@ def test_local_signature_constraints(tmp_path):
 
 
 def test_behavioral_comparison_operations(tmp_path):
-    project, cfg, addresses = comparison_project(tmp_path)
-    matches = comparison_matches(project, cfg)
-    for index, operation in enumerate(("memcmp", "strcmp", "strncmp", "strcasecmp")):
-        assert matches[addresses[f"f{index}"]] == operation
-        assert list(cfg.functions.callgraph.predecessors(addresses[f"f{index}"])) == []
-    assert addresses["f4"] not in matches
-    # Without the request to include them, functions lacking callers stay unmatched.
-    excluded = comparison_matches(project, cfg, require_predecessors=True)
-    assert not set(excluded) & {addresses[f"f{index}"] for index in range(4)}
-
+    # Same implementations at different addresses: classification must follow
+    # behavior rather than address rank. The non-comparison body is interleaved.
+    for label, order in (("original", (0, 1, 2, 3, 4)),
+                         ("reordered", (3, 0, 4, 2, 1))):
+        directory = tmp_path / label
+        directory.mkdir()
+        project, cfg, addresses = comparison_project(directory, order=order)
+        matches = comparison_matches(project, cfg)
+        for index, operation in enumerate(("memcmp", "strcmp", "strncmp", "strcasecmp")):
+            assert matches[addresses[f"f{index}"]] == operation
+            assert list(cfg.functions.callgraph.predecessors(addresses[f"f{index}"])) == []
+        assert addresses["f4"] not in matches
+        # Without the request to include them, functions lacking callers stay unmatched.
+        excluded = comparison_matches(project, cfg, require_predecessors=True)
+        assert not set(excluded) & {addresses[f"f{index}"] for index in range(4)}
 
 def test_recovered_function_count_limit(tmp_path):
     for total in (400, 401):

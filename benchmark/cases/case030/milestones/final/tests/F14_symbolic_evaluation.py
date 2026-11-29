@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from F05_helpers import interactive_session, require_exception
-from F11_helpers import require_array_result
+from F00_interactive_support import interactive_session, require_exception
+from F00_array_support import require_array_result
 
 
 def test_ordered_typed_expression_results(tmp_path):
@@ -27,13 +27,22 @@ def test_ordered_typed_expression_results(tmp_path):
                 assert np.asarray(actual).dtype == np.dtype("float64")
                 require_array_result(actual, expected)
 
-            array = lambdify(x - y, {y: 'float[:,:]', x: 'float[:,:]'},
+            expression = x - 2 * y
+            array = lambdify(expression, {y: 'float[:,:]', x: 'float[:,:]'},
                              result_type='float[:,:]', language=language, folder='array')
             for shape in ((2, 3), (3, 1)):
                 a = np.arange(np.prod(shape), dtype=float).reshape(shape) / 4
                 b = np.full(shape, -1.5)
-                expected = sp.lambdify((y, x), x - y, 'numpy')(a, b)
-                require_array_result(array(a, b), expected)
+                expected = sp.lambdify((y, x), expression, 'numpy')(a, b)
+                actual = array(a, b)
+                assert actual.shape == expected.shape
+                assert actual.dtype == expected.dtype
+                assert np.all(np.isfinite(actual))
+                # Composition retains each operation's published bound;
+                # propagate the multiplication error through subtraction.
+                first_error = 1e-14 + 1e-13 * np.abs(2 * a)
+                bound = first_error + 1e-14 + 1e-13 * (np.abs(expected) + first_error)
+                assert np.all(np.abs(actual - expected) <= bound), (actual, expected, bound)
 
             sine = lambdify(sp.sin(x), {x: 'float[:]'}, result_type='float[:]',
                             language=language, folder='sine')

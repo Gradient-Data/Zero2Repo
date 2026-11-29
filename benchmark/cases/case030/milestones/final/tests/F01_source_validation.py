@@ -11,7 +11,7 @@ from F00_oracle import host_numpy as np
 
 from _helpers import run_command
 from F00_candidate import require_native_program
-from F01_helpers import (
+from F00_source_support import (
     compile_source, require_no_runnable_artifact, require_source_error,
     translate_and_observe,
 )

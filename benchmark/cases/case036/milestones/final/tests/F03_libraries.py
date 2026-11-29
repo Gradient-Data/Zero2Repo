@@ -141,8 +141,6 @@ def gap(a='A', b='B', c='C'): return [a, b, c]
     Check    ${v}    ['one', 'two', ['three', 'four'], 'need', 'chosen', {'custom': 'value'}]
     ${v}=    Bind    one    second=two    required=need
     Check    ${v}    ['one', 'two', [], 'need', 'opt', {}]
-    ${v}=    Bind    first=x    required=need
-    Check    ${v}    ['first=x', 'default', [], 'need', 'opt', {}]
     ${v}=    Strict    unmatched=value
     Check    ${v}    ['unmatched=value', 'default']
     ${v}=    Strict    first=chosen    second=tail

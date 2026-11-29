@@ -1,6 +1,7 @@
 # feature: F11
 """Public serialization behavior, read with independent XML and JSON parsers."""
-from velunara import VelunaraTypeError, VelunaraValueError, MissingContextError
+from velunara import VelunaraError, VelunaraTypeError, VelunaraValueError, MissingContextError
+from _helpers import observe, evaluate_expression
 from velunara.xpath30 import XPath30Parser
 from velunara.xpath31 import XPath31Parser
 from _helpers import read_xml, read_json
@@ -153,14 +154,18 @@ def test_invalid_serialization_parameters_are_refused():
         ('<omit-xml-declaration value="maybe"/>', 'SEPM0017'),
         ('<omit-xml-declaration/>', 'SEPM0017'),
         ('<item-separator/>', 'SEPM0017'),
-        ('<use-character-maps bad="yes"/>', 'SEPM0017'),
-        ('<use-character-maps><character-map character="ab" map-string="x"/></use-character-maps>', 'SEPM0017'),
-        ('<use-character-maps><character-map character="" map-string="x"/></use-character-maps>', 'SEPM0017'),
         ('<omit-xml-declaration value="yes"/><omit-xml-declaration value="yes"/>', 'SEPM0019'),
     ):
         datatype_failure('serialize(/r, $options)', VelunaraValueError, code,
                          parser=XPath30Parser(),
                          context=serialization_context(options=xml_parameter_element(body)))
+    for key in ('ab', ''):
+        body = '<use-character-maps><character-map character="' + key + '" map-string="x"/></use-character-maps>'
+        outcome = observe(evaluate_expression, XPath30Parser(), 'serialize(/r, $options)',
+                          context=serialization_context(options=xml_parameter_element(body)),
+                          exceptions=(VelunaraError,))
+        assert isinstance(outcome.error, VelunaraValueError), outcome
+        assert outcome.error.code in ('err:SEPM0016', 'err:SEPM0017'), outcome
     for options, code, error_class in (
         ('map{"omit-xml-declaration":"yes"}', 'XPTY0004', VelunaraTypeError),
         ('map{"item-separator":7}', 'XPTY0004', VelunaraTypeError),

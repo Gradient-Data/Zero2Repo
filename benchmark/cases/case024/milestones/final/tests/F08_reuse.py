@@ -310,7 +310,12 @@ def test_f08_t11(tmp_path):
         task_names = {calls_by_hash[row['call_hash']]['task_name']
                       for row in records_of(snapshot, 'Job') if row['id'] not in old_jobs}
         leaf_name = 'f08.provenance.' + policy + '.leaf'
-        assert (leaf_name in task_names) is (policy == 'baseline')
+        # Whether descendants of a reused call get jobs is not stated; the reused call itself is recorded,
+        # and disabled provenance records no descendant job even where the descendant ran.
+        if policy == 'baseline':
+            assert 'f08.provenance.baseline.branch' in task_names, task_names
+        else:
+            assert leaf_name not in task_names, task_names
         # A recorded wrapper can retain the final result without retaining descendants.
         assert run_value_workflow(scheduler, outer(8)) == 29
         before = list(calls)

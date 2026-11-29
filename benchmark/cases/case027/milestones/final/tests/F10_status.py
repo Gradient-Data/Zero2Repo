@@ -259,13 +259,28 @@ def test_cli_reports_never_and_no_duration_before_first_reconcile(tmp_path):
             assert done >= 0 and (total == 0 or done <= total == len(rels))
             assert coverage_word(rep["Hidden coverage"]) == "unavailable"
         finally:
+            earliest_completion = time.time()
             gate.release()
         st = wait_ready(srv, timeout=300)
         st = wait_status(srv.port, lambda s: s["last_reconcile_duration_ms"] is not None, timeout=60,
                          process=srv, message="first reconciliation")
+        latest_completion = time.time()
+        # Whole-second timestamps: either quantization direction is within one second.
+        assert earliest_completion - 1 <= st["last_reconcile_at"] <= latest_completion + 1, st
+        # No-watch leaves this completed startup reconciliation unchanged. A
+        # fixed young age must not masquerade as an advancing elapsed age.
+        time.sleep(2.2)
+        before_report = time.time()
         _, rep = _status(root)
+        after_report = time.time()
         assert rep["Last reconcile duration"].endswith("ms")
-        age_value(rep["Last successful reconcile"])
+        value = rep["Last successful reconcile"]
+        age = age_value(value)
+        unit = {"s": 1, "m": 60, "h": 3600, "d": 86400}[value.split()[0][-1]]
+        # Whole-second completion timestamps allow one second of quantization;
+        # the report may round down in any of its four permitted units.
+        assert age <= after_report - earliest_completion + 1, rep.raw
+        assert age + unit > before_report - latest_completion - 1, rep.raw
 
 
 # F10.T03
@@ -535,6 +550,33 @@ def test_first_reconciliation_failure_has_duration(tmp_path):
             assert rep["Last successful reconcile"] == "never"
             assert int(rep["Last reconcile duration"][:-2]) >= 0
             assert rep["Last reconcile error"]
+    # A single successful no-watch reconciliation gives a stable duration to
+    # check. Hold a changed source file externally, without requiring status
+    # to be served before the reconciliation finishes or between two polls.
+    from F00_observations import ReadGate
+    # A complete index, whatever the failed server left: the next start reconciles it.
+    _index(root)
+    srv = ServerProcess(root, ["--no-watch"])
+    with ReadGate(root / "a.txt") as gate:
+        # Reopening the fixture would break its own lease; use its held fd.
+        os.ftruncate(gate.fd, 0)
+        payload = f"{unique_token()} changed source\n".encode()
+        assert os.write(gate.fd, payload) == len(payload)
+        with srv.proc:
+            try:
+                gate.wait_blocked(srv.proc)
+                since = time.monotonic()
+                time.sleep(.2)
+                held_ms = (time.monotonic() - since) * 1000
+            finally:
+                gate.release()
+            srv.wait_started()
+            st = wait_status(srv.port, lambda st: st["last_reconcile_duration_ms"] is not None,
+                             timeout=60, process=srv, message="held startup reconciliation completed")
+            assert st["last_reconcile_error"] is None, st
+            assert st["last_reconcile_duration_ms"] >= held_ms - 1, st
+            _, rep = _status(root)
+            assert int(rep["Last reconcile duration"][:-2]) >= held_ms - 1, rep.raw
 
 
 # F10.T09 regression — FP-10.02, FP-10.06

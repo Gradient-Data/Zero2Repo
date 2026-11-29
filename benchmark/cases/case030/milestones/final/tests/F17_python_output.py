@@ -4,11 +4,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _helpers import write_text, observe_call
-from F01_helpers import translate_and_observe, require_source_error
-from F02_helpers import python_namespace, require_scalar
-from F03_helpers import ConfigurationSession, require_success
-from F11_helpers import require_array_result
+from _helpers import write_text, observe_call, run_command
+from F00_candidate import activate_candidate, materialize_candidate
+from F00_source_support import translate_and_observe, require_source_error
+from F00_scalar_support import python_namespace, require_scalar
+from F00_configuration_support import ConfigurationSession, require_success
+from F00_array_support import require_array_result
 from F17_helpers import (PYTHON_PROGRAM, require_python_only, read_python_calls,
                          isolated_python_support)
 
@@ -44,6 +45,13 @@ def test_explicit_python_delivery(tmp_path):
         assert len(observed) == len(expected)
         for actual, (total, array, values) in zip(observed, expected):
             assert actual == [total, array.tolist(), values]
+        # Importing exercises the module, while executing the delivered file
+        # also has to retain its script entry and ordered effects.
+        executed = run_command([sys.executable, destination / 'kernel.py'],
+                               cwd=destination, env=session.env)
+        require_success(executed)
+        assert [int(line) for line in executed.stdout.splitlines()] == [
+            reference['calculate'](n)[0] for n in (4, 6)]
 
 
 def test_python_imports_annotations_and_validation(tmp_path):
@@ -81,8 +89,11 @@ def calculate(x: float):
     observed = read_python_calls(isolated, 'annotated',
         '[delivered.calculate(x) for x in (4.0, 9.0, 25.0)]', runtime=runtime)
     assert len(observed) == 3
+    def reference():
+        activate_candidate(materialize_candidate(session.root))
+        return python_namespace(source)
     expected = observe_call(
-        python_namespace, source, cwd=session.root,
+        reference, cwd=session.root,
         consume=lambda namespace: [namespace['calculate'](x) for x in (4.0, 9.0, 25.0)],
     ).value
     for actual, reference in zip(observed, expected):
