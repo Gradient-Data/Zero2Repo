@@ -16,12 +16,12 @@ import json
 import re
 import shutil
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import tomli_w
 
-from ._leakage import scan_leakage
+from ._leakage import read_allowances, scan_leakage
 from .test_assets import MANIFEST_NAME as TEST_ASSETS_MANIFEST
 from .test_assets import materialize as materialize_test_assets
 from .brand import AUTHOR_NAME, TASK_NAMESPACE
@@ -239,6 +239,8 @@ class CaseAssets:
     gt_milestone: GtMilestone
     acceptance: AcceptanceMilestone
     merged_prd_path: Path | None
+    # Lower-cased sensitive term -> regex patterns of the occurrences the case's lexicon allows.
+    sensitive_term_allowances: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
 
 def _load_step_test_files(step_dir: Path) -> tuple[list[Path], Path, dict]:
@@ -345,6 +347,10 @@ def discover_case(
             )
 
     sensitive_terms = list(manifest.get("sensitive_terms", []))
+    try:
+        sensitive_term_allowances = read_allowances(manifest)
+    except ValueError as exc:
+        raise AdapterError(f"{manifest_path}: {exc}") from exc
     repository_url = manifest.get("repository_url", "")
 
     public_dir = case_dir / "public"
@@ -430,6 +436,7 @@ def discover_case(
         gt_milestone=gt_milestone,
         acceptance=acceptance,
         merged_prd_path=merged_prd if merged_prd.is_file() else None,
+        sensitive_term_allowances=sensitive_term_allowances,
     )
 
 
@@ -601,7 +608,7 @@ def build_task(
     full_text = prd_text + ("\n" + contract_text if contract_text else "")
     if case.runner.build_command:
         full_text = f"{full_text}\n{case.runner.build_command}"
-    hits = scan_leakage(full_text, case.sensitive_terms)
+    hits = scan_leakage(full_text, case.sensitive_terms, case.sensitive_term_allowances)
     if hits:
         summary = ", ".join(f"{h.term} (x{h.occurrences})" for h in hits)
         message = (

@@ -141,7 +141,7 @@ def require_native_or_allowed(
 def _check_public_leakage(case: CaseSpec, *, allow_leakage: bool) -> None:
     """Fail fast when public PRD/Contract/build_command contain sensitive terms."""
     full_text = f"{case.prd_text}\n{case.contract_text}\n{case.build_command}"
-    hits = scan_leakage(full_text, case.sensitive_terms)
+    hits = scan_leakage(full_text, case.sensitive_terms, case.assets.sensitive_term_allowances)
     if not hits or allow_leakage:
         return
     summary = ", ".join(f"{hit.term} (x{hit.occurrences})" for hit in hits)
