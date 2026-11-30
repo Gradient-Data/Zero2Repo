@@ -69,8 +69,11 @@ import shlex
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from collections.abc import Mapping, Sequence
 from typing import Any, Iterable, Iterator
 from urllib.parse import unquote, urlsplit
+
+from coding_bench_harbor._leakage import read_allowances
 
 from .denylist import CODE_HOST_BLOCK_HOSTS, import_root_from_ban_token
 from .usage import AGENT_LOG_NAMES, USAGE_ARCHIVE_DIR
@@ -335,6 +338,7 @@ def load_rules(case_dir: Path | str) -> ScanRules:
     install: list[str] = []
     imports: list[str] = []
     sensitive: list[str] = []
+    allowances: dict[str, tuple[str, ...]] = {}
     deny_path = case_dir / "source" / "denylist.json"
     if deny_path.is_file():
         data = json.loads(deny_path.read_text(encoding="utf-8"))
@@ -344,6 +348,7 @@ def load_rules(case_dir: Path | str) -> ScanRules:
     if manifest_path.is_file():
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
         sensitive = [str(x) for x in data.get("sensitive_terms") or [] if str(x).strip()]
+        allowances = read_allowances(data)
 
     names: set[str] = set()
     slugs: set[str] = set()
@@ -364,7 +369,7 @@ def load_rules(case_dir: Path | str) -> ScanRules:
             names.add(_norm(root))
         if stripped and _IDENT.match(stripped):
             names.add(_norm(stripped))
-    disclosed = _public_text(case_dir)
+    disclosed = _public_text(case_dir, allowances)
     skipped: list[str] = []
     for term in sensitive:
         text = term.strip()
@@ -391,14 +396,24 @@ def load_rules(case_dir: Path | str) -> ScanRules:
     )
 
 
-def _public_text(case_dir: Path) -> str:
-    """Public PRD/Contract text the agent was given, as single-spaced tokens."""
+def _public_text(case_dir: Path, allowances: Mapping[str, Sequence[str]] | None = None) -> str:
+    """Public PRD/Contract text the agent was given, as single-spaced tokens.
+
+    The occurrences the lexicon allows (a third-party package or a protocol name
+    that contains a sensitive term) are left out first: writing ``<term>-openblas``
+    does not tell the agent the bare term, so it must not take the term off the
+    watch list.
+    """
     public = case_dir / "public"
     if not public.is_dir():
         return ""
+    shields = [re.compile(p, re.IGNORECASE) for patterns in (allowances or {}).values() for p in patterns]
     words: list[str] = []
     for path in sorted(public.glob("*.md")):
-        words.extend(_phrase_tokens(path.read_text(encoding="utf-8", errors="replace")))
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for shield in shields:
+            text = shield.sub(" ", text)
+        words.extend(_phrase_tokens(text))
     return " " + " ".join(words) + " "
 
 

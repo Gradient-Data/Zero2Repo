@@ -297,3 +297,28 @@ def test_cli_offline_scan(tmp_path, capsys):
     assert "claude-code: needs_review" in text and "codex: clean" in text
     assert (run / "case_widget" / "claude-code" / ts.SCAN_REPORT_NAME).is_file()
     assert len(json.loads(out_json.read_text())) == 2
+
+
+def test_an_allowed_occurrence_does_not_disclose_the_term(tmp_path):
+    """A lexicon-allowed name in the public documents (a third-party package or a protocol identifier that
+    contains the sensitive term) does not tell the agent the bare term: it stays on the watch list."""
+    (tmp_path / "public").mkdir()
+    (tmp_path / "source").mkdir()
+    (tmp_path / "public" / "Full_PRD.md").write_text(
+        "Providers include the gizmo-openblas package; send the X-Gizmo-Remote-Write-Version header. "
+        "The acme toolkit is supported.\n")
+    (tmp_path / "source" / "manifest.json").write_text(json.dumps({
+        "sensitive_terms": ["gizmo", "acme"],
+        "sensitive_term_allowances": {"gizmo": [r"gizmo-openblas", r"X-Gizmo-Remote-Write-Version"]},
+    }))
+    rules = ts.load_rules(tmp_path)
+    assert "gizmo" in rules.names and "gizmo" not in rules.disclosed_terms
+    assert "acme" in rules.disclosed_terms  # a plain occurrence still discloses
+
+
+def test_a_broken_allowance_is_an_error(tmp_path):
+    (tmp_path / "source").mkdir()
+    (tmp_path / "source" / "manifest.json").write_text(json.dumps({
+        "sensitive_terms": ["gizmo"], "sensitive_term_allowances": {"gizmo": ["("]}}))
+    with pytest.raises(ValueError, match="bad pattern"):
+        ts.load_rules(tmp_path)
