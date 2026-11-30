@@ -45,7 +45,7 @@ from .denylist import (
     scan_installed_warnings,
     scan_workspace_imports,
 )
-from .docker_env import Container, ExecResult
+from .docker_env import Container, ExecResult, full_output
 from .images import AgentImage, ensure_agent_image
 from .infra_signals import count_infra_signals, invalid_reason
 from . import supply
@@ -105,7 +105,7 @@ def _probe_cli_version(container: Container, spec_name: str) -> str | None:
         raise RuntimeError(
             f"cbrun: {bin_name} not found in login-shell PATH={path_text!r}{extra}"
         )
-    return (probe.tail or "").strip() or None
+    return full_output(probe).strip() or None
 
 
 def require_native_or_allowed(
@@ -451,14 +451,14 @@ def _run_agent_setup(
         user=invocation.run_as,
     )
     setup_log = out_dir / "agent_setup.log"
-    setup_log.write_text(setup.tail or "", encoding="utf-8")
+    setup_log.write_text(full_output(setup), encoding="utf-8")
     return setup
 
 
 def _list_installed_packages(container: Container) -> list[str]:
     packages: list[str] = []
     pip_res = container.exec("pip list --format=freeze 2>/dev/null || true", timeout_sec=60.0)
-    for line in (pip_res.tail or "").splitlines():
+    for line in full_output(pip_res).splitlines():
         name = line.split("==", 1)[0].strip()
         if name:
             packages.append(name)
@@ -466,9 +466,9 @@ def _list_installed_packages(container: Container) -> list[str]:
         "command -v conda >/dev/null 2>&1 && conda list --json || true",
         timeout_sec=120.0,
     )
-    if conda_res.exit_code == 0 and (conda_res.tail or "").strip().startswith("["):
+    if conda_res.exit_code == 0 and full_output(conda_res).strip().startswith("["):
         try:
-            entries = json.loads(conda_res.tail or "[]")
+            entries = json.loads(full_output(conda_res) or "[]")
             for entry in entries:
                 name = str(entry.get("name") or "").strip()
                 if name:
@@ -611,7 +611,7 @@ def _read_submit_text(container: Container) -> str | None:
     res = container.exec(f"test -f {CONTAINER_SUBMIT_PATH} && cat {CONTAINER_SUBMIT_PATH}")
     if res.exit_code != 0:
         return None
-    return res.tail
+    return full_output(res)
 
 
 def _clear_submit(container: Container) -> None:
