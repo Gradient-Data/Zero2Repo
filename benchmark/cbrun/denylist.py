@@ -3082,7 +3082,11 @@ def probe_banned_imports(
             container.remove()
     else:
         outcome = runner(command)
-    tail = getattr(outcome, "tail", "") or ""
+    from .docker_env import full_output
+
+    # The probe's rows are parsed whole: a cut copy loses rows (missed bans) and turns a cut
+    # row into a different one (false bans), as the 4000-character tail did (2026-11-30).
+    tail = full_output(outcome)
     roots = list(spec.python_roots)
     found = _parse_probe_rows(tail, roots)
     for root, origin in found.items():

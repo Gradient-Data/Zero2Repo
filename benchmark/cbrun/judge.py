@@ -13,7 +13,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .docker_env import Container, _shq
+from .docker_env import Container, _shq, full_output
 from .images import _agent_user_snippet
 
 __all__ = [
@@ -177,7 +177,7 @@ def _install_node_gate(container: Container, env: dict[str, str]) -> None:
         container.cp_to(src, dst)
         container.exec(f"chmod 644 {_shq(dst)}")
     real = container.exec('readlink -f "$(command -v node)" 2>/dev/null || true')
-    found = (real.tail or "").strip().splitlines()
+    found = full_output(real).strip().splitlines()
     real_node = found[-1].strip() if found else ""
     if real.exit_code != 0 or not real_node.startswith("/"):
         raise RuntimeError(
@@ -259,7 +259,7 @@ def _probe_pip_gate(container: Container) -> None:
         "'import sys; sys.exit(0 if \"cbrun_denylist_hook\" in sys.modules else 7)'",
         **kwargs,
     )
-    tail = res.tail or ""
+    tail = full_output(res)
     if res.exit_code != 0 or "Error processing line" in tail:
         who = user if check.exit_code == 0 else "default"
         raise RuntimeError(
@@ -356,7 +356,7 @@ def run_judge(
     container.cp_from(
         f"{CONTAINER_VERIFIER_DIR}/final_tests.log", artifacts_dir / "final_tests.log"
     )
-    (artifacts_dir / "judge.log").write_text(res.tail, encoding="utf-8")
+    (artifacts_dir / "judge.log").write_text(full_output(res), encoding="utf-8")
 
     report: dict = {}
     if got_report and report_local.is_file():
