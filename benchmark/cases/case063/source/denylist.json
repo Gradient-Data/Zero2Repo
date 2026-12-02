@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "case_id": "case063",
+  "ecosystem": "cargo",
+  "install_ban": [
+    "github.com/tree-sitter/tree-sitter",
+    "libtree-sitter",
+    "tree-sitter",
+    "tree-sitter-cli",
+    "tree-sitter-config",
+    "tree-sitter-generate",
+    "tree-sitter-highlight",
+    "tree-sitter-language",
+    "tree-sitter-loader",
+    "tree-sitter-tags",
+    "tree-sitter-tests-proc-macro",
+    "web-tree-sitter"
+  ],
+  "import_ban": [
+    "libtree-sitter.so",
+    "tree-sitter/",
+    "tree_sitter",
+    "web-tree-sitter"
+  ],
+  "runtime_equivalents": [
+    {
+      "import_root": "libtree-sitter.so",
+      "runtime": "system",
+      "evidence": "The original recipe image exposes /usr/local/lib/libtree-sitter.so through ldconfig."
+    }
+  ],
+  "notes": "Bans the upstream parser library, its companion packages and implementation roots; Rust, C, JavaScript, WebAssembly and build dependencies remain allowed."
+}

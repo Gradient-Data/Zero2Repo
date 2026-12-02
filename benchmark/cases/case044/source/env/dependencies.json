@@ -1,0 +1,170 @@
+[
+  {
+    "name": "cpptrace",
+    "version": "v1.0.4",
+    "url": "https://github.com/jeremy-rifkin/cpptrace/archive/v1.0.4.zip",
+    "filename": "cpptrace-v1.0.4.zip",
+    "md5": "69ef3cdd378aacdf2c6184f7c3281784",
+    "sha256": "3fca735735cd74d646833f86112223f8aceb965055c8f96686a41d85948b50ba"
+  },
+  {
+    "name": "fast_float",
+    "version": "v8.3.2",
+    "url": "https://github.com/fastfloat/fast_float/archive/v8.3.2.zip",
+    "filename": "fast_float-v8.3.2.zip",
+    "md5": "9cfbcb0d9c78b8063129c376d832d704",
+    "sha256": "5fb58c1e8b19e08fdb150af36b6e1c392964f37c5fd8f8e5fe46a01ad76c5d94"
+  },
+  {
+    "name": "fmt",
+    "version": "12.2.0",
+    "url": "https://github.com/fmtlib/fmt/archive/12.2.0.zip",
+    "filename": "fmt-12.2.0.zip",
+    "md5": "81a12091bbe04b8b5f2d42aa458e36ae",
+    "sha256": "8bc0dfbeccc1ba96dc9c0f9bf0bbc95f3c7a35308122618638c5755f389e5e72"
+  },
+  {
+    "name": "gtest",
+    "version": "v1.18.0",
+    "url": "https://github.com/google/googletest/archive/v1.18.0.zip",
+    "filename": "gtest-v1.18.0.zip",
+    "md5": "00d5a33a3e001bfec12722600642a70c",
+    "sha256": "63b9c77751a5b8f492486005f67533fdc58682b67476fcb91650be5958d5195a"
+  },
+  {
+    "name": "jemalloc",
+    "version": "5.4.0",
+    "url": "https://github.com/jemalloc/jemalloc/archive/5.4.0.zip",
+    "filename": "jemalloc-5.4.0.zip",
+    "md5": "eb806125bd59f7a405f3b3662babf411",
+    "sha256": "d6497fb06d710a3d9237bfacd6eabe34780c19f1e0959c30529467dcdaae572a"
+  },
+  {
+    "name": "jsoncons",
+    "version": "v1.10.0",
+    "url": "https://github.com/danielaparker/jsoncons/archive/v1.10.0.zip",
+    "filename": "jsoncons-v1.10.0.zip",
+    "md5": "18f70fe6cc70b0ec139a1d47cf9134fa",
+    "sha256": "542b6636f786aab9cd339182106e81b6b09be4af7104afe3cba8f7d60cf005b8"
+  },
+  {
+    "name": "libevent",
+    "version": "release-2.1.13-stable",
+    "url": "https://github.com/libevent/libevent/archive/release-2.1.13-stable.zip",
+    "filename": "libevent-release-2.1.13-stable.zip",
+    "md5": "16d0bac649dee1c45471f75d9fa6b134",
+    "sha256": "0eec734d8efdc6a728229f3d8e3f4956e42a687c55cda1699cf74c639cc06cbe"
+  },
+  {
+    "name": "lua",
+    "version": "c77781d0c23df021a903a9a6199d301ec559e9cd",
+    "url": "https://github.com/RocksLabs/lua/archive/c77781d0c23df021a903a9a6199d301ec559e9cd.zip",
+    "filename": "lua-c77781d0c23df021a903a9a6199d301ec559e9cd.zip",
+    "md5": "8e9f463af29c0fe17baea52f21e5b790",
+    "sha256": "2576ba060f2d4f4d00419eb6a7ed1b468b7f2a1d67e8a9e7bca5aa3e7f09e9bd"
+  },
+  {
+    "name": "luajit",
+    "version": "1968b356c2ecbe729e3998e063b9813732644966",
+    "url": "https://github.com/RocksLabs/LuaJIT/archive/1968b356c2ecbe729e3998e063b9813732644966.zip",
+    "filename": "luajit-1968b356c2ecbe729e3998e063b9813732644966.zip",
+    "md5": "99a02433a099b13ce07c8192d5706e0d",
+    "sha256": "46253993d32fad1ba530453d9b1cf11d923b7a0790e1cdba62e99ef1bde16a93"
+  },
+  {
+    "name": "lz4",
+    "version": "v1.10.0",
+    "url": "https://github.com/lz4/lz4/archive/v1.10.0.zip",
+    "filename": "lz4-v1.10.0.zip",
+    "md5": "0ef5a1dfd7fe28c246275c043531165d",
+    "sha256": "3224b4c80f351f194984526ef396f6079bd6332dd9825c72ac0d7a37b3cdc565"
+  },
+  {
+    "name": "pegtl",
+    "version": "3.2.8",
+    "url": "https://github.com/taocpp/PEGTL/archive/3.2.8.zip",
+    "filename": "pegtl-3.2.8.zip",
+    "md5": "5c919edd001ef157b0d25fc9dcc8b3e1",
+    "sha256": "064f230cc12029802013fde046f754be956f589bcc2206fd70a31aea5df22b3b"
+  },
+  {
+    "name": "rangev3",
+    "version": "0.12.0",
+    "url": "https://github.com/ericniebler/range-v3/archive/0.12.0.zip",
+    "filename": "rangev3-0.12.0.zip",
+    "md5": "e220e3f545fdf46241b4f139822d73a1",
+    "sha256": "cbcb96beda464e71d293c07dec89ef5c0790ca83d37b0e199890893019441044"
+  },
+  {
+    "name": "rocksdb",
+    "version": "v11.8.1",
+    "url": "https://github.com/facebook/rocksdb/archive/v11.8.1.zip",
+    "filename": "rocksdb-v11.8.1.zip",
+    "md5": "e28ce50253c2f30fa789fee7b2381c63",
+    "sha256": "58fa7a01a8fb0b58247bd0934b86475d146fbb5634f8732b43c8160f36920add"
+  },
+  {
+    "name": "snappy",
+    "version": "1.2.2-rtti",
+    "url": "https://github.com/RocksLabs/snappy/archive/1.2.2-rtti.zip",
+    "filename": "snappy-1.2.2-rtti.zip",
+    "md5": "c7af78f0b0b31e0bd2378a01f1b5dd46",
+    "sha256": "e4f013d4239b5f1740d82f1a27fd2a5a87481f8fde5e8b35a0c1583d98cbf95c"
+  },
+  {
+    "name": "span",
+    "version": "v0.11.0",
+    "url": "https://github.com/martinmoene/span-lite/archive/v0.11.0.zip",
+    "filename": "span-v0.11.0.zip",
+    "md5": "9786933d03cda33ac7dccbfe85f771dd",
+    "sha256": "315a321ddc586e78e5fc345661c3259e237c8c8968087c1aa36c4407343d7ddb"
+  },
+  {
+    "name": "spdlog",
+    "version": "v1.17.0",
+    "url": "https://github.com/gabime/spdlog/archive/v1.17.0.zip",
+    "filename": "spdlog-v1.17.0.zip",
+    "md5": "d38d278383b768847ccc4616879df42f",
+    "sha256": "b11912a82d149792fef33fabd0503b13d54aeac25c1464755461d4108ea71fc2"
+  },
+  {
+    "name": "tbb",
+    "version": "v2023.1.0",
+    "url": "https://github.com/uxlfoundation/oneTBB/archive/v2023.1.0.zip",
+    "filename": "tbb-v2023.1.0.zip",
+    "md5": "99f32bb29f12d0126e34f4ff480425ba",
+    "sha256": "0712621d19d2fbc1dc0d4e964bf8d9592c78d79f62991d2173bad741a7461c4a"
+  },
+  {
+    "name": "trie",
+    "version": "v0.7.1",
+    "url": "https://github.com/Tessil/hat-trie/archive/v0.7.1.zip",
+    "filename": "trie-v0.7.1.zip",
+    "md5": "0536f8c1970788863093504441089e6e",
+    "sha256": "07d85aa2bc164812575098872fbd8fe2358c108810c70cf14a91d849e41139bd"
+  },
+  {
+    "name": "xxhash",
+    "version": "v0.8.4",
+    "url": "https://github.com/Cyan4973/xxHash/archive/v0.8.4.zip",
+    "filename": "xxhash-v0.8.4.zip",
+    "md5": "e5a27d0c97839ea27950c4530b574b8d",
+    "sha256": "c027c7aaa62ea2608ba233bce5beb3f73c96455a3be039dd0c485cba4e740d0c"
+  },
+  {
+    "name": "zlib",
+    "version": "2.3.3",
+    "url": "https://github.com/zlib-ng/zlib-ng/archive/2.3.3.zip",
+    "filename": "zlib-2.3.3.zip",
+    "md5": "a2c8df556b61266f100d331268123115",
+    "sha256": "5b01369b98c951d79b8aec0dcd74ad539db13d9d333366cd3ba0d20743ee90b0"
+  },
+  {
+    "name": "zstd",
+    "version": "v1.5.7",
+    "url": "https://github.com/facebook/zstd/archive/v1.5.7.zip",
+    "filename": "zstd-v1.5.7.zip",
+    "md5": "2a98f5f27ec041e8b442382103229f44",
+    "sha256": "7897bc5d620580d9b7cd3539c44b59d78f3657d33663fe97a145e07b4ebd69a4"
+  }
+]

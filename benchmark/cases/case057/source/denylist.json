@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "case_id": "case057",
+  "ecosystem": "go",
+  "install_ban": [
+    "@prometheus-io/app",
+    "@prometheus-io/codemirror-promql",
+    "@prometheus-io/lezer-promql",
+    "@prometheus-io/mantine-ui",
+    "docker.io/prom/prometheus",
+    "github.com/prometheus/codemirror-promql",
+    "github.com/prometheus/prometheus",
+    "github.com/prometheus/tsdb",
+    "prom/prometheus",
+    "prometheus",
+    "prometheus-io",
+    "quay.io/prometheus/prometheus"
+  ],
+  "import_ban": [
+    "@prometheus-io/app",
+    "@prometheus-io/codemirror-promql",
+    "@prometheus-io/lezer-promql",
+    "@prometheus-io/mantine-ui",
+    "github.com/prometheus/codemirror-promql",
+    "github.com/prometheus/prometheus",
+    "github.com/prometheus/tsdb",
+    "prometheus-io"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban the upstream server Go module, legacy TSDB and query-editor modules, first-party UI packages and distribution aliases; allow toolchains, independent metrics/client dependencies and public protocol names; base-image Python, Node and system probes found no equivalent, but the recorded recipe image is unavailable, so full recipe-runtime verification remains outstanding."
+}

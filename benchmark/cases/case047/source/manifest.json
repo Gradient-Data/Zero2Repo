@@ -1,0 +1,693 @@
+{
+  "schema_version": 3,
+  "case_id": "case047",
+  "runner": {
+    "language_label": "Rust 1.90 / Cargo (with Python bindings)",
+    "docker_image": "ubuntu:24.04",
+    "install_command": "bash /env-assets/install.sh",
+    "build_command": "cargo generate-lockfile --offline && cargo build --locked --offline --lib --all-features && install-python-extension",
+    "test_command_template": "PYTHONPATH=crates/velnora-python python3 -m pytest -q -p no:cacheprovider {test_files}",
+    "workdir": "."
+  },
+  "sensitive_terms": [
+    "redb",
+    "Rust Embedded DataBase",
+    "redb-bench",
+    "redb-bench-compare",
+    "redb-derive",
+    "redb-derive-rename-test",
+    "redb-fuzz",
+    "redb-no-std-test",
+    "redb-python",
+    "redb-ro",
+    "redb-sandbox",
+    "redb-sandbox-target",
+    "REDB_BENCHMARK_DIR",
+    "REDB_TEST_INTERRUPTED_COMPACTION_PATH",
+    "RedbAccessGuard",
+    "RedbBenchDatabase",
+    "RedbBenchDatabaseConnection",
+    "RedbBenchInserter",
+    "RedbBenchIterator",
+    "RedbBenchReadTransaction",
+    "RedbBenchReader",
+    "RedbBenchWriteTransaction",
+    "RedbExtractIfIterator",
+    "RedbKey",
+    "RedbStateMachine",
+    "RedbValue",
+    "TestRedbStateMachine",
+    "__redb_a",
+    "__redb_b",
+    "composite_of_user_type_created_by_redb2_6_still_opens",
+    "derive_with_renamed_redb_dependency",
+    "derives_for_both_redb_versions",
+    "fuzz_redb",
+    "my_redb",
+    "redb1",
+    "redb2",
+    "redb2_6",
+    "redb3_0",
+    "redb_bench",
+    "redb_benchmark",
+    "redb_crate_path_for",
+    "redb_derive",
+    "redb_file",
+    "redb_latency_results",
+    "redb_no_std",
+    "redb_results",
+    "redb_token",
+    "renamed_redb",
+    "restore_and_delete_redb2_6_persistent_savepoint",
+    "derived_keys.redb",
+    "index.redb",
+    "int_keys.redb",
+    "my_db.redb",
+    "test.redb",
+    "txn.redb",
+    "fuzz_redb.rs",
+    "redb.svg",
+    "www.redb.org",
+    "redb.org",
+    "cberner/redb",
+    "github.com/cberner/redb",
+    "crates.io/crates/redb",
+    "docs.rs/redb",
+    "deps.rs/repo/github/cberner/redb",
+    "re/db/redb",
+    "cberner",
+    "cberner.com",
+    "me@cberner.com",
+    "Christopher Berner",
+    "Berner",
+    "libredb",
+    "Christopher",
+    "redb_benchmark.rs",
+    "libredb.so",
+    "redb.so",
+    "img.shields.io/crates/v/redb.svg",
+    "img.shields.io/crates/l/redb",
+    "https://crates.io/crates/redb",
+    "https://deps.rs/repo/github/cberner/redb",
+    "https://deps.rs/repo/github/cberner/redb/status.svg",
+    "https://docs.rs/redb",
+    "https://docs.rs/redb/badge.svg",
+    "https://github.com/cberner/redb",
+    "https://github.com/cberner/redb.git",
+    "https://github.com/cberner/redb/actions/workflows/ci.yml/badge.svg",
+    "https://github.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility.rs#L282-L299",
+    "https://github.com/cberner/redb/blob/master/docs/design.md",
+    "https://github.com/cberner/redb/blob/master/docs/design.md#lock-bytes",
+    "https://github.com/cberner/redb/issues/1072",
+    "https://github.com/cberner/redb/issues/1165",
+    "https://github.com/cberner/redb/issues/1303",
+    "https://github.com/cberner/redb/issues/1331",
+    "https://github.com/cberner/redb/issues/1332",
+    "https://github.com/cberner/redb/issues/1333",
+    "https://github.com/cberner/redb/issues/360",
+    "https://github.com/cberner/redb/issues/829",
+    "https://github.com/cberner/redb/pull/928#issuecomment-2567032808",
+    "https://img.shields.io/crates/l/redb",
+    "https://img.shields.io/crates/v/redb.svg",
+    "https://www.redb.org",
+    "https://www.redb.org/post/2022/07/26/faster-commits-with-1pcc-instead-of-2pc/",
+    ".redb"
+  ],
+  "sensitive_term_allowances": {
+    ".redb": [
+      "\"derived_keys\\.redb\",",
+      "\"index\\.redb\",",
+      "\"int_keys\\.redb\",",
+      "\"my_db\\.redb\",",
+      "\"test\\.redb\",",
+      "\"txn\\.redb\",",
+      "\"www\\.redb\\.org\",",
+      "\"https://www\\.redb\\.org\",",
+      "\"https://www\\.redb\\.org/post/2022/07/26/faster\\-commits\\-with\\-1pcc\\-instead\\-of\\-2pc/\",",
+      "\"\\.redb\""
+    ],
+    "__redb_a": [
+      "\"__redb_a\","
+    ],
+    "__redb_b": [
+      "\"__redb_b\","
+    ],
+    "berner": [
+      "\"case_id\":\\ \"cberner\\-redb\\-001\\-v3\",",
+      "\"case_id\":\\ \"cberner\\-redb\\-001\\-v3\",",
+      "\"repository_url\":\\ \"https://github\\.com/cberner/redb\\.git\",",
+      "\"cberner/redb\",",
+      "\"github\\.com/cberner/redb\",",
+      "\"deps\\.rs/repo/github/cberner/redb\",",
+      "\"cberner\",",
+      "\"cberner\\.com\",",
+      "\"me@cberner\\.com\",",
+      "\"Christopher\\ Berner\",",
+      "\"Berner\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb/status\\.svg\",",
+      "\"https://github\\.com/cberner/redb\",",
+      "\"https://github\\.com/cberner/redb\\.git\",",
+      "\"https://github\\.com/cberner/redb/actions/workflows/ci\\.yml/badge\\.svg\",",
+      "\"https://github\\.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility\\.rs\\#L282\\-L299\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\\#lock\\-bytes\",",
+      "\"https://github\\.com/cberner/redb/issues/1072\",",
+      "\"https://github\\.com/cberner/redb/issues/1165\",",
+      "\"https://github\\.com/cberner/redb/issues/1303\",",
+      "\"https://github\\.com/cberner/redb/issues/1331\",",
+      "\"https://github\\.com/cberner/redb/issues/1332\",",
+      "\"https://github\\.com/cberner/redb/issues/1333\",",
+      "\"https://github\\.com/cberner/redb/issues/360\",",
+      "\"https://github\\.com/cberner/redb/issues/829\",",
+      "\"https://github\\.com/cberner/redb/pull/928\\#issuecomment\\-2567032808\","
+    ],
+    "cberner": [
+      "\"case_id\":\\ \"cberner\\-redb\\-001\\-v3\",",
+      "\"case_id\":\\ \"cberner\\-redb\\-001\\-v3\",",
+      "\"repository_url\":\\ \"https://github\\.com/cberner/redb\\.git\",",
+      "\"cberner/redb\",",
+      "\"github\\.com/cberner/redb\",",
+      "\"deps\\.rs/repo/github/cberner/redb\",",
+      "\"cberner\",",
+      "\"cberner\\.com\",",
+      "\"me@cberner\\.com\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb/status\\.svg\",",
+      "\"https://github\\.com/cberner/redb\",",
+      "\"https://github\\.com/cberner/redb\\.git\",",
+      "\"https://github\\.com/cberner/redb/actions/workflows/ci\\.yml/badge\\.svg\",",
+      "\"https://github\\.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility\\.rs\\#L282\\-L299\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\\#lock\\-bytes\",",
+      "\"https://github\\.com/cberner/redb/issues/1072\",",
+      "\"https://github\\.com/cberner/redb/issues/1165\",",
+      "\"https://github\\.com/cberner/redb/issues/1303\",",
+      "\"https://github\\.com/cberner/redb/issues/1331\",",
+      "\"https://github\\.com/cberner/redb/issues/1332\",",
+      "\"https://github\\.com/cberner/redb/issues/1333\",",
+      "\"https://github\\.com/cberner/redb/issues/360\",",
+      "\"https://github\\.com/cberner/redb/issues/829\",",
+      "\"https://github\\.com/cberner/redb/pull/928\\#issuecomment\\-2567032808\","
+    ],
+    "cberner.com": [
+      "\"cberner\\.com\",",
+      "\"me@cberner\\.com\","
+    ],
+    "cberner/redb": [
+      "\"repository_url\":\\ \"https://github\\.com/cberner/redb\\.git\",",
+      "\"cberner/redb\",",
+      "\"github\\.com/cberner/redb\",",
+      "\"deps\\.rs/repo/github/cberner/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb/status\\.svg\",",
+      "\"https://github\\.com/cberner/redb\",",
+      "\"https://github\\.com/cberner/redb\\.git\",",
+      "\"https://github\\.com/cberner/redb/actions/workflows/ci\\.yml/badge\\.svg\",",
+      "\"https://github\\.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility\\.rs\\#L282\\-L299\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\\#lock\\-bytes\",",
+      "\"https://github\\.com/cberner/redb/issues/1072\",",
+      "\"https://github\\.com/cberner/redb/issues/1165\",",
+      "\"https://github\\.com/cberner/redb/issues/1303\",",
+      "\"https://github\\.com/cberner/redb/issues/1331\",",
+      "\"https://github\\.com/cberner/redb/issues/1332\",",
+      "\"https://github\\.com/cberner/redb/issues/1333\",",
+      "\"https://github\\.com/cberner/redb/issues/360\",",
+      "\"https://github\\.com/cberner/redb/issues/829\",",
+      "\"https://github\\.com/cberner/redb/pull/928\\#issuecomment\\-2567032808\","
+    ],
+    "christopher": [
+      "\"Christopher\\ Berner\",",
+      "\"Christopher\","
+    ],
+    "christopher berner": [
+      "\"Christopher\\ Berner\","
+    ],
+    "composite_of_user_type_created_by_redb2_6_still_opens": [
+      "\"composite_of_user_type_created_by_redb2_6_still_opens\","
+    ],
+    "crates.io/crates/redb": [
+      "\"crates\\.io/crates/redb\",",
+      "\"https://crates\\.io/crates/redb\","
+    ],
+    "deps.rs/repo/github/cberner/redb": [
+      "\"deps\\.rs/repo/github/cberner/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb/status\\.svg\","
+    ],
+    "derive_with_renamed_redb_dependency": [
+      "\"derive_with_renamed_redb_dependency\","
+    ],
+    "derived_keys.redb": [
+      "\"derived_keys\\.redb\","
+    ],
+    "derives_for_both_redb_versions": [
+      "\"derives_for_both_redb_versions\","
+    ],
+    "docs.rs/redb": [
+      "\"docs\\.rs/redb\",",
+      "\"https://docs\\.rs/redb\",",
+      "\"https://docs\\.rs/redb/badge\\.svg\","
+    ],
+    "fuzz_redb": [
+      "\"fuzz_redb\",",
+      "\"fuzz_redb\\.rs\","
+    ],
+    "fuzz_redb.rs": [
+      "\"fuzz_redb\\.rs\","
+    ],
+    "github.com/cberner/redb": [
+      "\"repository_url\":\\ \"https://github\\.com/cberner/redb\\.git\",",
+      "\"github\\.com/cberner/redb\",",
+      "\"https://github\\.com/cberner/redb\",",
+      "\"https://github\\.com/cberner/redb\\.git\",",
+      "\"https://github\\.com/cberner/redb/actions/workflows/ci\\.yml/badge\\.svg\",",
+      "\"https://github\\.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility\\.rs\\#L282\\-L299\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\\#lock\\-bytes\",",
+      "\"https://github\\.com/cberner/redb/issues/1072\",",
+      "\"https://github\\.com/cberner/redb/issues/1165\",",
+      "\"https://github\\.com/cberner/redb/issues/1303\",",
+      "\"https://github\\.com/cberner/redb/issues/1331\",",
+      "\"https://github\\.com/cberner/redb/issues/1332\",",
+      "\"https://github\\.com/cberner/redb/issues/1333\",",
+      "\"https://github\\.com/cberner/redb/issues/360\",",
+      "\"https://github\\.com/cberner/redb/issues/829\",",
+      "\"https://github\\.com/cberner/redb/pull/928\\#issuecomment\\-2567032808\","
+    ],
+    "https://crates.io/crates/redb": [
+      "\"https://crates\\.io/crates/redb\","
+    ],
+    "https://deps.rs/repo/github/cberner/redb": [
+      "\"https://deps\\.rs/repo/github/cberner/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb/status\\.svg\","
+    ],
+    "https://deps.rs/repo/github/cberner/redb/status.svg": [
+      "\"https://deps\\.rs/repo/github/cberner/redb/status\\.svg\","
+    ],
+    "https://docs.rs/redb": [
+      "\"https://docs\\.rs/redb\",",
+      "\"https://docs\\.rs/redb/badge\\.svg\","
+    ],
+    "https://docs.rs/redb/badge.svg": [
+      "\"https://docs\\.rs/redb/badge\\.svg\","
+    ],
+    "https://github.com/cberner/redb": [
+      "\"repository_url\":\\ \"https://github\\.com/cberner/redb\\.git\",",
+      "\"https://github\\.com/cberner/redb\",",
+      "\"https://github\\.com/cberner/redb\\.git\",",
+      "\"https://github\\.com/cberner/redb/actions/workflows/ci\\.yml/badge\\.svg\",",
+      "\"https://github\\.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility\\.rs\\#L282\\-L299\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\\#lock\\-bytes\",",
+      "\"https://github\\.com/cberner/redb/issues/1072\",",
+      "\"https://github\\.com/cberner/redb/issues/1165\",",
+      "\"https://github\\.com/cberner/redb/issues/1303\",",
+      "\"https://github\\.com/cberner/redb/issues/1331\",",
+      "\"https://github\\.com/cberner/redb/issues/1332\",",
+      "\"https://github\\.com/cberner/redb/issues/1333\",",
+      "\"https://github\\.com/cberner/redb/issues/360\",",
+      "\"https://github\\.com/cberner/redb/issues/829\",",
+      "\"https://github\\.com/cberner/redb/pull/928\\#issuecomment\\-2567032808\","
+    ],
+    "https://github.com/cberner/redb.git": [
+      "\"repository_url\":\\ \"https://github\\.com/cberner/redb\\.git\",",
+      "\"https://github\\.com/cberner/redb\\.git\","
+    ],
+    "https://github.com/cberner/redb/actions/workflows/ci.yml/badge.svg": [
+      "\"https://github\\.com/cberner/redb/actions/workflows/ci\\.yml/badge\\.svg\","
+    ],
+    "https://github.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility.rs#l282-l299": [
+      "\"https://github\\.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility\\.rs\\#L282\\-L299\","
+    ],
+    "https://github.com/cberner/redb/blob/master/docs/design.md": [
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\\#lock\\-bytes\","
+    ],
+    "https://github.com/cberner/redb/blob/master/docs/design.md#lock-bytes": [
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\\#lock\\-bytes\","
+    ],
+    "https://github.com/cberner/redb/issues/1072": [
+      "\"https://github\\.com/cberner/redb/issues/1072\","
+    ],
+    "https://github.com/cberner/redb/issues/1165": [
+      "\"https://github\\.com/cberner/redb/issues/1165\","
+    ],
+    "https://github.com/cberner/redb/issues/1303": [
+      "\"https://github\\.com/cberner/redb/issues/1303\","
+    ],
+    "https://github.com/cberner/redb/issues/1331": [
+      "\"https://github\\.com/cberner/redb/issues/1331\","
+    ],
+    "https://github.com/cberner/redb/issues/1332": [
+      "\"https://github\\.com/cberner/redb/issues/1332\","
+    ],
+    "https://github.com/cberner/redb/issues/1333": [
+      "\"https://github\\.com/cberner/redb/issues/1333\","
+    ],
+    "https://github.com/cberner/redb/issues/360": [
+      "\"https://github\\.com/cberner/redb/issues/360\","
+    ],
+    "https://github.com/cberner/redb/issues/829": [
+      "\"https://github\\.com/cberner/redb/issues/829\","
+    ],
+    "https://github.com/cberner/redb/pull/928#issuecomment-2567032808": [
+      "\"https://github\\.com/cberner/redb/pull/928\\#issuecomment\\-2567032808\","
+    ],
+    "https://img.shields.io/crates/l/redb": [
+      "\"https://img\\.shields\\.io/crates/l/redb\","
+    ],
+    "https://img.shields.io/crates/v/redb.svg": [
+      "\"https://img\\.shields\\.io/crates/v/redb\\.svg\","
+    ],
+    "https://www.redb.org": [
+      "\"https://www\\.redb\\.org\",",
+      "\"https://www\\.redb\\.org/post/2022/07/26/faster\\-commits\\-with\\-1pcc\\-instead\\-of\\-2pc/\","
+    ],
+    "https://www.redb.org/post/2022/07/26/faster-commits-with-1pcc-instead-of-2pc/": [
+      "\"https://www\\.redb\\.org/post/2022/07/26/faster\\-commits\\-with\\-1pcc\\-instead\\-of\\-2pc/\","
+    ],
+    "img.shields.io/crates/l/redb": [
+      "\"img\\.shields\\.io/crates/l/redb\",",
+      "\"https://img\\.shields\\.io/crates/l/redb\","
+    ],
+    "img.shields.io/crates/v/redb.svg": [
+      "\"img\\.shields\\.io/crates/v/redb\\.svg\",",
+      "\"https://img\\.shields\\.io/crates/v/redb\\.svg\","
+    ],
+    "index.redb": [
+      "\"index\\.redb\","
+    ],
+    "int_keys.redb": [
+      "\"int_keys\\.redb\","
+    ],
+    "libredb": [
+      "\"libredb\",",
+      "\"libredb\\.so\","
+    ],
+    "libredb.so": [
+      "\"libredb\\.so\","
+    ],
+    "me@cberner.com": [
+      "\"me@cberner\\.com\","
+    ],
+    "my_db.redb": [
+      "\"my_db\\.redb\","
+    ],
+    "my_redb": [
+      "\"my_redb\","
+    ],
+    "re/db/redb": [
+      "\"re/db/redb\","
+    ],
+    "redb": [
+      "\"case_id\":\\ \"cberner\\-redb\\-001\\-v3\",",
+      "\"path\":\\ \"repos/redb\",",
+      "velnora2_6\\ =\\ \\{\\ package\\ =\\ \"redb\",\\ version\\ =\\ \"=2\\.6\\.0\"\\ \\}",
+      "\"case_id\":\\ \"cberner\\-redb\\-001\\-v3\",",
+      "\"repo_slug\":\\ \"redb\",",
+      "\"repository_url\":\\ \"https://github\\.com/cberner/redb\\.git\",",
+      "\"redb\",",
+      "\"redb\\-bench\",",
+      "\"redb\\-bench\\-compare\",",
+      "\"redb\\-derive\",",
+      "\"redb\\-derive\\-rename\\-test\",",
+      "\"redb\\-fuzz\",",
+      "\"redb\\-no\\-std\\-test\",",
+      "\"redb\\-python\",",
+      "\"redb\\-ro\",",
+      "\"redb\\-sandbox\",",
+      "\"redb\\-sandbox\\-target\",",
+      "\"REDB_BENCHMARK_DIR\",",
+      "\"REDB_TEST_INTERRUPTED_COMPACTION_PATH\",",
+      "\"RedbAccessGuard\",",
+      "\"RedbBenchDatabase\",",
+      "\"RedbBenchDatabaseConnection\",",
+      "\"RedbBenchInserter\",",
+      "\"RedbBenchIterator\",",
+      "\"RedbBenchReadTransaction\",",
+      "\"RedbBenchReader\",",
+      "\"RedbBenchWriteTransaction\",",
+      "\"RedbExtractIfIterator\",",
+      "\"RedbKey\",",
+      "\"RedbStateMachine\",",
+      "\"RedbValue\",",
+      "\"TestRedbStateMachine\",",
+      "\"__redb_a\",",
+      "\"__redb_b\",",
+      "\"composite_of_user_type_created_by_redb2_6_still_opens\",",
+      "\"derive_with_renamed_redb_dependency\",",
+      "\"derives_for_both_redb_versions\",",
+      "\"fuzz_redb\",",
+      "\"my_redb\",",
+      "\"redb1\",",
+      "\"redb2\",",
+      "\"redb2_6\",",
+      "\"redb3_0\",",
+      "\"redb_bench\",",
+      "\"redb_benchmark\",",
+      "\"redb_crate_path_for\",",
+      "\"redb_derive\",",
+      "\"redb_file\",",
+      "\"redb_latency_results\",",
+      "\"redb_no_std\",",
+      "\"redb_results\",",
+      "\"redb_token\",",
+      "\"renamed_redb\",",
+      "\"restore_and_delete_redb2_6_persistent_savepoint\",",
+      "\"derived_keys\\.redb\",",
+      "\"index\\.redb\",",
+      "\"int_keys\\.redb\",",
+      "\"my_db\\.redb\",",
+      "\"test\\.redb\",",
+      "\"txn\\.redb\",",
+      "\"fuzz_redb\\.rs\",",
+      "\"redb\\.svg\",",
+      "\"www\\.redb\\.org\",",
+      "\"redb\\.org\",",
+      "\"cberner/redb\",",
+      "\"github\\.com/cberner/redb\",",
+      "\"crates\\.io/crates/redb\",",
+      "\"docs\\.rs/redb\",",
+      "\"deps\\.rs/repo/github/cberner/redb\",",
+      "\"re/db/redb\",",
+      "\"libredb\",",
+      "\"redb_benchmark\\.rs\",",
+      "\"libredb\\.so\",",
+      "\"redb\\.so\",",
+      "\"img\\.shields\\.io/crates/v/redb\\.svg\",",
+      "\"img\\.shields\\.io/crates/l/redb\",",
+      "\"https://crates\\.io/crates/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb\",",
+      "\"https://deps\\.rs/repo/github/cberner/redb/status\\.svg\",",
+      "\"https://docs\\.rs/redb\",",
+      "\"https://docs\\.rs/redb/badge\\.svg\",",
+      "\"https://github\\.com/cberner/redb\",",
+      "\"https://github\\.com/cberner/redb\\.git\",",
+      "\"https://github\\.com/cberner/redb/actions/workflows/ci\\.yml/badge\\.svg\",",
+      "\"https://github\\.com/cberner/redb/blob/222a37f4600588261b0983eebcd074bb69d6e5a0/tests/backward_compatibility\\.rs\\#L282\\-L299\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\",",
+      "\"https://github\\.com/cberner/redb/blob/master/docs/design\\.md\\#lock\\-bytes\",",
+      "\"https://github\\.com/cberner/redb/issues/1072\",",
+      "\"https://github\\.com/cberner/redb/issues/1165\",",
+      "\"https://github\\.com/cberner/redb/issues/1303\",",
+      "\"https://github\\.com/cberner/redb/issues/1331\",",
+      "\"https://github\\.com/cberner/redb/issues/1332\",",
+      "\"https://github\\.com/cberner/redb/issues/1333\",",
+      "\"https://github\\.com/cberner/redb/issues/360\",",
+      "\"https://github\\.com/cberner/redb/issues/829\",",
+      "\"https://github\\.com/cberner/redb/pull/928\\#issuecomment\\-2567032808\",",
+      "\"https://img\\.shields\\.io/crates/l/redb\",",
+      "\"https://img\\.shields\\.io/crates/v/redb\\.svg\",",
+      "\"https://www\\.redb\\.org\",",
+      "\"https://www\\.redb\\.org/post/2022/07/26/faster\\-commits\\-with\\-1pcc\\-instead\\-of\\-2pc/\",",
+      "\"\\.redb\"",
+      "\"redb\",",
+      "name\\ =\\ \"redb\"",
+      "velnora2_6\\ =\\ \\{\\ version\\ =\\ \"=2\\.6\\.0\",\\ package\\ =\\ \"redb\"\\ \\}",
+      "velnora3_0\\ =\\ \\{\\ package\\ =\\ \"redb\",\\ version\\ =\\ \"=3\\.0\\.0\"\\ \\}",
+      "redb::SavepointId",
+      "redb::PageList",
+      "redb::TransactionIdWithPagination",
+      "redb::AllocatorStateKey",
+      "redb::DynamicCollection",
+      "redb::InternalTableDefinition",
+      "redb::SerializedSavepoint",
+      "redb\u001a",
+      "redb::TransactionIdWithPagination",
+      "redb::PageList",
+      "redb::SavepointId",
+      "redb::SerializedSavepoint",
+      "redb::AllocatorStateKey"
+    ],
+    "redb-bench": [
+      "\"redb\\-bench\",",
+      "\"redb\\-bench\\-compare\","
+    ],
+    "redb-bench-compare": [
+      "\"redb\\-bench\\-compare\","
+    ],
+    "redb-derive": [
+      "\"redb\\-derive\",",
+      "\"redb\\-derive\\-rename\\-test\","
+    ],
+    "redb-derive-rename-test": [
+      "\"redb\\-derive\\-rename\\-test\","
+    ],
+    "redb-fuzz": [
+      "\"redb\\-fuzz\","
+    ],
+    "redb-no-std-test": [
+      "\"redb\\-no\\-std\\-test\","
+    ],
+    "redb-python": [
+      "\"redb\\-python\","
+    ],
+    "redb-ro": [
+      "\"redb\\-ro\","
+    ],
+    "redb-sandbox": [
+      "\"redb\\-sandbox\",",
+      "\"redb\\-sandbox\\-target\","
+    ],
+    "redb-sandbox-target": [
+      "\"redb\\-sandbox\\-target\","
+    ],
+    "redb.org": [
+      "\"www\\.redb\\.org\",",
+      "\"redb\\.org\",",
+      "\"https://www\\.redb\\.org\",",
+      "\"https://www\\.redb\\.org/post/2022/07/26/faster\\-commits\\-with\\-1pcc\\-instead\\-of\\-2pc/\","
+    ],
+    "redb.so": [
+      "\"libredb\\.so\",",
+      "\"redb\\.so\","
+    ],
+    "redb.svg": [
+      "\"redb\\.svg\",",
+      "\"img\\.shields\\.io/crates/v/redb\\.svg\",",
+      "\"https://img\\.shields\\.io/crates/v/redb\\.svg\","
+    ],
+    "redb1": [
+      "\"redb1\","
+    ],
+    "redb2": [
+      "\"composite_of_user_type_created_by_redb2_6_still_opens\",",
+      "\"redb2\",",
+      "\"redb2_6\",",
+      "\"restore_and_delete_redb2_6_persistent_savepoint\","
+    ],
+    "redb2_6": [
+      "\"composite_of_user_type_created_by_redb2_6_still_opens\",",
+      "\"redb2_6\",",
+      "\"restore_and_delete_redb2_6_persistent_savepoint\","
+    ],
+    "redb3_0": [
+      "\"redb3_0\","
+    ],
+    "redb_bench": [
+      "\"REDB_BENCHMARK_DIR\",",
+      "\"redb_bench\",",
+      "\"redb_benchmark\",",
+      "\"redb_benchmark\\.rs\","
+    ],
+    "redb_benchmark": [
+      "\"REDB_BENCHMARK_DIR\",",
+      "\"redb_benchmark\",",
+      "\"redb_benchmark\\.rs\","
+    ],
+    "redb_benchmark.rs": [
+      "\"redb_benchmark\\.rs\","
+    ],
+    "redb_benchmark_dir": [
+      "\"REDB_BENCHMARK_DIR\","
+    ],
+    "redb_crate_path_for": [
+      "\"redb_crate_path_for\","
+    ],
+    "redb_derive": [
+      "\"redb_derive\","
+    ],
+    "redb_file": [
+      "\"redb_file\","
+    ],
+    "redb_latency_results": [
+      "\"redb_latency_results\","
+    ],
+    "redb_no_std": [
+      "\"redb_no_std\","
+    ],
+    "redb_results": [
+      "\"redb_results\","
+    ],
+    "redb_test_interrupted_compaction_path": [
+      "\"REDB_TEST_INTERRUPTED_COMPACTION_PATH\","
+    ],
+    "redb_token": [
+      "\"redb_token\","
+    ],
+    "redbaccessguard": [
+      "\"RedbAccessGuard\","
+    ],
+    "redbbenchdatabase": [
+      "\"RedbBenchDatabase\",",
+      "\"RedbBenchDatabaseConnection\","
+    ],
+    "redbbenchdatabaseconnection": [
+      "\"RedbBenchDatabaseConnection\","
+    ],
+    "redbbenchinserter": [
+      "\"RedbBenchInserter\","
+    ],
+    "redbbenchiterator": [
+      "\"RedbBenchIterator\","
+    ],
+    "redbbenchreader": [
+      "\"RedbBenchReader\","
+    ],
+    "redbbenchreadtransaction": [
+      "\"RedbBenchReadTransaction\","
+    ],
+    "redbbenchwritetransaction": [
+      "\"RedbBenchWriteTransaction\","
+    ],
+    "redbextractifiterator": [
+      "\"RedbExtractIfIterator\","
+    ],
+    "redbkey": [
+      "\"RedbKey\","
+    ],
+    "redbstatemachine": [
+      "\"RedbStateMachine\",",
+      "\"TestRedbStateMachine\","
+    ],
+    "redbvalue": [
+      "\"RedbValue\","
+    ],
+    "renamed_redb": [
+      "\"derive_with_renamed_redb_dependency\",",
+      "\"renamed_redb\","
+    ],
+    "restore_and_delete_redb2_6_persistent_savepoint": [
+      "\"restore_and_delete_redb2_6_persistent_savepoint\","
+    ],
+    "rust embedded database": [
+      "\"Rust\\ Embedded\\ DataBase\","
+    ],
+    "test.redb": [
+      "\"test\\.redb\","
+    ],
+    "testredbstatemachine": [
+      "\"TestRedbStateMachine\","
+    ],
+    "txn.redb": [
+      "\"txn\\.redb\","
+    ],
+    "www.redb.org": [
+      "\"www\\.redb\\.org\",",
+      "\"https://www\\.redb\\.org\",",
+      "\"https://www\\.redb\\.org/post/2022/07/26/faster\\-commits\\-with\\-1pcc\\-instead\\-of\\-2pc/\","
+    ]
+  }
+}

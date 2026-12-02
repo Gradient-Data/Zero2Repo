@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export PATH=/opt/case-wasm/bin:$PATH
+exec cargo "$@"

@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F00_point_helpers.py",
+    "tests/F01_lifecycle.py",
+    "tests/F02_points.py",
+    "tests/F03_helpers.py",
+    "tests/F03_iteration.py",
+    "tests/F04_ranges.py",
+    "tests/F05_batches.py",
+    "tests/F05_helpers.py",
+    "tests/F06_sstable.py",
+    "tests/F07_ingest.py",
+    "tests/F08_snapshots.py",
+    "tests/F09_checkpoint.py",
+    "tests/F10_compaction.py",
+    "tests/F11_external.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest tests/F00_point_helpers.py tests/F01_lifecycle.py tests/F02_points.py tests/F03_helpers.py tests/F03_iteration.py tests/F04_ranges.py tests/F05_batches.py tests/F05_helpers.py tests/F06_sstable.py tests/F07_ingest.py tests/F08_snapshots.py tests/F09_checkpoint.py tests/F10_compaction.py tests/F11_external.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/F00_point_helpers.py",
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_lifecycle.py"
+    ],
+    "F02": [
+      "tests/F02_points.py"
+    ],
+    "F03": [
+      "tests/F03_helpers.py",
+      "tests/F03_iteration.py"
+    ],
+    "F04": [
+      "tests/F04_ranges.py"
+    ],
+    "F05": [
+      "tests/F05_batches.py",
+      "tests/F05_helpers.py"
+    ],
+    "F06": [
+      "tests/F06_sstable.py"
+    ],
+    "F07": [
+      "tests/F07_ingest.py"
+    ],
+    "F08": [
+      "tests/F08_snapshots.py"
+    ],
+    "F09": [
+      "tests/F09_checkpoint.py"
+    ],
+    "F10": [
+      "tests/F10_compaction.py"
+    ],
+    "F11": [
+      "tests/F11_external.py"
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F00_html.py",
+    "tests/F01_build.py",
+    "tests/F02_helpers.py",
+    "tests/F02_inspection.py",
+    "tests/F03_selection.py",
+    "tests/F04_cli.py",
+    "tests/F04_helpers.py",
+    "tests/F04_parsing.py",
+    "tests/F05_ranges.py",
+    "tests/F06_helpers.py",
+    "tests/F06_inspection.py",
+    "tests/F07_editing.py",
+    "tests/F07_helpers.py",
+    "tests/F08_reuse.py",
+    "tests/F09_cli.py",
+    "tests/F09_ranges.py",
+    "tests/F09_rust_probe.py",
+    "tests/F10_conditions.py",
+    "tests/F11_highlight.py",
+    "tests/F11_rendering.py",
+    "tests/F12_tags.py",
+    "tests/F13_helpers.py",
+    "tests/F13_projects.py",
+    "tests/F14_generation.py",
+    "tests/F15_node_types.py",
+    "tests/F16_corpus.py",
+    "tests/F17_fuzz.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "QUORVEX_WASI_SDK_PATH=/opt/wasi-sdk QUORVEX_BINARYEN_PATH=/opt/binaryen SWIFTPM_MIRROR_CONFIG=/opt/quorvex-compat/mirrors.json python3 -m pytest -q -p no:cacheprovider tests/F00_html.py tests/F01_build.py tests/F02_helpers.py tests/F02_inspection.py tests/F03_selection.py tests/F04_cli.py tests/F04_helpers.py tests/F04_parsing.py tests/F05_ranges.py tests/F06_helpers.py tests/F06_inspection.py tests/F07_editing.py tests/F07_helpers.py tests/F08_reuse.py tests/F09_cli.py tests/F09_ranges.py tests/F09_rust_probe.py tests/F10_conditions.py tests/F11_highlight.py tests/F11_rendering.py tests/F12_tags.py tests/F13_helpers.py tests/F13_projects.py tests/F14_generation.py tests/F15_node_types.py tests/F16_corpus.py tests/F17_fuzz.py tests/_helpers.py",
+  "test_command_template": "QUORVEX_WASI_SDK_PATH=/opt/wasi-sdk QUORVEX_BINARYEN_PATH=/opt/binaryen SWIFTPM_MIRROR_CONFIG=/opt/quorvex-compat/mirrors.json python3 -m pytest -q -p no:cacheprovider {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/F00_html.py",
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_build.py"
+    ],
+    "F02": [
+      "tests/F02_helpers.py",
+      "tests/F02_inspection.py"
+    ],
+    "F03": [
+      "tests/F03_selection.py"
+    ],
+    "F04": [
+      "tests/F04_cli.py",
+      "tests/F04_helpers.py",
+      "tests/F04_parsing.py"
+    ],
+    "F05": [
+      "tests/F05_ranges.py"
+    ],
+    "F06": [
+      "tests/F06_helpers.py",
+      "tests/F06_inspection.py"
+    ],
+    "F07": [
+      "tests/F07_editing.py",
+      "tests/F07_helpers.py"
+    ],
+    "F08": [
+      "tests/F08_reuse.py"
+    ],
+    "F09": [
+      "tests/F09_cli.py",
+      "tests/F09_ranges.py",
+      "tests/F09_rust_probe.py"
+    ],
+    "F10": [
+      "tests/F10_conditions.py"
+    ],
+    "F11": [
+      "tests/F11_highlight.py",
+      "tests/F11_rendering.py"
+    ],
+    "F12": [
+      "tests/F12_tags.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_projects.py"
+    ],
+    "F14": [
+      "tests/F14_generation.py"
+    ],
+    "F15": [
+      "tests/F15_node_types.py"
+    ],
+    "F16": [
+      "tests/F16_corpus.py"
+    ],
+    "F17": [
+      "tests/F17_fuzz.py"
+    ]
+  },
+  "support_files": [
+    "tests/F00_tools",
+    "tests/F01_basic_grammar.js",
+    "tests/F01_epsilon_grammar.js",
+    "tests/F01_epsilon_scanner.c",
+    "tests/F01_external_grammar.js",
+    "tests/F01_external_scanner.c",
+    "tests/F02_inspection_grammar.js",
+    "tests/F04_binding_probe.mjs",
+    "tests/F04_binding_probe.rs",
+    "tests/F04_grammar.js",
+    "tests/F06_grammar.js",
+    "tests/F07_perf_grammar.js",
+    "tests/F09_grammar.js",
+    "tests/F09_probe.rs",
+    "tests/F10_probe.rs",
+    "tests/F10_web_probe.mjs",
+    "tests/F11_embedded_grammar.js",
+    "tests/F11_probe.rs",
+    "tests/F11_scope_grammar.js",
+    "tests/F12_probe.rs",
+    "tests/F13_binding_probe.c",
+    "tests/F13_tools"
+  ]
+}

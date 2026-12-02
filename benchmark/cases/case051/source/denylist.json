@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case_id": "case051",
+  "ecosystem": "source",
+  "install_ban": [
+    "@duckdb/duckdb-wasm",
+    "@duckdb/node-api",
+    "@duckdb/node-bindings",
+    "duckdb",
+    "duckdb-engine",
+    "duckdb/duckdb",
+    "duckdb_jdbc",
+    "github.com/duckdb/duckdb-go/v2",
+    "github.com/marcboeker/go-duckdb",
+    "libduckdb",
+    "libduckdb-dev",
+    "org.duckdb:duckdb_jdbc"
+  ],
+  "import_ban": [
+    "@duckdb/duckdb-wasm",
+    "@duckdb/node-api",
+    "@duckdb/node-bindings",
+    "_duckdb",
+    "duckdb",
+    "duckdb.h",
+    "duckdb.hpp",
+    "duckdb/",
+    "duckdb::",
+    "duckdb_engine",
+    "duckdb_extension.h",
+    "duckdb_extension_v2.h",
+    "duckdb_static_extension.h",
+    "duckdb_v2.h",
+    "github.com/duckdb/duckdb-go",
+    "github.com/marcboeker/go-duckdb",
+    "libduckdb",
+    "org.duckdb"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban DuckDB source, headers, libraries and language bindings; allow CMake, C/C++ toolchains, standard libraries, SQLite, Arrow and external extensions/test infrastructure. Recipe-image Python, Node and system probes found no bundled DuckDB implementation; SQLite does not provide the DuckDB analytical engine."
+}

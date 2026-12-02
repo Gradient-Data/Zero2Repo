@@ -1,0 +1,197 @@
+{
+  "distribution": "Ubuntu 24.04 (noble), amd64",
+  "packages": [
+    {
+      "name": "libssl3t64",
+      "version": "3.0.13-0ubuntu3.16",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb",
+      "sha256": "219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797"
+    },
+    {
+      "name": "zlib1g",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.3_amd64.deb",
+      "sha256": "376249c8de139568221dbb242318cc8cb8f02299e3a62b7432948e1754fbddf9"
+    },
+    {
+      "name": "libgssapi-krb5-2",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libgssapi-krb5-2_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "0d4a0187bcdbbe3e6a10bfa574100087d12052d0d0ef28614fd6210021c587b2"
+    },
+    {
+      "name": "libkrb5-3",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkrb5-3_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "60b48c5a3233f1d8caba30d6573edc8e131911ab6d63adcd664f7cbe62708362"
+    },
+    {
+      "name": "libkrb5support0",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkrb5support0_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "9224ede3246a82a845ea97652ecfae57f88e8d8f520d8a186f9157167574fb34"
+    },
+    {
+      "name": "libk5crypto3",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libk5crypto3_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "273f7cc95a68d927d7f71c3e78b7717a16a8d86e646a206bae7bf797150ae9db"
+    },
+    {
+      "name": "libicu74",
+      "version": "74.2-1ubuntu3.1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb",
+      "sha256": "c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8"
+    },
+    {
+      "name": "libxml2",
+      "version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3ubuntu3.10_amd64.deb",
+      "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+    },
+    {
+      "name": "openssl",
+      "version": "3.0.13-0ubuntu3.16",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb",
+      "sha256": "675b84971ffd4467707008c25ef7520f90ea7c23ef27b7a76b0dccf1d7c4dc3f"
+    },
+    {
+      "name": "libuv1t64",
+      "version": "1.48.0-1.1build1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libu/libuv1/libuv1t64_1.48.0-1.1build1_amd64.deb",
+      "sha256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359"
+    },
+    {
+      "name": "libarchive13t64",
+      "version": "3.7.2-2ubuntu0.9",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/liba/libarchive/libarchive13t64_3.7.2-2ubuntu0.9_amd64.deb",
+      "sha256": "b4e618d2237da9b00b88947113ebad8f93134f07f670a2df59cc5201c6c4307f"
+    },
+    {
+      "name": "libjsoncpp25",
+      "version": "1.9.5-6build1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libj/libjsoncpp/libjsoncpp25_1.9.5-6build1_amd64.deb",
+      "sha256": "8efea5b75952f3ad1c40e6b5b31de687c297ea29f87f8b63efebb55e13467211"
+    },
+    {
+      "name": "librhash0",
+      "version": "1.4.3-3build1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/r/rhash/librhash0_1.4.3-3build1_amd64.deb",
+      "sha256": "e9ee69963ff1a56378b9c5ffdd21ea0feaec9647c522349b7612b25103490528"
+    },
+    {
+      "name": "cmake-data",
+      "version": "3.28.3-1build7",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/c/cmake/cmake-data_3.28.3-1build7_all.deb",
+      "sha256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f"
+    },
+    {
+      "name": "cmake",
+      "version": "3.28.3-1build7",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+      "sha256": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295"
+    },
+    {
+      "name": "comerr-dev",
+      "version": "2.1-1.47.0-2.4~exp1ubuntu4.1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/e/e2fsprogs/comerr-dev_2.1-1.47.0-2.4%7eexp1ubuntu4.1_amd64.deb",
+      "sha256": "e457b55be696c176d88e82baff0369b1c5d57f69e5b54f8898fae44892d16adc"
+    },
+    {
+      "name": "libgssrpc4t64",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libgssrpc4t64_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "eb9003ae3127b654412e1da892854f173dab9a6aefff0edfc46e6c73a8e7e229"
+    },
+    {
+      "name": "libkadm5clnt-mit12",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkadm5clnt-mit12_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "0fde87c378528ff4382a2a6d7ed7c2308fc3b1edb717e168d0b9228a0a2001e9"
+    },
+    {
+      "name": "libkdb5-10t64",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkdb5-10t64_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "f8837fa6ba3c82c3bc30321f64b17f2aa2ff80dcefe753e83df02ca35f9e9a71"
+    },
+    {
+      "name": "libkadm5srv-mit12",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkadm5srv-mit12_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "97baa912d3f56359077318be8391e9947926f1dbc8ea726a76d947b3a115ddd9"
+    },
+    {
+      "name": "krb5-multidev",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/krb5-multidev_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "11bbe96d6cabca1655da9a86cc39fd8338e7b0baf7384541d2640bbea89abb56"
+    },
+    {
+      "name": "libssh2-1t64",
+      "version": "1.11.0-4.1ubuntu0.24.04.4",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libs/libssh2/libssh2-1t64_1.11.0-4.1ubuntu0.24.04.4_amd64.deb",
+      "sha256": "c3008467513498b6db729b142ea01d766379797e67f9b9348c131d132678253c"
+    },
+    {
+      "name": "libssl-dev",
+      "version": "3.0.13-0ubuntu3.16",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3.16_amd64.deb",
+      "sha256": "2b4734df0475e305ac03abb0a2cc5659651ed37ef02d967a1c4033a154cf714b"
+    },
+    {
+      "name": "zlib1g-dev",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/z/zlib/zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_amd64.deb",
+      "sha256": "419902a649e1078f24596cdf31ced9c839519828790f59888056fcdcd58e8a28"
+    },
+    {
+      "name": "libssh2-1-dev",
+      "version": "1.11.0-4.1ubuntu0.24.04.4",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libs/libssh2/libssh2-1-dev_1.11.0-4.1ubuntu0.24.04.4_amd64.deb",
+      "sha256": "3c38283e72e07da7746c48a4aa8293b2cc573af0410e171cb2afe35467fbe483"
+    },
+    {
+      "name": "libkrb5-dev",
+      "version": "1.20.1-6ubuntu2.10",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkrb5-dev_1.20.1-6ubuntu2.10_amd64.deb",
+      "sha256": "0cf0ef396dcd10b47de6863820353575177b646483b32a3f23c4f4abde776705"
+    },
+    {
+      "name": "apache2-bin",
+      "version": "2.4.58-1ubuntu8.18",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apache2/apache2-bin_2.4.58-1ubuntu8.18_amd64.deb",
+      "sha256": "89e73725bb6d166f1199097c4de1150a9d05a8e45fb96f8d2646c715d98a368e"
+    },
+    {
+      "name": "libapr1t64",
+      "version": "1.7.2-3.1ubuntu0.1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apr/libapr1t64_1.7.2-3.1ubuntu0.1_amd64.deb",
+      "sha256": "3c719ecc010f5ad3aadb19dc192fc24eb4e0f2293ace527e9a8532810df14a92"
+    },
+    {
+      "name": "libaprutil1t64",
+      "version": "1.6.3-1.1ubuntu7.1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apr-util/libaprutil1t64_1.6.3-1.1ubuntu7.1_amd64.deb",
+      "sha256": "f39c3cd8a87076d3bd586c192a25ed98c9c5b5ce80d37f92ce66021722995aba"
+    },
+    {
+      "name": "libaprutil1-dbd-sqlite3",
+      "version": "1.6.3-1.1ubuntu7.1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apr-util/libaprutil1-dbd-sqlite3_1.6.3-1.1ubuntu7.1_amd64.deb",
+      "sha256": "d1b91a5f0845893173cd36c35b53a3eb17795052547cc5c2be72196e1b75825f"
+    },
+    {
+      "name": "libaprutil1-ldap",
+      "version": "1.6.3-1.1ubuntu7.1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apr-util/libaprutil1-ldap_1.6.3-1.1ubuntu7.1_amd64.deb",
+      "sha256": "3affbea733294a67cef6003b84303b1687d66ac3162bbcf8a87a9fce25014576"
+    },
+    {
+      "name": "liblua5.4-0",
+      "version": "5.4.6-3build2",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/l/lua5.4/liblua5.4-0_5.4.6-3build2_amd64.deb",
+      "sha256": "6a520259e5b06e86191a25af6d448387cdd2b3d291a0aa956ce272e84d071260"
+    }
+  ]
+}

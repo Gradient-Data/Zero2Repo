@@ -1,0 +1,135 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_config.py",
+    "tests/F01_helpers.py",
+    "tests/F02_helpers.py",
+    "tests/F02_repository.py",
+    "tests/F03_helpers.py",
+    "tests/F03_policy.py",
+    "tests/F04_helpers.py",
+    "tests/F04_objects.py",
+    "tests/F05_helpers.py",
+    "tests/F05_snapshots.py",
+    "tests/F06_commits.py",
+    "tests/F06_helpers.py",
+    "tests/F07_helpers.py",
+    "tests/F07_references.py",
+    "tests/F08_helpers.py",
+    "tests/F08_tags_notes.py",
+    "tests/F09_helpers.py",
+    "tests/F09_history.py",
+    "tests/F10_helpers.py",
+    "tests/F10_staging.py",
+    "tests/F11_diff.py",
+    "tests/F11_helpers.py",
+    "tests/F12_helpers.py",
+    "tests/F12_working_copy.py",
+    "tests/F13_helpers.py",
+    "tests/F13_merge.py",
+    "tests/F14_helpers.py",
+    "tests/F14_replay.py",
+    "tests/F15_helpers.py",
+    "tests/F15_stash.py",
+    "tests/F16_attribution.py",
+    "tests/F16_helpers.py",
+    "tests/F17_helpers.py",
+    "tests/F17_remote.py",
+    "tests/F18_bundle.py",
+    "tests/F18_helpers.py",
+    "tests/F19_helpers.py",
+    "tests/F19_submodules.py",
+    "tests/F20_helpers.py",
+    "tests/F20_worktrees.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest -q tests/F01_config.py tests/F01_helpers.py tests/F02_helpers.py tests/F02_repository.py tests/F03_helpers.py tests/F03_policy.py tests/F04_helpers.py tests/F04_objects.py tests/F05_helpers.py tests/F05_snapshots.py tests/F06_commits.py tests/F06_helpers.py tests/F07_helpers.py tests/F07_references.py tests/F08_helpers.py tests/F08_tags_notes.py tests/F09_helpers.py tests/F09_history.py tests/F10_helpers.py tests/F10_staging.py tests/F11_diff.py tests/F11_helpers.py tests/F12_helpers.py tests/F12_working_copy.py tests/F13_helpers.py tests/F13_merge.py tests/F14_helpers.py tests/F14_replay.py tests/F15_helpers.py tests/F15_stash.py tests/F16_attribution.py tests/F16_helpers.py tests/F17_helpers.py tests/F17_remote.py tests/F18_bundle.py tests/F18_helpers.py tests/F19_helpers.py tests/F19_submodules.py tests/F20_helpers.py tests/F20_worktrees.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest -q {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_config.py",
+      "tests/F01_helpers.py"
+    ],
+    "F02": [
+      "tests/F02_helpers.py",
+      "tests/F02_repository.py"
+    ],
+    "F03": [
+      "tests/F03_helpers.py",
+      "tests/F03_policy.py"
+    ],
+    "F04": [
+      "tests/F04_helpers.py",
+      "tests/F04_objects.py"
+    ],
+    "F05": [
+      "tests/F05_helpers.py",
+      "tests/F05_snapshots.py"
+    ],
+    "F06": [
+      "tests/F06_commits.py",
+      "tests/F06_helpers.py"
+    ],
+    "F07": [
+      "tests/F07_helpers.py",
+      "tests/F07_references.py"
+    ],
+    "F08": [
+      "tests/F08_helpers.py",
+      "tests/F08_tags_notes.py"
+    ],
+    "F09": [
+      "tests/F09_helpers.py",
+      "tests/F09_history.py"
+    ],
+    "F10": [
+      "tests/F10_helpers.py",
+      "tests/F10_staging.py"
+    ],
+    "F11": [
+      "tests/F11_diff.py",
+      "tests/F11_helpers.py"
+    ],
+    "F12": [
+      "tests/F12_helpers.py",
+      "tests/F12_working_copy.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_merge.py"
+    ],
+    "F14": [
+      "tests/F14_helpers.py",
+      "tests/F14_replay.py"
+    ],
+    "F15": [
+      "tests/F15_helpers.py",
+      "tests/F15_stash.py"
+    ],
+    "F16": [
+      "tests/F16_attribution.py",
+      "tests/F16_helpers.py"
+    ],
+    "F17": [
+      "tests/F17_helpers.py",
+      "tests/F17_remote.py"
+    ],
+    "F18": [
+      "tests/F18_bundle.py",
+      "tests/F18_helpers.py"
+    ],
+    "F19": [
+      "tests/F19_helpers.py",
+      "tests/F19_submodules.py"
+    ],
+    "F20": [
+      "tests/F20_helpers.py",
+      "tests/F20_worktrees.py"
+    ]
+  }
+}

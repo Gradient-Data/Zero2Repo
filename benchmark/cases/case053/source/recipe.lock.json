@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case053",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "sh /env-assets/install.sh",
+    "build_command": "go build -buildvcs=false -o /dev/null ./cmd/*"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "case_id": "case055",
+  "ecosystem": "source",
+  "install_ban": [
+    "LibGit2Sharp",
+    "git2",
+    "github.com/libgit2/git2go",
+    "github.com/libgit2/git2go/v34",
+    "libgit2",
+    "libgit2-1.7",
+    "libgit2-dev",
+    "libgit2-glib-1.0-0",
+    "libgit2-glib-1.0-dev",
+    "libgit2-sys",
+    "libgit2/libgit2",
+    "nodegit",
+    "pygit2",
+    "rugged"
+  ],
+  "import_ban": [
+    "LibGit2Sharp",
+    "Rugged",
+    "git2.h",
+    "git2/",
+    "git2::",
+    "github.com/libgit2/git2go",
+    "libgit2",
+    "libgit2_sys",
+    "nodegit",
+    "pygit2",
+    "rugged"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban libgit2 source, packages, headers and implementation bindings; allow C/CMake, OpenSSL, libssh2, zlib, Kerberos/GSSAPI, Git and its Perl wrapper, and the recipe-provided Git HTTP service as infrastructure. Base-image probes found no libgit2 library or Python/Node Git modules in Python 3.12/3.13 and Node; Perl exposes the provided Git executable. The recorded original recipe image was unavailable, so full recipe-image runtime inspection remains unverified."
+}

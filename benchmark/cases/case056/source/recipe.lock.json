@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case056",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "bash /env-assets/install.sh",
+    "build_command": "pnpm install --offline --frozen-lockfile --ignore-scripts --store-dir /opt/dependency-store --cache-dir /opt/dependency-cache --registry https://registry.npmmirror.com/ && pnpm -r --if-present run build && pnpm run build:extension:dev && chmod -R a+rX node_modules packages"
+  }
+}

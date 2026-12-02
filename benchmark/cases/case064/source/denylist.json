@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "case_id": "case064",
+  "ecosystem": "npm",
+  "install_ban": [
+    "@y/y",
+    "yjs"
+  ],
+  "import_ban": [
+    "yjs"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban upstream @y/y and predecessor yjs installs and yjs source references; allow the recipe-provided @y/y integration alias, @y/protocols, lib0, and toolchains. Node built-ins, Python 3.12/3.13 modules, and OS/Perl inventories showed no bundled CRDT equivalent; casebox probes printed inventories but exceeded their timeout."
+}

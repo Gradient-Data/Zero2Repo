@@ -1,0 +1,15 @@
+[
+  {
+    "name": "rollup", "context_keys": ["rollupVersion"], "export_aliases": ["RollupError", "RollupLog", "RollupOptions", "RollupOutput", "RollupWatcher"],
+    "artifacts": [
+      {
+        "url": "https://registry.npmjs.org/vite/-/vite-7.3.7.tgz",
+        "sha256": "61819c1c5e0b526a012b39b5d4dfb9d10875ced139554f9105a8999990ce7b08",
+        "files": [
+          "package/dist/node/chunks/config.js",
+          "package/dist/node/index.js", "package/dist/node/index.d.ts"
+        ]
+      }, {"url": "https://registry.npmjs.org/@rollup/plugin-node-resolve/-/plugin-node-resolve-16.0.3.tgz", "sha256": "7d25e2b297ecf73542673e8ce4ca150443c3caf40269406371b94d883e0a7ced", "files": ["package/dist/es/index.js", "package/dist/cjs/index.js"]}
+    ]
+  }
+]

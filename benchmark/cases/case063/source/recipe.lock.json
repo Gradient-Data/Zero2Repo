@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case063",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "bash /env-assets/install.sh",
+    "build_command": "npm --prefix lib/binding_web ci --offline --cache /opt/npm-cache --no-audit --no-fund && npm --prefix lib/binding_web run build && cargo build --release --features wasm --locked --offline && make -j4 && make install && ldconfig && python3 /opt/wrap-runtime.py target/release"
+  }
+}

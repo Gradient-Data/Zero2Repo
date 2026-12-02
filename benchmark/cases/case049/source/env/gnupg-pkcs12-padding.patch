@@ -1,0 +1,17 @@
+--- a/sm/minip12.c
++++ b/sm/minip12.c
+@@ -398,6 +398,14 @@
+               log_error ( "gcry_mpi_print failed: %s\n",
+                           gpg_strerror (rc));
+               return -1;
++            }
++          /* PKCS#12 requires a fixed-width, big-endian 64-byte block.
++             USG printing omits leading zeroes; restore them before the
++             next digest round instead of retaining stale trailing bytes. */
++          if (n < 64)
++            {
++              memmove (buf_i + i + 64 - n, buf_i + i, n);
++              memset (buf_i + i, 0, 64 - n);
+             }
+           gcry_mpi_release (num_ij);
+         }

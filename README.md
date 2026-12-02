@@ -36,13 +36,14 @@ tests** (binary reward: `1.0` / `0.0`). No LLM-as-judge.
 
 This repository ships:
 
-- **43 released cases** under `benchmark/cases/` (`case001`–`case043`), each with a
+- **64 released cases** under `benchmark/cases/` (`case001`–`case064`), each with a
   public spec, hidden acceptance tests and a pinned environment recipe
 - The **`cbrun`** harness (recommended)
 - An optional **Harbor** adapter
 
-Model trajectories on all 43 cases and the reference solutions, each verified at
-reward 1.0 against the same hidden tests, are published on Hugging Face:
+Model trajectories on the first 43 cases (`case001`–`case043`) and their reference
+solutions, each verified at reward 1.0 against the same hidden tests, are published
+on Hugging Face:
 [Amorth710/Zero2repo_Trajectory](https://huggingface.co/datasets/Amorth710/Zero2repo_Trajectory).
 
 ---
@@ -90,9 +91,11 @@ the agent cannot simply recall the upstream repository.
 
 The authoring process makes no assumptions about language, build system or test
 framework. This release currently ships 26 Python cases, one Python-and-Rust,
-one Python-and-Cython and one Python-and-Node case, three Go cases, three Rust
-cases, two TypeScript cases, two C cases, two Zig cases, one C++ case and one
-Java case. New ecosystems are a matter of adding seed repositories, not rewriting
+one Python-and-Cython and one Python-and-Node case, eight Rust cases, one Rust
+case with Python bindings, seven Go cases, one Go-and-Node case, four TypeScript
+cases, one TypeScript-and-Rust case, four C cases, four C++ cases, one
+JavaScript case, one Rust, C and JavaScript case, two Zig cases and one Java
+case. New ecosystems are a matter of adding seed repositories, not rewriting
 the harness.
 
 ### Fully automated, so it scales

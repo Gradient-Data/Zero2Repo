@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case048",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "curl -fL --retry 5 --connect-timeout 20 --speed-time 30 --speed-limit 1024 https://mirrors.aliyun.com/golang/go1.26.0.linux-amd64.tar.gz -o /tmp/go.tar.gz && echo 'aac1b08a0fb0c4e0a7c1555beb7b59180b05dfc5a3d62e40e9de90cd42f88235  /tmp/go.tar.gz' | sha256sum -c - && tar -C /usr/local -xzf /tmp/go.tar.gz && ln -sf /usr/local/go/bin/go /usr/local/bin/go && ln -sf /usr/local/go/bin/gofmt /usr/local/bin/gofmt && python3 /env-assets/install.py && chmod -R a+rX /opt/go-mod && printf '%s\\n' '' GOMODCACHE=/opt/go-mod GOPROXY=file:///opt/go-mod/cache/download GOSUMDB=off GOTOOLCHAIN=local > /usr/local/go/go.env && rm /tmp/go.tar.gz",
+    "build_command": "GOTOOLCHAIN=local GOMODCACHE=/opt/go-mod GOPROXY=file:///opt/go-mod/cache/download GOSUMDB=off go build ./..."
+  }
+}

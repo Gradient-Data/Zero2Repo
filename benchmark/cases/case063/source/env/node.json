@@ -1,0 +1,6 @@
+{
+  "url": "https://mirrors.aliyun.com/nodejs-release/v24.7.0/node-v24.7.0-linux-x64.tar.xz",
+  "official": "https://nodejs.org/dist/v24.7.0/node-v24.7.0-linux-x64.tar.xz",
+  "sha256": "2fb405154d017f04d21b3d2273cc1cdfa824cfeffbd4225976454d06d5e381a4",
+  "size": 32095188
+}

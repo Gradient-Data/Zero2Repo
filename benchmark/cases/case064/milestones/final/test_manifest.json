@@ -1,0 +1,111 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_documents.py",
+    "tests/F02_ordered_content.py",
+    "tests/F03_attributes.py",
+    "tests/F04_helpers.py",
+    "tests/F04_rich_text.py",
+    "tests/F05_helpers.py",
+    "tests/F05_structured_changes.py",
+    "tests/F06_helpers.py",
+    "tests/F06_observation.py",
+    "tests/F07_reactive.py",
+    "tests/F08_helpers.py",
+    "tests/F08_updates.py",
+    "tests/F09_binary_updates.py",
+    "tests/F09_helpers.py",
+    "tests/F10_helpers.py",
+    "tests/F10_selections.py",
+    "tests/F11_helpers.py",
+    "tests/F11_positions.py",
+    "tests/F12_snapshots.py",
+    "tests/F13_helpers.py",
+    "tests/F13_views.py",
+    "tests/F14_attributed_editing.py",
+    "tests/F14_helpers.py",
+    "tests/F15_helpers.py",
+    "tests/F15_suggestion_review.py",
+    "tests/F16_helpers.py",
+    "tests/F16_undo.py",
+    "tests/F17_helpers.py",
+    "tests/F17_subdocuments.py",
+    "tests/F18_validation.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest tests/F01_documents.py tests/F02_ordered_content.py tests/F03_attributes.py tests/F04_helpers.py tests/F04_rich_text.py tests/F05_helpers.py tests/F05_structured_changes.py tests/F06_helpers.py tests/F06_observation.py tests/F07_reactive.py tests/F08_helpers.py tests/F08_updates.py tests/F09_binary_updates.py tests/F09_helpers.py tests/F10_helpers.py tests/F10_selections.py tests/F11_helpers.py tests/F11_positions.py tests/F12_snapshots.py tests/F13_helpers.py tests/F13_views.py tests/F14_attributed_editing.py tests/F14_helpers.py tests/F15_helpers.py tests/F15_suggestion_review.py tests/F16_helpers.py tests/F16_undo.py tests/F17_helpers.py tests/F17_subdocuments.py tests/F18_validation.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_documents.py"
+    ],
+    "F02": [
+      "tests/F02_ordered_content.py"
+    ],
+    "F03": [
+      "tests/F03_attributes.py"
+    ],
+    "F04": [
+      "tests/F04_helpers.py",
+      "tests/F04_rich_text.py"
+    ],
+    "F05": [
+      "tests/F05_helpers.py",
+      "tests/F05_structured_changes.py"
+    ],
+    "F06": [
+      "tests/F06_helpers.py",
+      "tests/F06_observation.py"
+    ],
+    "F07": [
+      "tests/F07_reactive.py"
+    ],
+    "F08": [
+      "tests/F08_helpers.py",
+      "tests/F08_updates.py"
+    ],
+    "F09": [
+      "tests/F09_binary_updates.py",
+      "tests/F09_helpers.py"
+    ],
+    "F10": [
+      "tests/F10_helpers.py",
+      "tests/F10_selections.py"
+    ],
+    "F11": [
+      "tests/F11_helpers.py",
+      "tests/F11_positions.py"
+    ],
+    "F12": [
+      "tests/F12_snapshots.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_views.py"
+    ],
+    "F14": [
+      "tests/F14_attributed_editing.py",
+      "tests/F14_helpers.py"
+    ],
+    "F15": [
+      "tests/F15_helpers.py",
+      "tests/F15_suggestion_review.py"
+    ],
+    "F16": [
+      "tests/F16_helpers.py",
+      "tests/F16_undo.py"
+    ],
+    "F17": [
+      "tests/F17_helpers.py",
+      "tests/F17_subdocuments.py"
+    ],
+    "F18": [
+      "tests/F18_validation.py"
+    ]
+  }
+}

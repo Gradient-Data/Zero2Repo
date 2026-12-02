@@ -1,0 +1,37 @@
+{
+  "toolchains": [
+    {
+      "name": "go",
+      "version": "1.26.5",
+      "url": "https://go.dev/dl/go1.26.5.linux-amd64.tar.gz",
+      "sha256": "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053",
+      "directory": "/usr/local/go",
+      "size": 66879095
+    },
+    {
+      "name": "node",
+      "version": "18.20.8",
+      "url": "https://mirrors.aliyun.com/nodejs-release/v18.20.8/node-v18.20.8-linux-x64.tar.xz",
+      "sha256": "5467ee62d6af1411d46b6a10e3fb5cacc92734dbcef465fea14e7b90993001c9",
+      "directory": "/opt/node"
+    }
+  ],
+  "go_modules": [
+    {
+      "path": "golang.org/x/sys",
+      "version": "v0.0.0-20220715151400-c0bba94af5f8",
+      "proxy": "https://mirrors.aliyun.com/goproxy/",
+      "sum": "h1:0A+M6Uqn+Eje4kHMK80dtF3JCXC4ykBgQG4Fe06QRhQ=",
+      "go_mod_sum": "h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg="
+    }
+  ],
+  "browser": {
+    "name": "chrome-for-testing",
+    "version": "131.0.6778.204",
+    "url": "https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.204/linux64/chrome-linux64.zip",
+    "size": 165908146,
+    "sha256": "fba7d5e87cdcf0dc974c9ac8a0a9dbcf5686c935455d5e6beed337c6ada88bc2",
+    "directory": "/opt/browser-runtime",
+    "executable": "/opt/browser-runtime/chrome-linux64/chrome"
+  }
+}

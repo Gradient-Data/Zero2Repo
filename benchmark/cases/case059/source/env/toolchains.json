@@ -1,0 +1,56 @@
+[
+  {
+    "name": "rustc-x86_64-unknown-linux-gnu",
+    "url": "https://static.rust-lang.org/dist/2025-07-25/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "ea0157efeacae238bd8cbab0a9465e90c5240b3f6d607c98b1118668b3033295",
+    "kind": "rust"
+  },
+  {
+    "name": "rustfmt-x86_64-unknown-linux-gnu",
+    "url": "https://static.rust-lang.org/dist/2025-07-25/rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "7b9dc51c6643ff0fafd98f9c87347ca267533b90dc494442e91b7ffbdf23c522",
+    "kind": "rust"
+  },
+  {
+    "name": "cargo-x86_64-unknown-linux-gnu",
+    "url": "https://static.rust-lang.org/dist/2025-07-25/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "fccc62fc199c5704f34d5696d6e4ad63376640362ad4db2173cbbf3f6a67edd5",
+    "kind": "rust"
+  },
+  {
+    "name": "rust-std-x86_64-unknown-linux-gnu",
+    "url": "https://static.rust-lang.org/dist/2025-07-25/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "d16f82e2845513ccf914666595b54363e46d748468ff406f5318cd998638bd13",
+    "kind": "rust"
+  },
+  {
+    "name": "rust-std-wasm32-unknown-unknown",
+    "url": "https://static.rust-lang.org/dist/2025-07-25/rust-std-nightly-wasm32-unknown-unknown.tar.xz",
+    "sha256": "f12b455f43255d2545cddf18234ae9fbdd0452fc9a7810ce9cf22d694df68e66",
+    "kind": "rust"
+  },
+  {
+    "name": "rust-src-*",
+    "url": "https://static.rust-lang.org/dist/2025-07-25/rust-src-nightly.tar.xz",
+    "sha256": "f04d28d5d2964cf16fe56fb1a1b9f745a866796e04bb0eea89e3b9ea5ba17ba6",
+    "kind": "rust"
+  },
+  {
+    "name": "node",
+    "url": "https://mirrors.aliyun.com/nodejs-release/v24.10.0/node-v24.10.0-linux-x64.tar.xz",
+    "sha256": "2642f4428869aca32443660fd71b3918e2be1277a899bdcaeb64c93b54b5af17",
+    "kind": "node"
+  },
+  {
+    "name": "wasm-bindgen",
+    "url": "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e",
+    "kind": "bindgen"
+  },
+  {
+    "name": "binaryen",
+    "url": "https://github.com/WebAssembly/binaryen/releases/download/version_117/binaryen-version_117-x86_64-linux.tar.gz",
+    "sha256": "3dc677006555b355ea2da5e82602065a161d5e83eaefd3f759afa00b96e83212",
+    "kind": "binaryen"
+  }
+]

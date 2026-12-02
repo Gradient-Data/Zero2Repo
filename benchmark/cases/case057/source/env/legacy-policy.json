@@ -1,0 +1,19 @@
+{
+  "peerDependencyRules": {
+    "allowedVersions": {
+      "react-popper@1.3.11>react": "^18.0.0",
+      "eslint-plugin-react@7.37.5>eslint": "^10.0.0",
+      "eslint-plugin-jsx-a11y@6.10.2>eslint": "^10.0.0",
+      "eslint-plugin-import@2.32.0>eslint": "^10.0.0"
+    }
+  },
+  "strictDepBuilds": true,
+  "allowBuilds": {
+    "@parcel/watcher": true,
+    "core-js": true,
+    "core-js-pure": true
+  },
+  "minimumReleaseAge": 4320,
+  "minimumReleaseAgeStrict": true,
+  "blockExoticSubdeps": true
+}

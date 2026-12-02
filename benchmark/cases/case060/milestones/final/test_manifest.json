@@ -1,0 +1,109 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_helpers.py",
+    "tests/F01_inputs.py",
+    "tests/F02_helpers.py",
+    "tests/F02_values.py",
+    "tests/F03_helpers.py",
+    "tests/F03_incremental.py",
+    "tests/F04_concurrent.py",
+    "tests/F04_helpers.py",
+    "tests/F05_cancellation.py",
+    "tests/F05_helpers.py",
+    "tests/F06_entities.py",
+    "tests/F06_helpers.py",
+    "tests/F07_helpers.py",
+    "tests/F07_interned.py",
+    "tests/F08_groups.py",
+    "tests/F09_helpers.py",
+    "tests/F09_refresh.py",
+    "tests/F10_helpers.py",
+    "tests/F10_specify.py",
+    "tests/F11_accumulation.py",
+    "tests/F11_helpers.py",
+    "tests/F12_cycles.py",
+    "tests/F12_helpers.py",
+    "tests/F13_helpers.py",
+    "tests/F13_immediate.py",
+    "tests/F14_helpers.py",
+    "tests/F14_retention.py",
+    "tests/F15_helpers.py",
+    "tests/F15_persistence.py",
+    "tests/F16_helpers.py",
+    "tests/F16_inspection.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest -q tests/F01_helpers.py tests/F01_inputs.py tests/F02_helpers.py tests/F02_values.py tests/F03_helpers.py tests/F03_incremental.py tests/F04_concurrent.py tests/F04_helpers.py tests/F05_cancellation.py tests/F05_helpers.py tests/F06_entities.py tests/F06_helpers.py tests/F07_helpers.py tests/F07_interned.py tests/F08_groups.py tests/F09_helpers.py tests/F09_refresh.py tests/F10_helpers.py tests/F10_specify.py tests/F11_accumulation.py tests/F11_helpers.py tests/F12_cycles.py tests/F12_helpers.py tests/F13_helpers.py tests/F13_immediate.py tests/F14_helpers.py tests/F14_retention.py tests/F15_helpers.py tests/F15_persistence.py tests/F16_helpers.py tests/F16_inspection.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest -q {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_helpers.py",
+      "tests/F01_inputs.py"
+    ],
+    "F02": [
+      "tests/F02_helpers.py",
+      "tests/F02_values.py"
+    ],
+    "F03": [
+      "tests/F03_helpers.py",
+      "tests/F03_incremental.py"
+    ],
+    "F04": [
+      "tests/F04_concurrent.py",
+      "tests/F04_helpers.py"
+    ],
+    "F05": [
+      "tests/F05_cancellation.py",
+      "tests/F05_helpers.py"
+    ],
+    "F06": [
+      "tests/F06_entities.py",
+      "tests/F06_helpers.py"
+    ],
+    "F07": [
+      "tests/F07_helpers.py",
+      "tests/F07_interned.py"
+    ],
+    "F08": [
+      "tests/F08_groups.py"
+    ],
+    "F09": [
+      "tests/F09_helpers.py",
+      "tests/F09_refresh.py"
+    ],
+    "F10": [
+      "tests/F10_helpers.py",
+      "tests/F10_specify.py"
+    ],
+    "F11": [
+      "tests/F11_accumulation.py",
+      "tests/F11_helpers.py"
+    ],
+    "F12": [
+      "tests/F12_cycles.py",
+      "tests/F12_helpers.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_immediate.py"
+    ],
+    "F14": [
+      "tests/F14_helpers.py",
+      "tests/F14_retention.py"
+    ],
+    "F15": [
+      "tests/F15_helpers.py",
+      "tests/F15_persistence.py"
+    ],
+    "F16": [
+      "tests/F16_helpers.py",
+      "tests/F16_inspection.py"
+    ]
+  }
+}

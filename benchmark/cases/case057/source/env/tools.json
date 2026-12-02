@@ -1,0 +1,18 @@
+{
+  "go": {
+    "version": "1.27.0",
+    "sha256": "675c26c449cbb18fc24b74650de1eabbae6e16f64326fd85a283fb3b58280685",
+    "size": 70523269
+  },
+  "node": {
+    "version": "24.21.0",
+    "sha256": "fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6",
+    "size": 31890184
+  },
+  "pnpm": {
+    "version": "12.18.0",
+    "integrity": "sha512-OJ+X2wcraldCwj75pCIerWARQSRpdfj0eBTs/2ODyhfeW46ylOnjTIE/GKra6Mn6E72/gBmXS8igrUioa+F9fQ==",
+    "url": "https://registry.npmmirror.com/@pnpm/exe.linux-x64/-/exe.linux-x64-12.18.0.tgz",
+    "size": 26645703
+  }
+}

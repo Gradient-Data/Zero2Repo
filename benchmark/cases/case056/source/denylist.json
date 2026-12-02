@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "case_id": "case056",
+  "ecosystem": "npm",
+  "install_ban": [
+    "microsoft/pyright",
+    "pyright",
+    "pyright-internal",
+    "pyright-typeserver",
+    "vscode-pyright"
+  ],
+  "import_ban": [
+    "pyright",
+    "pyright-internal",
+    "pyright-langserver",
+    "pyright-typeserver",
+    "vscode-pyright"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban upstream Pyright, its repository, Python wrapper (also named pyright), and implementation companion packages; allow Python, Node.js, TypeScript, pnpm, Rspack, typeshed, and VS Code/LSP dependencies. Recipe install image probes found no runtime equivalents in Python 3.12/3.13, Node.js, or OS packages and commands."
+}

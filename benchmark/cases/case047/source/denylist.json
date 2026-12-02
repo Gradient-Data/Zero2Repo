@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "case_id": "case047",
+  "ecosystem": "cargo",
+  "install_ban": [
+    "redb",
+    "redb-derive",
+    "redb-python"
+  ],
+  "import_ban": [
+    "redb",
+    "redb_derive"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban the upstream redb crate, derive macros and Python bindings; allow Rust/Python toolchains, provided dependencies and independent SQLite/DBM infrastructure; recipe Python, Node, Perl and system probes found no bundled redb implementation."
+}

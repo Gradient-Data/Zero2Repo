@@ -1,0 +1,178 @@
+[
+  {
+    "name": "libssl3t64",
+    "version": "3.0.13-0ubuntu3.16",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb",
+    "filename": "libssl3t64_3.0.13-0ubuntu3.16_amd64.deb",
+    "md5": "43898326b39b0d71f75f279caa1e0f25",
+    "sha256": "219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797"
+  },
+  {
+    "name": "libicu74",
+    "version": "74.2-1ubuntu3.1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb",
+    "filename": "libicu74_74.2-1ubuntu3.1_amd64.deb",
+    "md5": "be7cbfe8ecce3115d6b483cf5a7589fa",
+    "sha256": "c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8"
+  },
+  {
+    "name": "libxml2",
+    "version": "2.9.14+dfsg-1.3ubuntu3.10",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3ubuntu3.10_amd64.deb",
+    "filename": "libxml2_2.9.14+dfsg-1.3ubuntu3.10_amd64.deb",
+    "md5": "2ccffbc82b35f628ca15299c8ba28d1c",
+    "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+  },
+  {
+    "name": "openssl",
+    "version": "3.0.13-0ubuntu3.16",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb",
+    "filename": "openssl_3.0.13-0ubuntu3.16_amd64.deb",
+    "md5": "b8602c6a9b70635ac09907d028ab77f6",
+    "sha256": "675b84971ffd4467707008c25ef7520f90ea7c23ef27b7a76b0dccf1d7c4dc3f"
+  },
+  {
+    "name": "libmagic-mgc",
+    "version": "1:5.45-3build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/f/file/libmagic-mgc_5.45-3build1_amd64.deb",
+    "filename": "libmagic-mgc_1%3a5.45-3build1_amd64.deb",
+    "md5": "1094a8fdc8f638185e21b65fa9225de1",
+    "sha256": "f0ed0e314a63ae1b7e5403d7e43a26c6e0c0ee69e9a305babcf9c6775607377a"
+  },
+  {
+    "name": "libmagic1t64",
+    "version": "1:5.45-3build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/f/file/libmagic1t64_5.45-3build1_amd64.deb",
+    "filename": "libmagic1t64_1%3a5.45-3build1_amd64.deb",
+    "md5": "2a3cc08a1d2934b2f763ee5fe6fdd6af",
+    "sha256": "fc2319f342c437e044ccf854e0c95bd472a7eb0b9363e1f76ad1524ab04df68e"
+  },
+  {
+    "name": "file",
+    "version": "1:5.45-3build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/f/file/file_5.45-3build1_amd64.deb",
+    "filename": "file_1%3a5.45-3build1_amd64.deb",
+    "md5": "b22be689580ab077ef96072a6500941b",
+    "sha256": "17dae1d6e803d0304e318f451c8abf62cbd5bb2a0068300cdeea77c62075b895"
+  },
+  {
+    "name": "libuv1t64",
+    "version": "1.48.0-1.1build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libu/libuv1/libuv1t64_1.48.0-1.1build1_amd64.deb",
+    "filename": "libuv1t64_1.48.0-1.1build1_amd64.deb",
+    "md5": "48fc2a2c187b14cb5227ddd1ffe9f6cb",
+    "sha256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359"
+  },
+  {
+    "name": "m4",
+    "version": "1.4.19-4build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/m/m4/m4_1.4.19-4build1_amd64.deb",
+    "filename": "m4_1.4.19-4build1_amd64.deb",
+    "md5": "c1547de12f5fc33542129c016e8040bc",
+    "sha256": "30ea715845a1863abd55d11e47ab91513130bf347852d4cdeae69e9d98fa795c"
+  },
+  {
+    "name": "autoconf",
+    "version": "2.71-3",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/a/autoconf/autoconf_2.71-3_all.deb",
+    "filename": "autoconf_2.71-3_all.deb",
+    "md5": "236e6a793a6ee85dae4507b067486a65",
+    "sha256": "cc3f9f7a1e576173fb59c36652c0a67c6426feae752b352404ba92dfcb1b26c9"
+  },
+  {
+    "name": "autotools-dev",
+    "version": "20220109.1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/a/autotools-dev/autotools-dev_20220109.1_all.deb",
+    "filename": "autotools-dev_20220109.1_all.deb",
+    "md5": "554dc72dc46c7ebd3caf852031a94fe8",
+    "sha256": "d909f0327b09d9a9136239caca975df89782fa28efd721c4eb4caea422d3fc5a"
+  },
+  {
+    "name": "automake",
+    "version": "1:1.16.5-1.3ubuntu1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/a/automake-1.16/automake_1.16.5-1.3ubuntu1_all.deb",
+    "filename": "automake_1%3a1.16.5-1.3ubuntu1_all.deb",
+    "md5": "0d3e4fe4ac2b80e59b7a6a867694f914",
+    "sha256": "5ae9a98e73545002cd891f028859941af2a3c760cb6190e635c7ef36953912de"
+  },
+  {
+    "name": "libarchive13t64",
+    "version": "3.7.2-2ubuntu0.9",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/liba/libarchive/libarchive13t64_3.7.2-2ubuntu0.9_amd64.deb",
+    "filename": "libarchive13t64_3.7.2-2ubuntu0.9_amd64.deb",
+    "md5": "b102398f56e49747e3258367614f8ad0",
+    "sha256": "b4e618d2237da9b00b88947113ebad8f93134f07f670a2df59cc5201c6c4307f"
+  },
+  {
+    "name": "libjsoncpp25",
+    "version": "1.9.5-6build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libj/libjsoncpp/libjsoncpp25_1.9.5-6build1_amd64.deb",
+    "filename": "libjsoncpp25_1.9.5-6build1_amd64.deb",
+    "md5": "33704387481a5debaf6efb22a45b4a6c",
+    "sha256": "8efea5b75952f3ad1c40e6b5b31de687c297ea29f87f8b63efebb55e13467211"
+  },
+  {
+    "name": "librhash0",
+    "version": "1.4.3-3build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/r/rhash/librhash0_1.4.3-3build1_amd64.deb",
+    "filename": "librhash0_1.4.3-3build1_amd64.deb",
+    "md5": "5d952e5e028103797f3bc745e32fd1e3",
+    "sha256": "e9ee69963ff1a56378b9c5ffdd21ea0feaec9647c522349b7612b25103490528"
+  },
+  {
+    "name": "cmake-data",
+    "version": "3.28.3-1build7",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/c/cmake/cmake-data_3.28.3-1build7_all.deb",
+    "filename": "cmake-data_3.28.3-1build7_all.deb",
+    "md5": "82125d8d38ef02f611e7a2c493101854",
+    "sha256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f"
+  },
+  {
+    "name": "cmake",
+    "version": "3.28.3-1build7",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+    "filename": "cmake_3.28.3-1build7_amd64.deb",
+    "md5": "adf6332b9137fbddcaa7bcd12ff8fc44",
+    "sha256": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295"
+  },
+  {
+    "name": "libltdl7",
+    "version": "2.4.7-7build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libt/libtool/libltdl7_2.4.7-7build1_amd64.deb",
+    "filename": "libltdl7_2.4.7-7build1_amd64.deb",
+    "md5": "48f37c5874863bd1d0eca4050aa30cae",
+    "sha256": "02d0d2d7e1bf73f838a92f8df7a9b07b698c837e82bd89aee6a581cf793cd966"
+  },
+  {
+    "name": "libltdl-dev",
+    "version": "2.4.7-7build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libt/libtool/libltdl-dev_2.4.7-7build1_amd64.deb",
+    "filename": "libltdl-dev_2.4.7-7build1_amd64.deb",
+    "md5": "07084856ad90e193f43a35d4c1faa38c",
+    "sha256": "3a706efe1d9d8b493bd2335fabaa9ec28549c9134750fad6c0a5aa9868c6ee9c"
+  },
+  {
+    "name": "libssl-dev",
+    "version": "3.0.13-0ubuntu3.16",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3.16_amd64.deb",
+    "filename": "libssl-dev_3.0.13-0ubuntu3.16_amd64.deb",
+    "md5": "adc05020a21eb2e2122aba01360bb74e",
+    "sha256": "2b4734df0475e305ac03abb0a2cc5659651ed37ef02d967a1c4033a154cf714b"
+  },
+  {
+    "name": "libtool",
+    "version": "2.4.7-7build1",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libt/libtool/libtool_2.4.7-7build1_all.deb",
+    "filename": "libtool_2.4.7-7build1_all.deb",
+    "md5": "d328f753bf090819e7c6896743acf027",
+    "sha256": "9d1d707179675d38e024bb13613b1d99e0d33fa6c45e5f3bcba19340781781d3"
+  },
+  {
+    "name": "ninja-build",
+    "version": "1.11.1-2",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/universe/n/ninja-build/ninja-build_1.11.1-2_amd64.deb",
+    "filename": "ninja-build_1.11.1-2_amd64.deb",
+    "md5": "8ba5c12c2f44b58855a6bd0558ae3fda",
+    "sha256": "6a17f76a0f75586f1292f6c61a9b07fd0dec963baf6a102b17673f601c6b323a"
+  }
+]

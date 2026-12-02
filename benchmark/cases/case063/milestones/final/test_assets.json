@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "path": "tests/F00_tools/F00_fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/96/b2/5f331aaaa041a10e63e7bf171ab7002f2f8ee9c07f3a35f2907193d36e20/fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "845682da756e7d04f194778a9bdde667f34ab12da9d51068fbc752043d125150",
+      "size": 6700953
+    },
+    {
+      "path": "tests/F00_tools/F00_pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ef/fe/f5cdaa2d1c4086e757430f368c271a58ee29cfe7378e7ae7b9d964015c25/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+      "size": 7142544
+    },
+    {
+      "path": "tests/F13_tools/F13_go_local.tar.gz",
+      "url": "https://go.dev/dl/go1.26.5.linux-amd64.tar.gz",
+      "sha256": "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053",
+      "size": 66879095
+    },
+    {
+      "path": "tests/F13_tools/F13_jdk.tar.gz",
+      "url": "https://corretto.aws/downloads/resources/23.0.2.7.1/amazon-corretto-23.0.2.7.1-linux-x64.tar.gz",
+      "sha256": "0370c1b48048e55619eff9beace91077da9ece35d4a57d0c5513cd546341c09c",
+      "size": 216058720
+    },
+    {
+      "path": "tests/F13_tools/F13_swift.tar.gz",
+      "url": "https://download.swift.org/swift-6.0.3-release/ubuntu2404/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-ubuntu24.04.tar.gz",
+      "sha256": "33e923609f6d89ee455af0a017ae4941ce16878c4940882cbf6a1656de294e8b",
+      "size": 783919592
+    },
+    {
+      "path": "tests/F13_tools/F13_zig.tar.xz",
+      "url": "https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz",
+      "sha256": "70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00",
+      "size": 55478392
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case062",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "sh /env-assets/install.sh",
+    "build_command": "make -j2 CFLAGS='-std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -g -O0' debug vocab-tool project-tool"
+  }
+}

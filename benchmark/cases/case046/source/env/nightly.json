@@ -1,0 +1,30 @@
+{
+  "date": "2026-04-25",
+  "components": [
+    {
+      "component": "cargo",
+      "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "45499f38d9d78f5b0aec27f4dbf0fb576da073740141dfe49806c86a8e8ac961"
+    },
+    {
+      "component": "rustc",
+      "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "88b1efbcdeed9d6ae7d2b9cb18175b9fe476d74fb0109115332a33c148c75857"
+    },
+    {
+      "component": "rust-std",
+      "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "b3716eaccc11a429720ef4363ce9bf701b074022fddb0547511f8b014815a8db"
+    },
+    {
+      "component": "rust-src",
+      "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/rust-src-nightly.tar.xz",
+      "sha256": "8f3f6d6f6ad8173747976185fdc395b5848c18018867c5f5d75ecfb358588d05"
+    },
+    {
+      "component": "rust-std-wasm32",
+      "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/rust-std-nightly-wasm32-unknown-unknown.tar.xz",
+      "sha256": "3ec57107cdb4e470f91322b38e1d9246a3e3229dbff416af33650f12e0f1fe60"
+    }
+  ]
+}

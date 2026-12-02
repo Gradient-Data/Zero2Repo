@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case051",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "find /etc/apt -type f \\( -name '*.list' -o -name '*.sources' \\) -exec sed -i 's|http://archive.ubuntu.com/ubuntu|https://mirrors.aliyun.com/ubuntu/|g; s|http://security.ubuntu.com/ubuntu|https://mirrors.aliyun.com/ubuntu/|g; s|http://ports.ubuntu.com/ubuntu-ports|https://mirrors.aliyun.com/ubuntu-ports/|g' {} + && apt-get update -o Acquire::Retries=5 && DEBIAN_FRONTEND=noninteractive apt-get install -y -o Acquire::Retries=5 cmake=3.28.3-1build7 && tz=$(mktemp -d) && curl -fsSL --retry 5 -o \"$tz/tzdata.tar.gz\" https://data.iana.org/time-zones/releases/tzdata2026e.tar.gz && echo \"b26882805f26aac59d5b222978e6580484b834ccdc98be89df2f05a6dc53a652  $tz/tzdata.tar.gz\" | sha256sum -c - && tar -xzf \"$tz/tzdata.tar.gz\" -C \"$tz\" && (cd \"$tz\" && make -s VERSION_DEPS= tzdata.zi) && for d in /usr/share/zoneinfo /opt/conda/share/zoneinfo; do if [ -d \"$d\" ]; then (cd \"$tz\" && zic -b fat -d \"$d\" africa antarctica asia australasia europe northamerica southamerica etcetera backward factory) && cp \"$tz/tzdata.zi\" \"$d/tzdata.zi\" && cp \"$tz/version\" \"$d/+VERSION\"; fi; done && rm -rf \"$tz\"",
+    "build_command": "cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release -DBUILD_UNITTESTS=OFF && cmake --build build/release -j 8"
+  }
+}

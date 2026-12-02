@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "case_id": "case044",
+  "ecosystem": "source",
+  "install_ban": [
+    "RocksLabs/kvrocks_exporter",
+    "apache/kvrocks",
+    "apache/kvrocks-controller",
+    "github.com/RocksLabs/kvrocks_exporter",
+    "github.com/apache/kvrocks",
+    "github.com/apache/kvrocks-controller",
+    "kvrocks",
+    "kvrocks-controller",
+    "kvrocks2redis",
+    "kvrocks_exporter"
+  ],
+  "import_ban": [
+    "github.com/RocksLabs/kvrocks_exporter",
+    "github.com/apache/kvrocks",
+    "kqir::",
+    "kvrocks"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban Apache Kvrocks source installation identities, documented companions and its distinctive KQIR namespace; allow C++/CMake, standard libraries, RocksDB, Lua/LuaJIT, OpenSSL and provided Redis export infrastructure. Python, Node and system probes of the recipe base found no bundled equivalent; the recorded original image was unavailable."
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_evaluation.py",
+    "tests/F02_constraints.py",
+    "tests/F02_helpers.py",
+    "tests/F03_helpers.py",
+    "tests/F03_structures.py",
+    "tests/F04_helpers.py",
+    "tests/F04_references.py",
+    "tests/F05_helpers.py",
+    "tests/F05_values.py",
+    "tests/F06_helpers.py",
+    "tests/F06_packages.py",
+    "tests/F07_helpers.py",
+    "tests/F07_modules.py",
+    "tests/F08_builtins.py",
+    "tests/F08_helpers.py",
+    "tests/F09_conversion.py",
+    "tests/F09_helpers.py",
+    "tests/F10_helpers.py",
+    "tests/F10_validation.py",
+    "tests/F11_helpers.py",
+    "tests/F11_jsonschema.py",
+    "tests/F12_helpers.py",
+    "tests/F12_openapi.py",
+    "tests/F13_helpers.py",
+    "tests/F13_protobuf.py",
+    "tests/F14_go_interop.py",
+    "tests/F14_helpers.py",
+    "tests/F15_embedding.py",
+    "tests/F15_helpers.py",
+    "tests/F16_formatting.py",
+    "tests/F16_helpers.py",
+    "tests/F17_helpers.py",
+    "tests/F17_transformations.py",
+    "tests/F18_migration.py",
+    "tests/F19_helpers.py",
+    "tests/F19_workflows.py",
+    "tests/F20_helpers.py",
+    "tests/F20_lsp.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest -q tests/F01_evaluation.py tests/F02_constraints.py tests/F02_helpers.py tests/F03_helpers.py tests/F03_structures.py tests/F04_helpers.py tests/F04_references.py tests/F05_helpers.py tests/F05_values.py tests/F06_helpers.py tests/F06_packages.py tests/F07_helpers.py tests/F07_modules.py tests/F08_builtins.py tests/F08_helpers.py tests/F09_conversion.py tests/F09_helpers.py tests/F10_helpers.py tests/F10_validation.py tests/F11_helpers.py tests/F11_jsonschema.py tests/F12_helpers.py tests/F12_openapi.py tests/F13_helpers.py tests/F13_protobuf.py tests/F14_go_interop.py tests/F14_helpers.py tests/F15_embedding.py tests/F15_helpers.py tests/F16_formatting.py tests/F16_helpers.py tests/F17_helpers.py tests/F17_transformations.py tests/F18_migration.py tests/F19_helpers.py tests/F19_workflows.py tests/F20_helpers.py tests/F20_lsp.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest -q {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_evaluation.py"
+    ],
+    "F02": [
+      "tests/F02_constraints.py",
+      "tests/F02_helpers.py"
+    ],
+    "F03": [
+      "tests/F03_helpers.py",
+      "tests/F03_structures.py"
+    ],
+    "F04": [
+      "tests/F04_helpers.py",
+      "tests/F04_references.py"
+    ],
+    "F05": [
+      "tests/F05_helpers.py",
+      "tests/F05_values.py"
+    ],
+    "F06": [
+      "tests/F06_helpers.py",
+      "tests/F06_packages.py"
+    ],
+    "F07": [
+      "tests/F07_helpers.py",
+      "tests/F07_modules.py"
+    ],
+    "F08": [
+      "tests/F08_builtins.py",
+      "tests/F08_helpers.py"
+    ],
+    "F09": [
+      "tests/F09_conversion.py",
+      "tests/F09_helpers.py"
+    ],
+    "F10": [
+      "tests/F10_helpers.py",
+      "tests/F10_validation.py"
+    ],
+    "F11": [
+      "tests/F11_helpers.py",
+      "tests/F11_jsonschema.py"
+    ],
+    "F12": [
+      "tests/F12_helpers.py",
+      "tests/F12_openapi.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_protobuf.py"
+    ],
+    "F14": [
+      "tests/F14_go_interop.py",
+      "tests/F14_helpers.py"
+    ],
+    "F15": [
+      "tests/F15_embedding.py",
+      "tests/F15_helpers.py"
+    ],
+    "F16": [
+      "tests/F16_formatting.py",
+      "tests/F16_helpers.py"
+    ],
+    "F17": [
+      "tests/F17_helpers.py",
+      "tests/F17_transformations.py"
+    ],
+    "F18": [
+      "tests/F18_migration.py"
+    ],
+    "F19": [
+      "tests/F19_helpers.py",
+      "tests/F19_workflows.py"
+    ],
+    "F20": [
+      "tests/F20_helpers.py",
+      "tests/F20_lsp.py"
+    ]
+  },
+  "support_files": [
+    "tests/F11_oracle.zip"
+  ]
+}

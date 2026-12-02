@@ -6682,6 +6682,2173 @@
     "case043": {
       "files": [],
       "record_code_hosts": true
+    },
+    "case044": {
+      "files": [
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/a/autoconf/autoconf_2.71-3_all.deb",
+          "sha256": "cc3f9f7a1e576173fb59c36652c0a67c6426feae752b352404ba92dfcb1b26c9"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/a/automake-1.16/automake_1.16.5-1.3ubuntu1_all.deb",
+          "sha256": "5ae9a98e73545002cd891f028859941af2a3c760cb6190e635c7ef36953912de"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/a/autotools-dev/autotools-dev_20220109.1_all.deb",
+          "sha256": "d909f0327b09d9a9136239caca975df89782fa28efd721c4eb4caea422d3fc5a"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/c/cmake/cmake-data_3.28.3-1build7_all.deb",
+          "sha256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+          "sha256": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/f/file/file_5.45-3build1_amd64.deb",
+          "sha256": "17dae1d6e803d0304e318f451c8abf62cbd5bb2a0068300cdeea77c62075b895"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/f/file/libmagic-mgc_5.45-3build1_amd64.deb",
+          "sha256": "f0ed0e314a63ae1b7e5403d7e43a26c6e0c0ee69e9a305babcf9c6775607377a"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/f/file/libmagic1t64_5.45-3build1_amd64.deb",
+          "sha256": "fc2319f342c437e044ccf854e0c95bd472a7eb0b9363e1f76ad1524ab04df68e"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb",
+          "sha256": "c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/liba/libarchive/libarchive13t64_3.7.2-2ubuntu0.9_amd64.deb",
+          "sha256": "b4e618d2237da9b00b88947113ebad8f93134f07f670a2df59cc5201c6c4307f"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libj/libjsoncpp/libjsoncpp25_1.9.5-6build1_amd64.deb",
+          "sha256": "8efea5b75952f3ad1c40e6b5b31de687c297ea29f87f8b63efebb55e13467211"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libt/libtool/libltdl-dev_2.4.7-7build1_amd64.deb",
+          "sha256": "3a706efe1d9d8b493bd2335fabaa9ec28549c9134750fad6c0a5aa9868c6ee9c"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libt/libtool/libltdl7_2.4.7-7build1_amd64.deb",
+          "sha256": "02d0d2d7e1bf73f838a92f8df7a9b07b698c837e82bd89aee6a581cf793cd966"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libt/libtool/libtool_2.4.7-7build1_all.deb",
+          "sha256": "9d1d707179675d38e024bb13613b1d99e0d33fa6c45e5f3bcba19340781781d3"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libu/libuv1/libuv1t64_1.48.0-1.1build1_amd64.deb",
+          "sha256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3ubuntu3.10_amd64.deb",
+          "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/m/m4/m4_1.4.19-4build1_amd64.deb",
+          "sha256": "30ea715845a1863abd55d11e47ab91513130bf347852d4cdeae69e9d98fa795c"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3.16_amd64.deb",
+          "sha256": "2b4734df0475e305ac03abb0a2cc5659651ed37ef02d967a1c4033a154cf714b"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb",
+          "sha256": "219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb",
+          "sha256": "675b84971ffd4467707008c25ef7520f90ea7c23ef27b7a76b0dccf1d7c4dc3f"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/main/r/rhash/librhash0_1.4.3-3build1_amd64.deb",
+          "sha256": "e9ee69963ff1a56378b9c5ffdd21ea0feaec9647c522349b7612b25103490528"
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261112T142833Z/pool/universe/n/ninja-build/ninja-build_1.11.1-2_amd64.deb",
+          "sha256": "6a17f76a0f75586f1292f6c61a9b07fd0dec963baf6a102b17673f601c6b323a"
+        },
+        {
+          "url": "https://download.redis.io/releases/redis-7.4.12.tar.gz",
+          "sha256": "56588ee1648539556f2b6cf4e873e3734afbbe40fa952fec2fcd6b6d7dae2924"
+        },
+        {
+          "url": "https://github.com/Cyan4973/xxHash/archive/v0.8.4.zip",
+          "sha256": "c027c7aaa62ea2608ba233bce5beb3f73c96455a3be039dd0c485cba4e740d0c"
+        },
+        {
+          "url": "https://github.com/RocksLabs/LuaJIT/archive/1968b356c2ecbe729e3998e063b9813732644966.zip",
+          "sha256": "46253993d32fad1ba530453d9b1cf11d923b7a0790e1cdba62e99ef1bde16a93"
+        },
+        {
+          "url": "https://github.com/RocksLabs/lua/archive/c77781d0c23df021a903a9a6199d301ec559e9cd.zip",
+          "sha256": "2576ba060f2d4f4d00419eb6a7ed1b468b7f2a1d67e8a9e7bca5aa3e7f09e9bd"
+        },
+        {
+          "url": "https://github.com/RocksLabs/snappy/archive/1.2.2-rtti.zip",
+          "sha256": "e4f013d4239b5f1740d82f1a27fd2a5a87481f8fde5e8b35a0c1583d98cbf95c"
+        },
+        {
+          "url": "https://github.com/Tessil/hat-trie/archive/v0.7.1.zip",
+          "sha256": "07d85aa2bc164812575098872fbd8fe2358c108810c70cf14a91d849e41139bd"
+        },
+        {
+          "url": "https://github.com/danielaparker/jsoncons/archive/v1.10.0.zip",
+          "sha256": "542b6636f786aab9cd339182106e81b6b09be4af7104afe3cba8f7d60cf005b8"
+        },
+        {
+          "url": "https://github.com/ericniebler/range-v3/archive/0.12.0.zip",
+          "sha256": "cbcb96beda464e71d293c07dec89ef5c0790ca83d37b0e199890893019441044"
+        },
+        {
+          "url": "https://github.com/facebook/rocksdb/archive/v11.8.1.zip",
+          "sha256": "58fa7a01a8fb0b58247bd0934b86475d146fbb5634f8732b43c8160f36920add"
+        },
+        {
+          "url": "https://github.com/facebook/zstd/archive/v1.5.7.zip",
+          "sha256": "7897bc5d620580d9b7cd3539c44b59d78f3657d33663fe97a145e07b4ebd69a4"
+        },
+        {
+          "url": "https://github.com/fastfloat/fast_float/archive/v8.3.2.zip",
+          "sha256": "5fb58c1e8b19e08fdb150af36b6e1c392964f37c5fd8f8e5fe46a01ad76c5d94"
+        },
+        {
+          "url": "https://github.com/fmtlib/fmt/archive/12.2.0.zip",
+          "sha256": "8bc0dfbeccc1ba96dc9c0f9bf0bbc95f3c7a35308122618638c5755f389e5e72"
+        },
+        {
+          "url": "https://github.com/gabime/spdlog/archive/v1.17.0.zip",
+          "sha256": "b11912a82d149792fef33fabd0503b13d54aeac25c1464755461d4108ea71fc2"
+        },
+        {
+          "url": "https://github.com/google/googletest/archive/v1.18.0.zip",
+          "sha256": "63b9c77751a5b8f492486005f67533fdc58682b67476fcb91650be5958d5195a"
+        },
+        {
+          "url": "https://github.com/jemalloc/jemalloc/archive/5.4.0.zip",
+          "sha256": "d6497fb06d710a3d9237bfacd6eabe34780c19f1e0959c30529467dcdaae572a"
+        },
+        {
+          "url": "https://github.com/jeremy-rifkin/cpptrace/archive/v1.0.4.zip",
+          "sha256": "3fca735735cd74d646833f86112223f8aceb965055c8f96686a41d85948b50ba"
+        },
+        {
+          "url": "https://github.com/libevent/libevent/archive/release-2.1.13-stable.zip",
+          "sha256": "0eec734d8efdc6a728229f3d8e3f4956e42a687c55cda1699cf74c639cc06cbe"
+        },
+        {
+          "url": "https://github.com/lz4/lz4/archive/v1.10.0.zip",
+          "sha256": "3224b4c80f351f194984526ef396f6079bd6332dd9825c72ac0d7a37b3cdc565"
+        },
+        {
+          "url": "https://github.com/martinmoene/span-lite/archive/v0.11.0.zip",
+          "sha256": "315a321ddc586e78e5fc345661c3259e237c8c8968087c1aa36c4407343d7ddb"
+        },
+        {
+          "url": "https://github.com/taocpp/PEGTL/archive/3.2.8.zip",
+          "sha256": "064f230cc12029802013fde046f754be956f589bcc2206fd70a31aea5df22b3b"
+        },
+        {
+          "url": "https://github.com/uxlfoundation/oneTBB/archive/v2023.1.0.zip",
+          "sha256": "0712621d19d2fbc1dc0d4e964bf8d9592c78d79f62991d2173bad741a7461c4a"
+        },
+        {
+          "url": "https://github.com/zlib-ng/zlib-ng/archive/2.3.3.zip",
+          "sha256": "5b01369b98c951d79b8aec0dcd74ad539db13d9d333366cd3ba0d20743ee90b0"
+        }
+      ]
+    },
+    "case045": {
+      "files": [
+        {
+          "url": "https://mirrors.aliyun.com/nodejs-release/v24.14.0/node-v24.14.0-linux-x64.tar.xz",
+          "sha256": "41cd79bb7877c81605a9e68ec4c91547774f46a40c67a17e34d7179ef11729df"
+        }
+      ]
+    },
+    "case046": {
+      "files": [
+        {
+          "url": "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "61d4a7dc85acfa0d2354ccc0b8361928c7e52a746d17f28ebaa795ed3dc1614a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/pypi/packages/1c/3c/b6503e5915773c293482fad193dbfd8537eb7740432692cda0267b8dc957/cmake-3.25.2-py2.py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "f9587645cea5298d5eb20649f58a83cc53c9efa7d57b0716449a39f366a74986"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "45499f38d9d78f5b0aec27f4dbf0fb576da073740141dfe49806c86a8e8ac961"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/rust-src-nightly.tar.xz",
+          "sha256": "8f3f6d6f6ad8173747976185fdc395b5848c18018867c5f5d75ecfb358588d05"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/rust-std-nightly-wasm32-unknown-unknown.tar.xz",
+          "sha256": "3ec57107cdb4e470f91322b38e1d9246a3e3229dbff416af33650f12e0f1fe60"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "b3716eaccc11a429720ef4363ce9bf701b074022fddb0547511f8b014815a8db"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/rustup/dist/2026-04-25/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "88b1efbcdeed9d6ae7d2b9cb18175b9fe476d74fb0109115332a33c148c75857"
+        }
+      ]
+    },
+    "case047": {
+      "files": [],
+      "record_code_hosts": true
+    },
+    "case048": {
+      "files": [
+        {
+          "url": "https://mirrors.aliyun.com/golang/go1.26.0.linux-amd64.tar.gz",
+          "sha256": "aac1b08a0fb0c4e0a7c1555beb7b59180b05dfc5a3d62e40e9de90cd42f88235"
+        }
+      ]
+    },
+    "case049": {
+      "files": [
+        {
+          "url": "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.4.4.tar.bz2",
+          "sha256": "67ebe016ca90fa7688ce67a387ebd82c6261e95897db7b23df24ff335be85bc6"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/aho-corasick/1.1.4/download",
+          "sha256": "ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/android_system_properties/0.1.5/download",
+          "sha256": "819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/anstream/0.6.21/download",
+          "sha256": "43d5b281e737544384e969a5ccad3f1cdd24b48086a0fc1b2a5262a26b8f4f4a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/anstyle-parse/0.2.7/download",
+          "sha256": "4e7644824f0aa2c7b9384579234ef10eb7efb6a0deb83f9630a49594dd9c15c2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/anstyle-query/1.1.5/download",
+          "sha256": "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/anstyle-wincon/3.0.11/download",
+          "sha256": "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/anstyle/1.0.13/download",
+          "sha256": "5192cca8006f1fd4f7237516f40fa183bb07f8fbdfedaa0036de5ea9b0b45e78"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/anyhow/1.0.102/download",
+          "sha256": "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/assert_cmd/2.1.2/download",
+          "sha256": "9c5bcfa8749ac45dd12cb11055aeeb6b27a3895560d60d71e3c23bf979e60514"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/autocfg/1.5.0/download",
+          "sha256": "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/bitflags/1.3.2/download",
+          "sha256": "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/bitflags/2.11.0/download",
+          "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/block-buffer/0.10.4/download",
+          "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/bstr/1.12.1/download",
+          "sha256": "63044e1ae8e69f3b5a92c736ca6269b8d12fa7efe39bf34ddb06d102cf0e2cab"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/bumpalo/3.20.2/download",
+          "sha256": "5d20789868f4b01b2f2caec9f5c4e0213b41e3e5702a50157d699ae31ced2fcb"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/camino/1.2.2/download",
+          "sha256": "e629a66d692cb9ff1a1c664e41771b3dcaf961985a9774c0eb0bd1b51cf60a48"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cargo-platform/0.1.9/download",
+          "sha256": "e35af189006b9c0f00a064685c727031e3ed2d8020f7ba284d78cc2671bd36ea"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cargo_metadata/0.19.2/download",
+          "sha256": "dd5eb614ed4c27c5d706420e4320fbe3216ab31fa1c33cd8246ac36dae4479ba"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cc/1.2.56/download",
+          "sha256": "aebf35691d1bfb0ac386a69bac2fde4dd276fb618cf8bf4f5318fe285e821bb2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cfg-if/1.0.4/download",
+          "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/chrono-tz-build/0.3.0/download",
+          "sha256": "0c088aee841df9c3041febbb73934cfc39708749bf96dc827e3359cd39ef11b1"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/chrono-tz/0.9.0/download",
+          "sha256": "93698b29de5e97ad0ae26447b344c482a7284c737d9ddc5f9e52b74a336671bb"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/chrono/0.4.44/download",
+          "sha256": "c673075a2e0e5f4a1dde27ce9dee1ea4558c7ffe648f576438a20ca1d2acc4b0"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/clap/4.5.60/download",
+          "sha256": "2797f34da339ce31042b27d23607e051786132987f595b02ba4f6a6dffb7030a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/clap_builder/4.5.60/download",
+          "sha256": "24a241312cea5059b13574bb9b3861cabf758b879c15190b37b6d6fd63ab6876"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/clap_complete/4.5.66/download",
+          "sha256": "c757a3b7e39161a4e56f9365141ada2a6c915a8622c408ab6bb4b5d047371031"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/clap_complete_nushell/4.5.10/download",
+          "sha256": "685bc86fd34b7467e0532a4f8435ab107960d69a243785ef0275e571b35b641a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/clap_derive/4.5.55/download",
+          "sha256": "a92793da1a46a5f2a02a6f4c46c6496b28c43638adea8306fcb0caa1634f24e5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/clap_lex/1.0.0/download",
+          "sha256": "3a822ea5bc7590f9d40f1ba12c0dc3c2760f3482c6984db1573ad11031420831"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/clap_mangen/0.2.31/download",
+          "sha256": "439ea63a92086df93893164221ad4f24142086d535b3a0957b9b9bea2dc86301"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cmd_lib/1.9.6/download",
+          "sha256": "1af0f9b65935ff457da75535a6b6ff117ac858f03f71191188b3b696f90aec5a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cmd_lib_macros/1.9.6/download",
+          "sha256": "1e69eee115667ccda8b9ed7010bcf13356ad45269fc92aa78534890b42809a64"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cog_schemars/0.1.0/download",
+          "sha256": "a57bf0b80c32bc57dc81249f176e94b6df0f06f564728c47cf57182be4739666"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cog_schemars_derive/0.1.0/download",
+          "sha256": "b2e9d210533cd400c0b7a67f48d258dbcda840a13b883c3a0c4bc0abeb3703d5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/colorchoice/1.0.4/download",
+          "sha256": "b05b61dc5112cbb17e4b6cd61790d9845d13888356391624cbe7e41efeac1e75"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/colored/2.2.0/download",
+          "sha256": "117725a109d387c937a1533ce01b450cbde6b88abceea8473c4d7a85853cda3c"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/config/0.14.1/download",
+          "sha256": "68578f196d2a33ff61b27fae256c3164f65e36382648e30666dde05b8cc9dfdf"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/conventional_commit_parser/0.9.4/download",
+          "sha256": "58660f9e1d5eeeeec9c33d1473ea8bba000c673a2189edaeedb4523ec7d6f7cb"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/core-foundation-sys/0.8.7/download",
+          "sha256": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/cpufeatures/0.2.17/download",
+          "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/crossbeam-deque/0.8.6/download",
+          "sha256": "9dd111b7b7f7d55b72c0a6ae361660ee5853c9af73f70c3c2ef6858b950e2e51"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/crossbeam-epoch/0.9.18/download",
+          "sha256": "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/crossbeam-utils/0.8.21/download",
+          "sha256": "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/crypto-common/0.1.7/download",
+          "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/deunicode/1.6.2/download",
+          "sha256": "abd57806937c9cc163efc8ea3910e00a62e2aeb0b8119f1793a978088f8f6b04"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/diff/0.1.13/download",
+          "sha256": "56254986775e3233ffa9c4d7d3faaf6d36a2c09d30b20687e9f88bc8bafc16c8"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/difflib/0.4.0/download",
+          "sha256": "6184e33543162437515c2e2b48714794e37845ec9851711914eec9d308f6ebe8"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/digest/0.10.7/download",
+          "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/displaydoc/0.2.5/download",
+          "sha256": "97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/dyn-clone/1.0.20/download",
+          "sha256": "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/edit/0.1.5/download",
+          "sha256": "f364860e764787163c8c8f58231003839be31276e821e2ad2092ddf496b1aa09"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/either/1.15.0/download",
+          "sha256": "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/env_logger/0.10.2/download",
+          "sha256": "4cd405aab171cb85d6735e5c8d9db038c17d3ca007a4d2c25f337935c3d90580"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/equivalent/1.0.2/download",
+          "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/errno/0.3.14/download",
+          "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/faccess/0.2.4/download",
+          "sha256": "59ae66425802d6a903e268ae1a08b8c38ba143520f227a205edf4e9c7e3e26d5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/fastrand/2.3.0/download",
+          "sha256": "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/find-msvc-tools/0.1.9/download",
+          "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/fixedbitset/0.5.7/download",
+          "sha256": "1d674e81391d1e1ab681a28d99df07927c6d4aa5b027d7da16ba32d1d21ecd99"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/float-cmp/0.10.0/download",
+          "sha256": "b09cf3155332e944990140d967ff5eceb70df778b34f77d8075db46e4704e6d8"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/fnv/1.0.7/download",
+          "sha256": "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/foldhash/0.1.5/download",
+          "sha256": "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/form_urlencoded/1.2.2/download",
+          "sha256": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/fs_extra/1.3.0/download",
+          "sha256": "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/generic-array/0.14.7/download",
+          "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/getrandom/0.2.17/download",
+          "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/getrandom/0.3.4/download",
+          "sha256": "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/getrandom/0.4.1/download",
+          "sha256": "139ef39800118c7683f2fd3c98c1b23c09ae076556b435f8e9064ae108aaeeec"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/git2/0.20.4/download",
+          "sha256": "7b88256088d75a56f8ecfa070513a775dd9107f6530ef14919dac831af9cfe2b"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/globset/0.4.18/download",
+          "sha256": "52dfc19153a48bde0cbd630453615c8151bce3a5adfac7a0aebfbf0a1e1f57e3"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/globwalk/0.9.1/download",
+          "sha256": "0bf760ebf69878d9fd8f110c89703d90ce35095324d1f1edcb595c63945ee757"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/hashbrown/0.15.5/download",
+          "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/hashbrown/0.16.1/download",
+          "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/heck/0.5.0/download",
+          "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/hermit-abi/0.5.2/download",
+          "sha256": "fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/home/0.5.12/download",
+          "sha256": "cc627f471c528ff0c4a49e1d5e60450c8f6461dd6d10ba9dcd3a61d3dff7728d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/humansize/2.1.3/download",
+          "sha256": "6cb51c9a029ddc91b07a787f1d86b53ccfa49b0e86688c946ebe8d3555685dd7"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/humantime/2.3.0/download",
+          "sha256": "135b12329e5e3ce057a9f972339ea52bc954fe1e9358ef27f95e89716fbc5424"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/iana-time-zone-haiku/0.1.2/download",
+          "sha256": "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/iana-time-zone/0.1.65/download",
+          "sha256": "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/icu_collections/2.1.1/download",
+          "sha256": "4c6b649701667bbe825c3b7e6388cb521c23d88644678e83c0c4d0a621a34b43"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/icu_locale_core/2.1.1/download",
+          "sha256": "edba7861004dd3714265b4db54a3c390e880ab658fec5f7db895fae2046b5bb6"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/icu_normalizer/2.1.1/download",
+          "sha256": "5f6c8828b67bf8908d82127b2054ea1b4427ff0230ee9141c54251934ab1b599"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/icu_normalizer_data/2.1.1/download",
+          "sha256": "7aedcccd01fc5fe81e6b489c15b247b8b0690feb23304303a9e560f37efc560a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/icu_properties/2.1.2/download",
+          "sha256": "020bfc02fe870ec3a66d93e677ccca0562506e5872c650f893269e08615d74ec"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/icu_properties_data/2.1.2/download",
+          "sha256": "616c294cf8d725c6afcd8f55abc17c56464ef6211f9ed59cccffe534129c77af"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/icu_provider/2.1.1/download",
+          "sha256": "85962cf0ce02e1e0a629cc34e7ca3e373ce20dda4c4d7294bbd0bf1fdb59e614"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/id-arena/2.3.0/download",
+          "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/idna/1.1.0/download",
+          "sha256": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/idna_adapter/1.2.1/download",
+          "sha256": "3acae9609540aa318d1bc588455225fb2085b9ed0c4f6bd0d9d5bcd86f1a0344"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/ignore/0.4.25/download",
+          "sha256": "d3d782a365a015e0f5c04902246139249abf769125006fbe7649e2ee88169b4a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/indexmap/2.13.0/download",
+          "sha256": "7714e70437a7dc3ac8eb7e6f8df75fd8eb422675fc7678aff7364301092b1017"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/indoc/2.0.7/download",
+          "sha256": "79cf5c93f93228cf8efb3ba362535fb11199ac548a09ce117c9b1adc3030d706"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/is-terminal/0.4.17/download",
+          "sha256": "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/is_terminal_polyfill/1.70.2/download",
+          "sha256": "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/itertools/0.14.0/download",
+          "sha256": "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/itoa/1.0.17/download",
+          "sha256": "92ecc6618181def0457392ccd0ee51198e065e016d1d527a7ac1b6dc7c1f09d2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/jobserver/0.1.34/download",
+          "sha256": "9afb3de4395d6b3e67a780b6de64b51c978ecf11cb9a462c66be7d4ca9039d33"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/js-sys/0.3.91/download",
+          "sha256": "b49715b7073f385ba4bc528e5747d02e66cb39c6146efb66b781f131f0fb399c"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/lazy_static/1.5.0/download",
+          "sha256": "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/leb128fmt/0.1.0/download",
+          "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/libc/0.2.182/download",
+          "sha256": "6800badb6cb2082ffd7b6a67e6125bb39f18782f793520caee8cb8846be06112"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/libgit2-sys/0.18.3+1.9.2/download",
+          "sha256": "c9b3acc4b91781bb0b3386669d325163746af5f6e4f73e6d2d630e09a35f3487"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/libm/0.2.16/download",
+          "sha256": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/libz-sys/1.1.24/download",
+          "sha256": "4735e9cbde5aac84a5ce588f6b23a90b9b0b528f6c5a8db8a4aff300463a0839"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/linux-raw-sys/0.12.1/download",
+          "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/linux-raw-sys/0.4.15/download",
+          "sha256": "d26c52dbd32dccf2d10cac7725f8eae5296885fb5703b261f7d0a0739ec807ab"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/litemap/0.8.1/download",
+          "sha256": "6373607a59f0be73a39b6fe456b8192fcc3585f602af20751600e974dd455e77"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/log/0.4.29/download",
+          "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/maplit/1.0.2/download",
+          "sha256": "3e2e65a1a2e43cfcb47a895c4c8b10d1f4a61097f9f254f183aee60cad9c651d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/memchr/2.8.0/download",
+          "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/minimal-lexical/0.2.1/download",
+          "sha256": "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/nom/7.1.3/download",
+          "sha256": "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/normalize-line-endings/0.3.0/download",
+          "sha256": "61807f77802ff30975e01f4f071c8ba10c022052f98b3294119f3e615d13e5be"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/num-bigint/0.4.6/download",
+          "sha256": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/num-complex/0.4.6/download",
+          "sha256": "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/num-integer/0.1.46/download",
+          "sha256": "7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/num-iter/0.1.45/download",
+          "sha256": "1429034a0490724d0075ebb2bc9e875d6503c3cf69e235a8941aa757d83ef5bf"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/num-rational/0.4.2/download",
+          "sha256": "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/num-traits/0.2.19/download",
+          "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/num/0.4.3/download",
+          "sha256": "35bd024e8b2ff75562e5f34e7f4905839deb4b22955ef5e73d2fea1b9813cb23"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/once_cell/1.21.3/download",
+          "sha256": "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/once_cell_polyfill/1.70.2/download",
+          "sha256": "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/os_pipe/1.2.3/download",
+          "sha256": "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/parse-zoneinfo/0.3.1/download",
+          "sha256": "1f2a05b18d44e2957b88f96ba460715e295bc1d7510468a2f3d3b44535d26c24"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/pathdiff/0.2.3/download",
+          "sha256": "df94ce210e5bc13cb6651479fa48d14f601d9858cfe0467f43ae157023b938d3"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/percent-encoding/2.3.2/download",
+          "sha256": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/pest/2.8.6/download",
+          "sha256": "e0848c601009d37dfa3430c4666e147e49cdcf1b92ecd3e63657d8a5f19da662"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/pest_derive/2.8.6/download",
+          "sha256": "11f486f1ea21e6c10ed15d5a7c77165d0ee443402f0780849d1768e7d9d6fe77"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/pest_generator/2.8.6/download",
+          "sha256": "8040c4647b13b210a963c1ed407c1ff4fdfa01c31d6d2a098218702e6664f94f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/pest_meta/2.8.6/download",
+          "sha256": "89815c69d36021a140146f26659a81d6c2afa33d216d736dd4be5381a7362220"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/petgraph/0.7.1/download",
+          "sha256": "3672b37090dbd86368a4145bc067582552b29c27377cad4e0a306c97f9bd7772"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/phf/0.11.3/download",
+          "sha256": "1fd6780a80ae0c52cc120a26a1a42c1ae51b247a253e4e06113d23d2c2edd078"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/phf_codegen/0.11.3/download",
+          "sha256": "aef8048c789fa5e851558d709946d6d79a8ff88c0440c587967f8e94bfb1216a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/phf_generator/0.11.3/download",
+          "sha256": "3c80231409c20246a13fddb31776fb942c38553c51e871f8cbd687a4cfb5843d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/phf_shared/0.11.3/download",
+          "sha256": "67eabc2ef2a60eb7faa00097bd1ffdb5bd28e62bf39990626a582201b7a754e5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/pkg-config/0.3.32/download",
+          "sha256": "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/potential_utf/0.1.4/download",
+          "sha256": "b73949432f5e2a09657003c25bca5e19a0e9c84f8058ca374f49e0ebe605af77"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/ppv-lite86/0.2.21/download",
+          "sha256": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/predicates-core/1.0.10/download",
+          "sha256": "cad38746f3166b4031b1a0d39ad9f954dd291e7854fcc0eed52ee41a0b50d144"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/predicates-tree/1.0.13/download",
+          "sha256": "d0de1b847b39c8131db0467e9df1ff60e6d0562ab8e9a16e568ad0fdb372e2f2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/predicates/3.1.4/download",
+          "sha256": "ada8f2932f28a27ee7b70dd6c1c39ea0675c55a36879ab92f3a715eaa1e63cfe"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/pretty_assertions/1.4.1/download",
+          "sha256": "3ae130e2f271fbc2ac3a40fb1d07180839cdbbe443c7a27e1e3c13c5cac0116d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/prettyplease/0.2.37/download",
+          "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/proc-macro-error-attr2/2.0.0/download",
+          "sha256": "96de42df36bb9bba5542fe9f1a054b8cc87e172759a1868aa05c1f3acc89dfc5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/proc-macro-error2/2.0.1/download",
+          "sha256": "11ec05c52be0a07b08061f7dd003e7d7092e0472bc731b4af7bb1ef876109802"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/proc-macro2/1.0.106/download",
+          "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/quick-error/1.2.3/download",
+          "sha256": "a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/quote/1.0.44/download",
+          "sha256": "21b2ebcf727b7760c461f091f9f0f539b77b8e87f2fd88131e7f1b433b3cece4"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/r-efi/5.3.0/download",
+          "sha256": "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/rand/0.8.5/download",
+          "sha256": "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/rand_chacha/0.3.1/download",
+          "sha256": "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/rand_core/0.6.4/download",
+          "sha256": "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/ref-cast-impl/1.0.25/download",
+          "sha256": "b7186006dcb21920990093f30e3dea63b7d6e977bf1256be20c3563a5db070da"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/ref-cast/1.0.25/download",
+          "sha256": "f354300ae66f76f1c85c5f84693f0ce81d747e2c3f21a45fef496d89c960bf7d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/regex-automata/0.4.14/download",
+          "sha256": "6e1dd4122fc1595e8162618945476892eefca7b88c52820e74af6262213cae8f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/regex-syntax/0.8.10/download",
+          "sha256": "dc897dd8d9e8bd1ed8cdad82b5966c3e0ecae09fb1907d58efaa013543185d0a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/regex/1.12.3/download",
+          "sha256": "e10754a14b9137dd7b1e3e5b0493cc9171fdd105e0ab477f51b72e7f3ac0e276"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/roff/0.2.2/download",
+          "sha256": "88f8660c1ff60292143c98d08fc6e2f654d722db50410e3f3797d40baaf9d8f3"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/rustix/0.38.44/download",
+          "sha256": "fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/rustix/1.1.4/download",
+          "sha256": "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/rustversion/1.0.22/download",
+          "sha256": "b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/rusty-forkfork/0.4.0/download",
+          "sha256": "7ce85af4dfa2fb0c0143121ab5e424c71ea693867357c9159b8777b59984c218"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/same-file/1.0.6/download",
+          "sha256": "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/sealed_test/1.1.0/download",
+          "sha256": "2a1867f8f005bd7fb73c367e2e45dd628417906a2ca27597fe59cbf04279a222"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/sealed_test_derive/1.1.0/download",
+          "sha256": "77253fb2d4451418d07025826028bcb96ee42d3e58859689a70ce62908009db6"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/semver/1.0.27/download",
+          "sha256": "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/serde-xml-rs/0.6.0/download",
+          "sha256": "fb3aa78ecda1ebc9ec9847d5d3aba7d618823446a049ba2491940506da6e2782"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/serde/1.0.228/download",
+          "sha256": "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/serde_core/1.0.228/download",
+          "sha256": "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/serde_derive/1.0.228/download",
+          "sha256": "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/serde_derive_internals/0.29.1/download",
+          "sha256": "18d26a20a969b9e3fdf2fc2d9f21eda6c40e2de84c9408bb5d3b05d499aae711"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/serde_json/1.0.149/download",
+          "sha256": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/serde_spanned/0.6.9/download",
+          "sha256": "bf41e0cfaf7226dca15e8197172c295a782857fcb97fad1808a166870dee75a3"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/sha2/0.10.9/download",
+          "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/shell-words/1.1.1/download",
+          "sha256": "dc6fe69c597f9c37bfeeeeeb33da3530379845f10be461a66d16d03eca2ded77"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/shlex/1.3.0/download",
+          "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/siphasher/1.0.2/download",
+          "sha256": "b2aa850e253778c88a04c3d7323b043aeda9d3e30d5971937c1855769763678e"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/slug/0.1.6/download",
+          "sha256": "882a80f72ee45de3cc9a5afeb2da0331d58df69e4e7d8eeb5d3c7784ae67e724"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/smallvec/1.15.1/download",
+          "sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/speculoos/0.12.0/download",
+          "sha256": "113dfd4fcb5579d1b72f56ed115400db93eda48763c2a5aba45e76e9d915ae64"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/stable_deref_trait/1.2.1/download",
+          "sha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/stderrlog/0.6.0/download",
+          "sha256": "61c910772f992ab17d32d6760e167d2353f4130ed50e796752689556af07dc6b"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/strsim/0.11.1/download",
+          "sha256": "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/syn/2.0.117/download",
+          "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/synstructure/0.13.2/download",
+          "sha256": "728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/tempfile/3.26.0/download",
+          "sha256": "82a72c767771b47409d2345987fda8628641887d5466101319899796367354a0"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/tera/1.20.1/download",
+          "sha256": "e8004bca281f2d32df3bacd59bc67b312cb4c70cea46cbd79dbe8ac5ed206722"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/termcolor/1.1.3/download",
+          "sha256": "bab24d30b911b2376f3a13cc2cd443142f0c81dda04c118693e35b3835757755"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/termtree/0.5.1/download",
+          "sha256": "8f50febec83f5ee1df3015341d8bd429f2d1cc62bcba7ea2076759d315084683"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/thiserror-impl/1.0.69/download",
+          "sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/thiserror-impl/2.0.18/download",
+          "sha256": "ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/thiserror/1.0.69/download",
+          "sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/thiserror/2.0.18/download",
+          "sha256": "4288b5bcbc7920c07a1149a35cf9590a2aa808e0bc1eafaade0b80947865fbc4"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/thread_local/1.1.9/download",
+          "sha256": "f60246a4944f24f6e018aa17cdeffb7818b76356965d03b07d6a9886e8962185"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/tinystr/0.8.2/download",
+          "sha256": "42d3e9c45c09de15d06dd8acf5f4e0e399e85927b7f00711024eb7ae10fa4869"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/toml/0.8.23/download",
+          "sha256": "dc1beb996b9d83529a9e75c17a1686767d148d70663143c7854d8b4a09ced362"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/toml_datetime/0.6.11/download",
+          "sha256": "22cddaf88f4fbc13c51aebbf5f8eceb5c7c5a9da2ac40a13519eb5b0a0e8f11c"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/toml_edit/0.22.27/download",
+          "sha256": "41fe8c660ae4257887cf66394862d21dbca4a6ddd26f04a3560410406a2f819a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/toml_write/0.1.2/download",
+          "sha256": "5d99f8c9a7727884afe522e9bd5edbfc91a3312b36a77b5fb8926e4c31a41801"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/typenum/1.19.0/download",
+          "sha256": "562d481066bde0658276a35467c4af00bdc6ee726305698a55b86e61d7ad82bb"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/ucd-trie/0.1.7/download",
+          "sha256": "2896d95c02a80c6d6a5d6e953d479f5ddf2dfdb6a244441010e373ac0fb88971"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/unicode-ident/1.0.24/download",
+          "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/unicode-segmentation/1.12.0/download",
+          "sha256": "f6ccf251212114b54433ec949fd6a7841275f9ada20dddd2f29e9ceea4501493"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/unicode-xid/0.2.6/download",
+          "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/url/2.5.8/download",
+          "sha256": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/utf8_iter/1.0.4/download",
+          "sha256": "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/utf8parse/0.2.2/download",
+          "sha256": "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/vcpkg/0.2.15/download",
+          "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/version_check/0.9.5/download",
+          "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wait-timeout/0.2.1/download",
+          "sha256": "09ac3b126d3914f9849036f826e054cbabdc8519970b8998ddaf3b5bd3c65f11"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/walkdir/2.5.0/download",
+          "sha256": "29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasi/0.11.1+wasi-snapshot-preview1/download",
+          "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasip2/1.0.2+wasi-0.2.9/download",
+          "sha256": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasip3/0.4.0+wasi-0.3.0-rc-2026-01-06/download",
+          "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasm-bindgen-macro-support/0.2.114/download",
+          "sha256": "03ce4caeaac547cdf713d280eda22a730824dd11e6b8c3ca9e42247b25c631e3"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasm-bindgen-macro/0.2.114/download",
+          "sha256": "18a2d50fcf105fb33bb15f00e7a77b772945a2ee45dcf454961fd843e74c18e6"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasm-bindgen-shared/0.2.114/download",
+          "sha256": "75a326b8c223ee17883a4251907455a2431acc2791c98c26279376490c378c16"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasm-bindgen/0.2.114/download",
+          "sha256": "6532f9a5c1ece3798cb1c2cfdba640b9b3ba884f5db45973a6f442510a87d38e"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasm-encoder/0.244.0/download",
+          "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasm-metadata/0.244.0/download",
+          "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wasmparser/0.244.0/download",
+          "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/which/4.4.2/download",
+          "sha256": "87ba24419a2078cd2b0f2ede2691b6c66d8e47836da3b6db8265ebad47afbfc7"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/which/6.0.3/download",
+          "sha256": "b4ee928febd44d98f2f459a4a79bd4d928591333a494a10a868418ac1b39cf1f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/winapi-i686-pc-windows-gnu/0.4.0/download",
+          "sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/winapi-util/0.1.11/download",
+          "sha256": "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/winapi-x86_64-pc-windows-gnu/0.4.0/download",
+          "sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/winapi/0.3.9/download",
+          "sha256": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-core/0.62.2/download",
+          "sha256": "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-implement/0.60.2/download",
+          "sha256": "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-interface/0.59.3/download",
+          "sha256": "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-link/0.2.1/download",
+          "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-result/0.4.1/download",
+          "sha256": "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-strings/0.5.1/download",
+          "sha256": "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-sys/0.59.0/download",
+          "sha256": "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-sys/0.61.2/download",
+          "sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows-targets/0.52.6/download",
+          "sha256": "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows_aarch64_gnullvm/0.52.6/download",
+          "sha256": "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows_aarch64_msvc/0.52.6/download",
+          "sha256": "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows_i686_gnu/0.52.6/download",
+          "sha256": "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows_i686_gnullvm/0.52.6/download",
+          "sha256": "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows_i686_msvc/0.52.6/download",
+          "sha256": "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows_x86_64_gnu/0.52.6/download",
+          "sha256": "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows_x86_64_gnullvm/0.52.6/download",
+          "sha256": "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/windows_x86_64_msvc/0.52.6/download",
+          "sha256": "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/winnow/0.7.14/download",
+          "sha256": "5a5364e9d77fcdeeaa6062ced926ee3381faa2ee02d3eb83a5c27a8825540829"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/winsafe/0.0.19/download",
+          "sha256": "d135d17ab770252ad95e9a872d365cf3090e3be864a34ab46f48555993efc904"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wit-bindgen-core/0.51.0/download",
+          "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wit-bindgen-rust-macro/0.51.0/download",
+          "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wit-bindgen-rust/0.51.0/download",
+          "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wit-bindgen/0.51.0/download",
+          "sha256": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wit-component/0.244.0/download",
+          "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/wit-parser/0.244.0/download",
+          "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/writeable/0.6.2/download",
+          "sha256": "9edde0db4769d2dc68579893f2306b26c6ecfbe0ef499b013d731b7b9247e0b9"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/xml-rs/0.8.28/download",
+          "sha256": "3ae8337f8a065cfc972643663ea4279e04e7256de865aa66fe25cec5fb912d3f"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/yansi/1.0.1/download",
+          "sha256": "cfe53a6657fd280eaa890a3bc59152892ffa3e30101319d168b781ed6529b049"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/yoke-derive/0.8.1/download",
+          "sha256": "b659052874eb698efe5b9e8cf382204678a0086ebf46982b79d6ca3182927e5d"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/yoke/0.8.1/download",
+          "sha256": "72d6e5c6afb84d73944e5cedb052c4680d5657337201555f9f2a16b7406d4954"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/zerocopy-derive/0.8.40/download",
+          "sha256": "f65c489a7071a749c849713807783f70672b28094011623e200cb86dcb835953"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/zerocopy/0.8.40/download",
+          "sha256": "a789c6e490b576db9f7e6b6d661bcc9799f7c0ac8352f56ea20193b2681532e5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/zerofrom-derive/0.1.6/download",
+          "sha256": "d71e5d6e06ab090c67b5e44993ec16b72dcbaabc526db883a360057678b48502"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/zerofrom/0.1.6/download",
+          "sha256": "50cc42e0333e05660c3587f3bf9d0478688e15d870fab3346451ce7f8c9fbea5"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/zerotrie/0.2.3/download",
+          "sha256": "2a59c17a5562d507e4b54960e8569ebee33bee890c70aa3fe7b97e85a9fd7851"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/zerovec-derive/0.11.2/download",
+          "sha256": "eadce39539ca5cb3985590102671f2567e659fca9666581ad3411d59207951f3"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/zerovec/0.11.5/download",
+          "sha256": "6c28719294829477f525be0186d13efa9a3c602f7ec202ca9e353d310fb9a002"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/crates/api/v1/crates/zmij/1.0.21/download",
+          "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/rust-1.93.1-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "518872275a3648f735471d7add854d39171c5a6b17f423c4d7f931f52120c2af"
+        }
+      ]
+    },
+    "case050": {
+      "files": []
+    },
+    "case051": {
+      "files": [
+        {
+          "url": "https://data.iana.org/time-zones/releases/tzdata2026e.tar.gz",
+          "sha256": "b26882805f26aac59d5b222978e6580484b834ccdc98be89df2f05a6dc53a652"
+        }
+      ]
+    },
+    "case052": {
+      "files": [
+        {
+          "url": "https://go.dev/dl/go1.26.5.linux-amd64.tar.gz",
+          "sha256": "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053",
+          "size": 66879095
+        },
+        {
+          "url": "https://mirrors.aliyun.com/nodejs-release/v18.20.8/node-v18.20.8-linux-x64.tar.xz",
+          "sha256": "5467ee62d6af1411d46b6a10e3fb5cacc92734dbcef465fea14e7b90993001c9"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/alsa-lib/libasound2-data_1.2.11-1ubuntu0.3_all.deb",
+          "sha256": "0c26896193480d9dbb055e85e8ddfb9c9f34cf19afee340987cd6311e2886fc1"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/alsa-lib/libasound2t64_1.2.11-1ubuntu0.3_amd64.deb",
+          "sha256": "5d17bfb5683eb99f1be951fe48e1be5bf3c52391913b6b74a8aecf9b4f5e779f"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/at-spi2-core/at-spi2-common_2.52.0-1build1_all.deb",
+          "sha256": "7e05959b067031468f21ae46c6653a6813f1dccd994ef12a0b5f75de0ed346b6"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/at-spi2-core/libatk-bridge2.0-0t64_2.52.0-1build1_amd64.deb",
+          "sha256": "22b7d47e3c0f7953a78d3cfd309d1b20771085de9220fbe610c0989b9e808c9b"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/at-spi2-core/libatk1.0-0t64_2.52.0-1build1_amd64.deb",
+          "sha256": "42c5d4b00954f17c2c3c4b866844f691eb8b6d57bf08b59203e65f12dc84a4f9"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/at-spi2-core/libatspi2.0-0t64_2.52.0-1build1_amd64.deb",
+          "sha256": "d686ace4080eca9c2d6ce8de69392a5ac56c846701894c0858922d4ce341a1d7"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/avahi/libavahi-client3_0.8-13ubuntu6.2_amd64.deb",
+          "sha256": "00609b52ea5a1a9e35fcee4bfba03b6ff743a8015649026cb9109c356762f4d9"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/avahi/libavahi-common-data_0.8-13ubuntu6.2_amd64.deb",
+          "sha256": "9a03de928ae470c8d127a22dcb8fb8b582922a8f9406fc3ea879f5e98a02eab4"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/a/avahi/libavahi-common3_0.8-13ubuntu6.2_amd64.deb",
+          "sha256": "edd1f7a4a21e70504d0872c429600f2e13fdff7775c0952145f1afeacede1c82"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/c/cairo/libcairo2_1.18.0-3build1_amd64.deb",
+          "sha256": "96950b306889ff6e4248bb937b0a3b56e72dacf643fe732214ce375f0f6bbb36"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.14_amd64.deb",
+          "sha256": "b815a3d936718614e403035bb4a545e1323305ea624709bff2e9d94c214f9cc4"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/d/dbus/libdbus-1-3_1.14.10-4ubuntu4.1_amd64.deb",
+          "sha256": "5d630480f04b4b442300ce847a3fa705ea4d14d80ba6de91f99b51a4e4953b08"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/e/elfutils/libelf1t64_0.190-1.1ubuntu0.1_amd64.deb",
+          "sha256": "b4aee123a37472d213647594b4f7d4a0d13615b0ca2a6fd33926b768d6b232c2"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/f/fontconfig/fontconfig-config_2.15.0-1.1ubuntu2_amd64.deb",
+          "sha256": "9df0579cd298a1f2b7a40efd519c849745aecd193a09733cf4d1032284a62bbf"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/f/fontconfig/fontconfig_2.15.0-1.1ubuntu2_amd64.deb",
+          "sha256": "ddf0aace42b13a5bc38904e848b145b787ea254cddf5213d150254bd654db6e5"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/f/fontconfig/libfontconfig1_2.15.0-1.1ubuntu2_amd64.deb",
+          "sha256": "a2bc05cfef021fdb84285036f98eda5ebec3c4b7a378f5aa2bdba5c4d3d8d586"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/f/fonts-liberation/fonts-liberation_2.1.5-3_all.deb",
+          "sha256": "065c2ab1abc9108b17d401016dc594b79750904390f095845c93bb06e1153acc"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/f/freetype/libfreetype6_2.13.2%2bdfsg-1ubuntu0.2_amd64.deb",
+          "sha256": "8c6d3bac5a6197fa2f48b2d56f04f3ffecaa7082eeab91b0939f97a40adc88a6"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/f/fribidi/libfribidi0_1.0.13-3build1_amd64.deb",
+          "sha256": "6cd50259d39ce0dfafee2632c6268538e6a02590e77161a133e9683af346dd1d"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/g/glib2.0/libglib2.0-0t64_2.80.0-6ubuntu3.10_amd64.deb",
+          "sha256": "ff1b650f655b36dfe202fdbae6bb02b363c7257b6dd23e4f95ab61f716190df3"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/g/graphite2/libgraphite2-3_1.3.14-2ubuntu0.24.04.1_amd64.deb",
+          "sha256": "2413ea0f6670d6610ee7c2f550551d69fa341f4b9c78e20eb397f0d1bbe914cb"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/h/harfbuzz/libharfbuzz0b_8.3.0-2build2_amd64.deb",
+          "sha256": "d6f7eea2244f98aa0463a056680d4629476bf624767ede301560e24add686b5c"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb",
+          "sha256": "c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/l/llvm-toolchain-20/libllvm20_20.1.2-0ubuntu1%7e24.04.3_amd64.deb",
+          "sha256": "f018e71c72c7a4742fb1aff9dc98b45586f42e6ea464d4918af7e3772b7f0658"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/l/lm-sensors/libsensors-config_3.6.0-9build1_all.deb",
+          "sha256": "148103a436fd273dabfe0fe41dc54873df46227b59b2c7ac7339d7e2ddfd033b"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/l/lm-sensors/libsensors5_3.6.0-9build1_amd64.deb",
+          "sha256": "515ed1fbe2bc99926c44fe10b1beb9c3510068c344adda334303098d669ba1e5"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libb/libbsd/libbsd0_0.12.1-1build1.1_amd64.deb",
+          "sha256": "f3857b0863ac5cfd4263e9bf6cfb1d4be88d5321e4070d5bc2b62b0949e6c86f"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libd/libdatrie/libdatrie1_0.2.13-3build1_amd64.deb",
+          "sha256": "1ae164e40e413eac4fbd38ce1c6ef9591f7a03278ad9076d71fa29258727f447"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libd/libdrm/libdrm-amdgpu1_2.4.125-1ubuntu0.1%7e24.04.2_amd64.deb",
+          "sha256": "aa29b7898bae596bf07e55ba178cf8d5ea698fe83688e1b34520d86010251a7a"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libd/libdrm/libdrm-common_2.4.125-1ubuntu0.1%7e24.04.2_all.deb",
+          "sha256": "0b60996bc18fa1545e60a47bb0fe1a7f360ec06fe62ba35fb8d8ba2a54e62166"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libd/libdrm/libdrm-intel1_2.4.125-1ubuntu0.1%7e24.04.2_amd64.deb",
+          "sha256": "847195765b9ef7e7886677aeae9987aa54e496758b4e6e5a4ed2cb580b252244"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libd/libdrm/libdrm2_2.4.125-1ubuntu0.1%7e24.04.2_amd64.deb",
+          "sha256": "4d3e858dd57be617c49d87c5ddcdb35df744a4f0a559981256ae2ba174718584"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libe/libedit/libedit2_3.1-20230828-1build1_amd64.deb",
+          "sha256": "3afbc8ddf835049dd4d88275b9d13680e4c4cdd59e191cbd63424152cc08e00e"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libp/libpciaccess/libpciaccess0_0.17-3ubuntu0.24.04.3_amd64.deb",
+          "sha256": "87a3b1c2a09f54d229e5e1f5424adc806e8f99bbb8aa8c8dea114b727f7a5a96"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libp/libpng1.6/libpng16-16t64_1.6.43-5ubuntu0.7_amd64.deb",
+          "sha256": "863d6abb089b2820ceba98e6b18f06eaacc55f9b05827001e7b4021a9a7b246c"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libt/libthai/libthai-data_0.1.29-2build1_all.deb",
+          "sha256": "6035d4a714290b97816bed7f3bf64921c6358ddb84d1dacdddccdc1cf39bffb7"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libt/libthai/libthai0_0.1.29-2build1_amd64.deb",
+          "sha256": "5ada7045c5f84a4b774e6449151800aa6470e8d01dc9d6124ef4a44ae6af5508"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libx11/libx11-6_1.8.7-1ubuntu0.1_amd64.deb",
+          "sha256": "9102f73477081a9a57994c80587ca9760341f644ed51bdfa46f2248083d418b3"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libx11/libx11-data_1.8.7-1ubuntu0.1_all.deb",
+          "sha256": "5cb70f7a8e7178e0bae4fd49eee49feaed623d2d821caf6ea5862b66f9e9630b"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libx11/libx11-xcb1_1.8.7-1ubuntu0.1_amd64.deb",
+          "sha256": "5ce7093e58aaaf753ed0904351a4e07f209e0c282ee8ef4f5f7988d0b40dccc1"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxau/libxau6_1.0.9-1build6_amd64.deb",
+          "sha256": "e40d29f1d1a62393bacaedebe0da3d9006084152a9f7e5e029293f08ce1c5c80"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcb/libxcb-dri3-0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "3d3d0e95e56ae16010a84883196b8153cba62d6831f9aaee2a68c46f20c7c004"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcb/libxcb-present0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "2e36e6557e87dbfd64df3143cbf81a4f75c3447501a545b4730511d228b0dd17"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcb/libxcb-randr0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "b5cb519823a05a617b543dc9b6a9289b7648b20048244abe021caa706309835a"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcb/libxcb-render0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "7d83a0668b1a693b5ea2e496206e8371fb6beda4c54a2b4b3902005915c272c5"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcb/libxcb-shm0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "229d1280d459f1ba44c22939d3f9b61d9d20932d9a646b3fe4ce50be4cdf2325"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcb/libxcb-sync1_1.15-1ubuntu2_amd64.deb",
+          "sha256": "14286795a258593259923619073e50c15345673befae2733f7b0577b07359aa8"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcb/libxcb-xfixes0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "0b2ab64af92a71e3d1a35e3c819880ee28d04bfac81360df68ae8d8e9663ebd2"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcb/libxcb1_1.15-1ubuntu2_amd64.deb",
+          "sha256": "e1c6611d11ad7398326f1bf028afc34c3b14c51d917a3426b966ed4b9687fa58"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1build3_amd64.deb",
+          "sha256": "a12d5d9ae70b798cbbf284080eae32b87367561fc9c24492f641b8860ac0f308"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxdamage/libxdamage1_1.1.6-1build1_amd64.deb",
+          "sha256": "6891faf325e996ebd28ef53ebb9c043dc96f67327500490affc3e89d366d35ed"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxdmcp/libxdmcp6_1.1.3-0ubuntu6_amd64.deb",
+          "sha256": "bcd336fce11ce2a45f34d0f95e6980af22529f22147e8f98c156e5cee8ee42bb"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxext/libxext6_1.3.4-1build2_amd64.deb",
+          "sha256": "45783969a9ece9d7b7b733b8c60981584c53c6bc5ee3b42d295d2f80d1285679"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxfixes/libxfixes3_6.0.0-2build1_amd64.deb",
+          "sha256": "0ee1015cccd063249e01c0cd0bf45f513c8ac9a1e5e485070c12e69192455e4a"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxi/libxi6_1.8.1-1build1_amd64.deb",
+          "sha256": "0ea7acb5e8a8ce4d6653b30e03a319bfe136db7bfb5ee7cad34c2aa1272ea8d9"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxkbcommon/libxkbcommon0_1.6.0-1build1_amd64.deb",
+          "sha256": "2b9caeb423efb540296a1cb20b872cc630c23908407ecb5c1c787a617622d664"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3ubuntu3.10_amd64.deb",
+          "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxrandr/libxrandr2_1.5.2-2build1_amd64.deb",
+          "sha256": "f2955a5e594f5724b58ad241d9231ea191cb36574a0d5e5ca6b661cd41d6256d"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxrender/libxrender1_0.9.10-1.1build1_amd64.deb",
+          "sha256": "d70bd831aebe8d4834b5dd2ed98df26dd6bd27f1042c47543bd7f66df1ae22ea"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/libx/libxshmfence/libxshmfence1_1.3-1build5_amd64.deb",
+          "sha256": "bc6de4bfaf9050a8ba83d4bcfb114131b081084a7972c03417f8523d52b5c742"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/m/mesa/libgbm1_25.2.8-0ubuntu0.24.04.4_amd64.deb",
+          "sha256": "4bfe348b456db5b445a80e0a3ffb9e9a01b91499bb86e0e568ca3634b134da7e"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/m/mesa/mesa-libgallium_25.2.8-0ubuntu0.24.04.4_amd64.deb",
+          "sha256": "0c50c3c18c1b3f3ac4243bbf1533c9202f9d7b4f646807e9ef0df4c801414256"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/n/nspr/libnspr4_4.35-1.1build1_amd64.deb",
+          "sha256": "e579e72d091f6c7a13f5a756c31065b15aae5b81840d61b069355aa2283c07b4"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/n/nss/libnss3_3.98-1ubuntu0.3_amd64.deb",
+          "sha256": "e11fdf8c09a068d0f0c3fd90ed971253dfed7227cc20d3d487fd615d4771f1bb"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/p/pango1.0/libpango-1.0-0_1.52.1%2bds-1build1_amd64.deb",
+          "sha256": "09dfa5c881ab273ec6bc1830adcefdc407fcd619316e68fb26ca3a23d0fc9f54"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/p/pixman/libpixman-1-0_0.42.2-1build1_amd64.deb",
+          "sha256": "d9c2931c4c424615eeab9dd5ae08bfc608b84e803c1d3ccddf319270db213421"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261116T000000Z/pool/main/x/xkeyboard-config/xkb-data_2.41-2ubuntu1.1_all.deb",
+          "sha256": "e99f2a0b4c56cdf35dec489e56b6a8418826cab8ce6306ec6d0bd98e2cd0014a"
+        },
+        {
+          "url": "https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.204/linux64/chrome-linux64.zip",
+          "sha256": "fba7d5e87cdcf0dc974c9ac8a0a9dbcf5686c935455d5e6beed337c6ada88bc2",
+          "size": 165908146
+        }
+      ]
+    },
+    "case053": {
+      "files": [
+        {
+          "url": "https://go.dev/dl/go1.27.3.linux-amd64.tar.gz",
+          "sha256": "65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40"
+        }
+      ]
+    },
+    "case054": {
+      "files": []
+    },
+    "case055": {
+      "files": [
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apache2/apache2-bin_2.4.58-1ubuntu8.18_amd64.deb",
+          "sha256": "89e73725bb6d166f1199097c4de1150a9d05a8e45fb96f8d2646c715d98a368e"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apr-util/libaprutil1-dbd-sqlite3_1.6.3-1.1ubuntu7.1_amd64.deb",
+          "sha256": "d1b91a5f0845893173cd36c35b53a3eb17795052547cc5c2be72196e1b75825f"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apr-util/libaprutil1-ldap_1.6.3-1.1ubuntu7.1_amd64.deb",
+          "sha256": "3affbea733294a67cef6003b84303b1687d66ac3162bbcf8a87a9fce25014576"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apr-util/libaprutil1t64_1.6.3-1.1ubuntu7.1_amd64.deb",
+          "sha256": "f39c3cd8a87076d3bd586c192a25ed98c9c5b5ce80d37f92ce66021722995aba"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/apr/libapr1t64_1.7.2-3.1ubuntu0.1_amd64.deb",
+          "sha256": "3c719ecc010f5ad3aadb19dc192fc24eb4e0f2293ace527e9a8532810df14a92"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/c/cmake/cmake-data_3.28.3-1build7_all.deb",
+          "sha256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb",
+          "sha256": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/e/e2fsprogs/comerr-dev_2.1-1.47.0-2.4%7eexp1ubuntu4.1_amd64.deb",
+          "sha256": "e457b55be696c176d88e82baff0369b1c5d57f69e5b54f8898fae44892d16adc"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb",
+          "sha256": "c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/krb5-multidev_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "11bbe96d6cabca1655da9a86cc39fd8338e7b0baf7384541d2640bbea89abb56"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libgssapi-krb5-2_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "0d4a0187bcdbbe3e6a10bfa574100087d12052d0d0ef28614fd6210021c587b2"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libgssrpc4t64_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "eb9003ae3127b654412e1da892854f173dab9a6aefff0edfc46e6c73a8e7e229"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libk5crypto3_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "273f7cc95a68d927d7f71c3e78b7717a16a8d86e646a206bae7bf797150ae9db"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkadm5clnt-mit12_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "0fde87c378528ff4382a2a6d7ed7c2308fc3b1edb717e168d0b9228a0a2001e9"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkadm5srv-mit12_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "97baa912d3f56359077318be8391e9947926f1dbc8ea726a76d947b3a115ddd9"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkdb5-10t64_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "f8837fa6ba3c82c3bc30321f64b17f2aa2ff80dcefe753e83df02ca35f9e9a71"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkrb5-3_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "60b48c5a3233f1d8caba30d6573edc8e131911ab6d63adcd664f7cbe62708362"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkrb5-dev_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "0cf0ef396dcd10b47de6863820353575177b646483b32a3f23c4f4abde776705"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/k/krb5/libkrb5support0_1.20.1-6ubuntu2.10_amd64.deb",
+          "sha256": "9224ede3246a82a845ea97652ecfae57f88e8d8f520d8a186f9157167574fb34"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/l/lua5.4/liblua5.4-0_5.4.6-3build2_amd64.deb",
+          "sha256": "6a520259e5b06e86191a25af6d448387cdd2b3d291a0aa956ce272e84d071260"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/liba/libarchive/libarchive13t64_3.7.2-2ubuntu0.9_amd64.deb",
+          "sha256": "b4e618d2237da9b00b88947113ebad8f93134f07f670a2df59cc5201c6c4307f"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libj/libjsoncpp/libjsoncpp25_1.9.5-6build1_amd64.deb",
+          "sha256": "8efea5b75952f3ad1c40e6b5b31de687c297ea29f87f8b63efebb55e13467211"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libs/libssh2/libssh2-1-dev_1.11.0-4.1ubuntu0.24.04.4_amd64.deb",
+          "sha256": "3c38283e72e07da7746c48a4aa8293b2cc573af0410e171cb2afe35467fbe483"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libs/libssh2/libssh2-1t64_1.11.0-4.1ubuntu0.24.04.4_amd64.deb",
+          "sha256": "c3008467513498b6db729b142ea01d766379797e67f9b9348c131d132678253c"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libu/libuv1/libuv1t64_1.48.0-1.1build1_amd64.deb",
+          "sha256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3ubuntu3.10_amd64.deb",
+          "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3.16_amd64.deb",
+          "sha256": "2b4734df0475e305ac03abb0a2cc5659651ed37ef02d967a1c4033a154cf714b"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb",
+          "sha256": "219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.16_amd64.deb",
+          "sha256": "675b84971ffd4467707008c25ef7520f90ea7c23ef27b7a76b0dccf1d7c4dc3f"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/r/rhash/librhash0_1.4.3-3build1_amd64.deb",
+          "sha256": "e9ee69963ff1a56378b9c5ffdd21ea0feaec9647c522349b7612b25103490528"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/z/zlib/zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_amd64.deb",
+          "sha256": "419902a649e1078f24596cdf31ced9c839519828790f59888056fcdcd58e8a28"
+        },
+        {
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.3_amd64.deb",
+          "sha256": "376249c8de139568221dbb242318cc8cb8f02299e3a62b7432948e1754fbddf9"
+        }
+      ]
+    },
+    "case056": {
+      "files": [
+        {
+          "url": "https://mirrors.aliyun.com/nodejs-release/v24.15.0/node-v24.15.0-linux-x64.tar.xz",
+          "sha256": "472655581fb851559730c48763e0c9d3bc25975c59d518003fc0849d3e4ba0f6"
+        }
+      ]
+    },
+    "case057": {
+      "files": [
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/alsa-lib/libasound2-data_1.2.11-1ubuntu0.3_all.deb",
+          "sha256": "0c26896193480d9dbb055e85e8ddfb9c9f34cf19afee340987cd6311e2886fc1",
+          "size": 21350
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/alsa-lib/libasound2t64_1.2.11-1ubuntu0.3_amd64.deb",
+          "sha256": "5d17bfb5683eb99f1be951fe48e1be5bf3c52391913b6b74a8aecf9b4f5e779f",
+          "size": 397772
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/at-spi2-core/at-spi2-common_2.52.0-1build1_all.deb",
+          "sha256": "7e05959b067031468f21ae46c6653a6813f1dccd994ef12a0b5f75de0ed346b6",
+          "size": 8674
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/at-spi2-core/libatk-bridge2.0-0t64_2.52.0-1build1_amd64.deb",
+          "sha256": "22b7d47e3c0f7953a78d3cfd309d1b20771085de9220fbe610c0989b9e808c9b",
+          "size": 66020
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/at-spi2-core/libatk1.0-0t64_2.52.0-1build1_amd64.deb",
+          "sha256": "42c5d4b00954f17c2c3c4b866844f691eb8b6d57bf08b59203e65f12dc84a4f9",
+          "size": 55282
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/at-spi2-core/libatspi2.0-0t64_2.52.0-1build1_amd64.deb",
+          "sha256": "d686ace4080eca9c2d6ce8de69392a5ac56c846701894c0858922d4ce341a1d7",
+          "size": 80548
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/avahi/libavahi-client3_0.8-13ubuntu6.2_amd64.deb",
+          "sha256": "00609b52ea5a1a9e35fcee4bfba03b6ff743a8015649026cb9109c356762f4d9",
+          "size": 26810
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/avahi/libavahi-common-data_0.8-13ubuntu6.2_amd64.deb",
+          "sha256": "9a03de928ae470c8d127a22dcb8fb8b582922a8f9406fc3ea879f5e98a02eab4",
+          "size": 30052
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/a/avahi/libavahi-common3_0.8-13ubuntu6.2_amd64.deb",
+          "sha256": "edd1f7a4a21e70504d0872c429600f2e13fdff7775c0952145f1afeacede1c82",
+          "size": 23444
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/c/cups/libcups2t64_2.4.7-1.2ubuntu7.14_amd64.deb",
+          "sha256": "b815a3d936718614e403035bb4a545e1323305ea624709bff2e9d94c214f9cc4",
+          "size": 274470
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/d/dbus/libdbus-1-3_1.14.10-4ubuntu4.1_amd64.deb",
+          "sha256": "5d630480f04b4b442300ce847a3fa705ea4d14d80ba6de91f99b51a4e4953b08",
+          "size": 209734
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/e/elfutils/libelf1t64_0.190-1.1ubuntu0.1_amd64.deb",
+          "sha256": "b4aee123a37472d213647594b4f7d4a0d13615b0ca2a6fd33926b768d6b232c2",
+          "size": 57810
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/f/fonts-liberation/fonts-liberation_2.1.5-3_all.deb",
+          "sha256": "065c2ab1abc9108b17d401016dc594b79750904390f095845c93bb06e1153acc",
+          "size": 1603290
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/g/glib2.0/libglib2.0-0t64_2.80.0-6ubuntu3.10_amd64.deb",
+          "sha256": "ff1b650f655b36dfe202fdbae6bb02b363c7257b6dd23e4f95ab61f716190df3",
+          "size": 1547558
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb",
+          "sha256": "c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8",
+          "size": 10860078
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/l/llvm-toolchain-20/libllvm20_20.1.2-0ubuntu1%7e24.04.3_amd64.deb",
+          "sha256": "f018e71c72c7a4742fb1aff9dc98b45586f42e6ea464d4918af7e3772b7f0658",
+          "size": 30574382
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/l/lm-sensors/libsensors-config_3.6.0-9build1_all.deb",
+          "sha256": "148103a436fd273dabfe0fe41dc54873df46227b59b2c7ac7339d7e2ddfd033b",
+          "size": 5546
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/l/lm-sensors/libsensors5_3.6.0-9build1_amd64.deb",
+          "sha256": "515ed1fbe2bc99926c44fe10b1beb9c3510068c344adda334303098d669ba1e5",
+          "size": 26600
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libb/libbsd/libbsd0_0.12.1-1build1.1_amd64.deb",
+          "sha256": "f3857b0863ac5cfd4263e9bf6cfb1d4be88d5321e4070d5bc2b62b0949e6c86f",
+          "size": 41238
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libd/libdrm/libdrm-amdgpu1_2.4.125-1ubuntu0.1%7e24.04.2_amd64.deb",
+          "sha256": "aa29b7898bae596bf07e55ba178cf8d5ea698fe83688e1b34520d86010251a7a",
+          "size": 21374
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libd/libdrm/libdrm-common_2.4.125-1ubuntu0.1%7e24.04.2_all.deb",
+          "sha256": "0b60996bc18fa1545e60a47bb0fe1a7f360ec06fe62ba35fb8d8ba2a54e62166",
+          "size": 9250
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libd/libdrm/libdrm-intel1_2.4.125-1ubuntu0.1%7e24.04.2_amd64.deb",
+          "sha256": "847195765b9ef7e7886677aeae9987aa54e496758b4e6e5a4ed2cb580b252244",
+          "size": 63868
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libd/libdrm/libdrm2_2.4.125-1ubuntu0.1%7e24.04.2_amd64.deb",
+          "sha256": "4d3e858dd57be617c49d87c5ddcdb35df744a4f0a559981256ae2ba174718584",
+          "size": 41388
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libe/libedit/libedit2_3.1-20230828-1build1_amd64.deb",
+          "sha256": "3afbc8ddf835049dd4d88275b9d13680e4c4cdd59e191cbd63424152cc08e00e",
+          "size": 97586
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libp/libpciaccess/libpciaccess0_0.17-3ubuntu0.24.04.3_amd64.deb",
+          "sha256": "87a3b1c2a09f54d229e5e1f5424adc806e8f99bbb8aa8c8dea114b727f7a5a96",
+          "size": 19220
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libx11/libx11-6_1.8.7-1ubuntu0.1_amd64.deb",
+          "sha256": "9102f73477081a9a57994c80587ca9760341f644ed51bdfa46f2248083d418b3",
+          "size": 653072
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libx11/libx11-data_1.8.7-1ubuntu0.1_all.deb",
+          "sha256": "5cb70f7a8e7178e0bae4fd49eee49feaed623d2d821caf6ea5862b66f9e9630b",
+          "size": 115970
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libx11/libx11-xcb1_1.8.7-1ubuntu0.1_amd64.deb",
+          "sha256": "5ce7093e58aaaf753ed0904351a4e07f209e0c282ee8ef4f5f7988d0b40dccc1",
+          "size": 7796
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxau/libxau6_1.0.9-1build6_amd64.deb",
+          "sha256": "e40d29f1d1a62393bacaedebe0da3d9006084152a9f7e5e029293f08ce1c5c80",
+          "size": 7160
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxcb/libxcb-dri3-0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "3d3d0e95e56ae16010a84883196b8153cba62d6831f9aaee2a68c46f20c7c004",
+          "size": 7142
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxcb/libxcb-present0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "2e36e6557e87dbfd64df3143cbf81a4f75c3447501a545b4730511d228b0dd17",
+          "size": 5676
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxcb/libxcb-randr0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "b5cb519823a05a617b543dc9b6a9289b7648b20048244abe021caa706309835a",
+          "size": 17862
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxcb/libxcb-sync1_1.15-1ubuntu2_amd64.deb",
+          "sha256": "14286795a258593259923619073e50c15345673befae2733f7b0577b07359aa8",
+          "size": 9312
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxcb/libxcb-xfixes0_1.15-1ubuntu2_amd64.deb",
+          "sha256": "0b2ab64af92a71e3d1a35e3c819880ee28d04bfac81360df68ae8d8e9663ebd2",
+          "size": 10190
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxcb/libxcb1_1.15-1ubuntu2_amd64.deb",
+          "sha256": "e1c6611d11ad7398326f1bf028afc34c3b14c51d917a3426b966ed4b9687fa58",
+          "size": 47730
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1build3_amd64.deb",
+          "sha256": "a12d5d9ae70b798cbbf284080eae32b87367561fc9c24492f641b8860ac0f308",
+          "size": 6320
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxdamage/libxdamage1_1.1.6-1build1_amd64.deb",
+          "sha256": "6891faf325e996ebd28ef53ebb9c043dc96f67327500490affc3e89d366d35ed",
+          "size": 6150
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxdmcp/libxdmcp6_1.1.3-0ubuntu6_amd64.deb",
+          "sha256": "bcd336fce11ce2a45f34d0f95e6980af22529f22147e8f98c156e5cee8ee42bb",
+          "size": 10254
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxext/libxext6_1.3.4-1build2_amd64.deb",
+          "sha256": "45783969a9ece9d7b7b733b8c60981584c53c6bc5ee3b42d295d2f80d1285679",
+          "size": 30406
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxfixes/libxfixes3_6.0.0-2build1_amd64.deb",
+          "sha256": "0ee1015cccd063249e01c0cd0bf45f513c8ac9a1e5e485070c12e69192455e4a",
+          "size": 10764
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxi/libxi6_1.8.1-1build1_amd64.deb",
+          "sha256": "0ea7acb5e8a8ce4d6653b30e03a319bfe136db7bfb5ee7cad34c2aa1272ea8d9",
+          "size": 32404
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxkbcommon/libxkbcommon0_1.6.0-1build1_amd64.deb",
+          "sha256": "2b9caeb423efb540296a1cb20b872cc630c23908407ecb5c1c787a617622d664",
+          "size": 121944
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3ubuntu3.10_amd64.deb",
+          "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1",
+          "size": 763592
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxrandr/libxrandr2_1.5.2-2build1_amd64.deb",
+          "sha256": "f2955a5e594f5724b58ad241d9231ea191cb36574a0d5e5ca6b661cd41d6256d",
+          "size": 19670
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxrender/libxrender1_0.9.10-1.1build1_amd64.deb",
+          "sha256": "d70bd831aebe8d4834b5dd2ed98df26dd6bd27f1042c47543bd7f66df1ae22ea",
+          "size": 19016
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/libx/libxshmfence/libxshmfence1_1.3-1build5_amd64.deb",
+          "sha256": "bc6de4bfaf9050a8ba83d4bcfb114131b081084a7972c03417f8523d52b5c742",
+          "size": 4764
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/m/mesa/libgbm1_25.2.8-0ubuntu0.24.04.4_amd64.deb",
+          "sha256": "4bfe348b456db5b445a80e0a3ffb9e9a01b91499bb86e0e568ca3634b134da7e",
+          "size": 34172
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/m/mesa/mesa-libgallium_25.2.8-0ubuntu0.24.04.4_amd64.deb",
+          "sha256": "0c50c3c18c1b3f3ac4243bbf1533c9202f9d7b4f646807e9ef0df4c801414256",
+          "size": 10783312
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/n/nspr/libnspr4_4.35-1.1build1_amd64.deb",
+          "sha256": "e579e72d091f6c7a13f5a756c31065b15aae5b81840d61b069355aa2283c07b4",
+          "size": 117398
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/n/nss/libnss3_3.98-1ubuntu0.3_amd64.deb",
+          "sha256": "e11fdf8c09a068d0f0c3fd90ed971253dfed7227cc20d3d487fd615d4771f1bb",
+          "size": 1444912
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/main/x/xkeyboard-config/xkb-data_2.41-2ubuntu1.1_all.deb",
+          "sha256": "e99f2a0b4c56cdf35dec489e56b6a8418826cab8ce6306ec6d0bd98e2cd0014a",
+          "size": 397328
+        },
+        {
+          "url": "http://snapshot.ubuntu.com/ubuntu/20261111T000000Z/pool/universe/f/fonts-liberation/fonts-liberation2_2.1.5-3_all.deb",
+          "sha256": "8b43b0ac6de7275d5c3f9df32b121657d658cb97a1fc9feabe53cd57a4e3a909",
+          "size": 3418
+        },
+        {
+          "url": "https://mirrors.aliyun.com/ubuntu/pool/main/d/dnsmasq/dnsmasq_2.93.orig.tar.gz",
+          "sha256": "cc967771abdafeb43d10db18932d6b59fd4bed2c69c22acf8cb96aff6920d55f"
+        },
+        {
+          "url": "https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.50/linux64/chrome-headless-shell-linux64.zip",
+          "sha256": "7bf0d41e424efd1d6281c4162993ab9dc5de92fac213c211614905a71c057d0f",
+          "size": 128166087
+        }
+      ]
+    },
+    "case058": {
+      "files": [
+        {
+          "url": "https://api.github.com/repos/rust-lang/crates.io-index/git/blobs/135637f59362b926cede3bb75a845423a31e176b",
+          "sha256": "b07dc1acafff39aedfa766f4f25460926f35ba6e43fb8cf6326d03403973f265"
+        },
+        {
+          "url": "https://api.github.com/repos/rust-lang/crates.io-index/git/blobs/9e5dffc713b75a5991b91564d2578dc49704849c",
+          "sha256": "03bb55bde7341c45aed949eea441d9cecabc86a9461852305881a1290b330046"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/rust-1.97.0-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "1cf17e4905b841d4c8e3f76467ac148d55fb3f54bf213c86f0d287a36471d904"
+        }
+      ],
+      "record_code_hosts": true
+    },
+    "case059": {
+      "files": [
+        {
+          "url": "https://github.com/WebAssembly/binaryen/releases/download/version_117/binaryen-version_117-x86_64-linux.tar.gz",
+          "sha256": "3dc677006555b355ea2da5e82602065a161d5e83eaefd3f759afa00b96e83212"
+        },
+        {
+          "url": "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e"
+        },
+        {
+          "url": "https://mirrors.aliyun.com/nodejs-release/v24.10.0/node-v24.10.0-linux-x64.tar.xz",
+          "sha256": "2642f4428869aca32443660fd71b3918e2be1277a899bdcaeb64c93b54b5af17"
+        },
+        {
+          "url": "https://registry.npmjs.org/@rollup/plugin-node-resolve/-/plugin-node-resolve-16.0.3.tgz",
+          "sha256": "7d25e2b297ecf73542673e8ce4ca150443c3caf40269406371b94d883e0a7ced"
+        },
+        {
+          "url": "https://registry.npmjs.org/vite/-/vite-7.3.7.tgz",
+          "sha256": "61819c1c5e0b526a012b39b5d4dfb9d10875ced139554f9105a8999990ce7b08"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2025-07-25/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "fccc62fc199c5704f34d5696d6e4ad63376640362ad4db2173cbbf3f6a67edd5"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2025-07-25/rust-src-nightly.tar.xz",
+          "sha256": "f04d28d5d2964cf16fe56fb1a1b9f745a866796e04bb0eea89e3b9ea5ba17ba6"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2025-07-25/rust-std-nightly-wasm32-unknown-unknown.tar.xz",
+          "sha256": "f12b455f43255d2545cddf18234ae9fbdd0452fc9a7810ce9cf22d694df68e66"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2025-07-25/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "d16f82e2845513ccf914666595b54363e46d748468ff406f5318cd998638bd13"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2025-07-25/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "ea0157efeacae238bd8cbab0a9465e90c5240b3f6d607c98b1118668b3033295"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2025-07-25/rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "7b9dc51c6643ff0fafd98f9c87347ca267533b90dc494442e91b7ffbdf23c522"
+        },
+        {
+          "url": "https://storage.googleapis.com/chrome-for-testing-public/155.0.8059.79/linux64/chrome-linux64.zip",
+          "sha256": "bcd9a79130d7e44d70f93be87042e9bcee7fe0f0b3898e06b8c9bed5fb619dcd"
+        }
+      ]
+    },
+    "case060": {
+      "files": [
+        {
+          "url": "https://static.rust-lang.org/dist/2026-04-16/cargo-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "e74edd2cf7d0f1f1383b4f00eb90c843750bc489e2ccf7214e6476678a907425"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2026-04-16/rust-std-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "047ea7098803d3500fa1072e9cee5392697e21525559e4458128a2bf874aa382"
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2026-04-16/rustc-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "8426a3d170a5879f5682f5fbdd024a1779b3951e7baba685af2d6dc32a6dfc15"
+        }
+      ]
+    },
+    "case061": {
+      "files": []
+    },
+    "case062": {
+      "files": []
+    },
+    "case063": {
+      "files": [
+        {
+          "url": "https://codeload.github.com/tree-sitter/swift-tree-sitter/tar.gz/refs/tags/0.10.0",
+          "sha256": "c949c2230350cda84d65a73bc78c866da975b647705c15140eb9a937b222dcb8",
+          "size": 68875
+        },
+        {
+          "url": "https://github.com/WebAssembly/binaryen/releases/download/version_133/binaryen-version_133-x86_64-linux.tar.gz",
+          "sha256": "2dc9c7813f5375db93d96ead4b78222fcc3e2677bbb832297af4797782a37489",
+          "size": 111200018
+        },
+        {
+          "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz",
+          "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+          "size": 192383077
+        },
+        {
+          "url": "https://mirrors.aliyun.com/nodejs-release/v24.7.0/node-v24.7.0-linux-x64.tar.xz",
+          "sha256": "2fb405154d017f04d21b3d2273cc1cdfa824cfeffbd4225976454d06d5e381a4",
+          "size": 32095188
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2026-09-03/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "a60615509715996b8d4d54b30a7db8a1cd62400d06206dbeeb20b223ad1e6b34",
+          "size": 10938084
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2026-09-03/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "7bfd37eda0920b04ef50b4785475c5fa2cea8df19c24f3879d0b5cac6e4dcdbc",
+          "size": 31745796
+        },
+        {
+          "url": "https://static.rust-lang.org/dist/2026-09-03/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "bd1f0986150596835e808635d81786c60ab9da3981687dfb00918329925e837a",
+          "size": 84377956
+        }
+      ]
+    },
+    "case064": {
+      "files": [
+        {
+          "url": "https://mirrors.aliyun.com/nodejs-release/v26.13.0/node-v26.13.0-linux-x64.tar.xz",
+          "sha256": "d28a96af6c38596f6d9d97c0ee531c13d238d757742387d1928de822d959e997"
+        }
+      ]
     }
   },
   "harnesses": {
