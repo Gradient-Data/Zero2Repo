@@ -280,5 +280,12 @@ as [`zero2repo.pdf`](zero2repo.pdf).
 
 ## License
 
-See repository license terms. Bring your own model provider credentials; this
+The [Apache License 2.0](LICENSE) covers Zero2Repo's original cases, hidden
+tests, and `cbrun` evaluation harness. Third-party materials retain their
+original licenses.
+
+The [trajectory dataset](https://huggingface.co/datasets/Amorth710/Zero2repo_Trajectory)
+is distributed separately. This repository's license does not cover it.
+
+Bring your own model provider credentials; this
 repo does not bundle API keys or third-party proxies.
