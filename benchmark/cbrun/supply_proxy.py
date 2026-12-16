@@ -324,6 +324,7 @@ class ProxySession:
         # the lock then pins their bytes. A solve never gets this.
         self.record_code_hosts = record_code_hosts and mode == "record"
         self.block_hosts = frozenset(host.lower() for host in block_hosts)
+        self.local_downloads: dict[str, Entry] = {}
         self.recorded: dict[str, Entry] = {}
         self.violations: list[str] = []
         self.events: list[str] = []
@@ -660,6 +661,13 @@ class _Connection:
             session.violation(f"{url} is on a code host and no manifest or resource file declares it")
             self._reply_text(403, f"cbrun supply: {url} is on a code host", keep)
             return keep
+        if url in session.local_downloads and request.method in ("GET", "HEAD"):
+            from dataclasses import replace
+
+            entry = replace(session.local_downloads[url], accept=accept)
+            if request.method == "GET":
+                session.record(entry)
+            return self._serve_entry(entry, request.method == "HEAD", keep, request.header("range"))
         entry = session.recorded.get(key)
         if git_fetch:
             if entry is None:

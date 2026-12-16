@@ -50,7 +50,11 @@ zero2repo-harbor --case-id case001 --force
 zero2repo-harbor --all --force
 ```
 
-Tasks are written to `benchmark/output/<case_id>/`.
+Tasks are written to `benchmark/output/<case_id>/`. Export requires Docker.
+The adapter prepares the same recipe image as cbrun. Run Harbor on the same
+Docker daemon or transfer the referenced environment image to the worker.
+Only public documents enter the Docker build context. The verifier receives
+the original test bundle separately.
 
 Agent configs (edit model / env first):
 

@@ -22,8 +22,6 @@ from pathlib import Path
 import tomli_w
 
 from ._leakage import read_allowances, scan_leakage
-from .test_assets import MANIFEST_NAME as TEST_ASSETS_MANIFEST
-from .test_assets import materialize as materialize_test_assets
 from .brand import AUTHOR_NAME, TASK_NAMESPACE
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,7 +34,6 @@ from parse_prd import (  # noqa: E402
 )
 from artifact_contracts import (  # noqa: E402
     normalize_runner,
-    render_test_command,
     resolve_final_acceptance_dir,
     resolve_gt_code_dir,
     validate_test_manifest,
@@ -44,7 +41,6 @@ from artifact_contracts import (  # noqa: E402
 from objective_gates import shutil_ignore_patterns  # noqa: E402
 
 TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "template"
-CONTAINER_TESTS_FINAL = "/tests/final"
 
 
 def default_cases_root() -> Path:
@@ -269,61 +265,6 @@ def _load_step_test_files(step_dir: Path) -> tuple[list[Path], Path, dict]:
     return files, tm_path, data
 
 
-def _container_test_paths(
-    manifest: dict, step_dir: Path, container_root: str
-) -> list[str]:
-    """Absolute in-container paths for each manifest test file."""
-    paths: list[str] = []
-    for rel in manifest.get("test_files", []):
-        rel_path = Path(rel)
-        src = step_dir / rel
-        if not src.is_file():
-            src = step_dir / "tests" / rel_path.name
-        if not src.is_file():
-            continue
-        rel_under_final = src.relative_to(step_dir).as_posix()
-        paths.append(f"{container_root}/{rel_under_final}")
-    return paths
-
-
-def _harbor_manifest(manifest: dict, step_dir: Path, container_root: str) -> dict:
-    """Rewrite test_command so test file paths point at /tests/final/..."""
-    out = dict(manifest)
-    container_paths = _container_test_paths(manifest, step_dir, container_root)
-    if not container_paths:
-        out["test_command"] = manifest.get("test_command", "")
-        return out
-
-    cmd = manifest.get("test_command", "")
-    if "{test_files}" in cmd or "{test_dir}" in cmd:
-        out["test_command"] = render_test_command(
-            cmd,
-            test_files=container_paths,
-            test_dir=f"{container_root}/tests",
-        )
-    elif container_paths:
-        # Legacy manifests: replace case-relative paths; do not leave duplicates.
-        for rel in manifest.get("test_files", []):
-            rel_norm = Path(rel).as_posix()
-            src = step_dir / rel_norm
-            if not src.is_file():
-                src = step_dir / "tests" / Path(rel).name
-            if not src.is_file():
-                continue
-            rel_under_final = src.relative_to(step_dir).as_posix()
-            container_path = f"{container_root}/{rel_under_final}"
-            if rel_norm in cmd:
-                cmd = cmd.replace(rel_norm, container_path)
-            else:
-                cmd = cmd.replace(Path(rel_norm).name, container_path)
-        if not any(cp in cmd for cp in container_paths):
-            cmd = f"{cmd} {' '.join(container_paths)}"
-        out["test_command"] = " ".join(cmd.split())
-    else:
-        out["test_command"] = cmd
-    return out
-
-
 def discover_case(
     case_dir: Path,
     *,
@@ -476,13 +417,6 @@ def _build_instruction(case: CaseAssets, contract_text: str | None = None) -> st
     return "".join(parts)
 
 
-def _write_single_prd_file(task_dir: Path, prd_text: str) -> None:
-    """Expose the same full PRD as one file under environment/prd/."""
-    prd_env = task_dir / "environment" / "prd"
-    prd_env.mkdir(parents=True, exist_ok=True)
-    (prd_env / "Full_PRD.md").write_text(prd_text + "\n", encoding="utf-8")
-
-
 def _build_task_toml(
     case: CaseAssets,
     *,
@@ -497,7 +431,6 @@ def _build_task_toml(
     acceptance = case.acceptance
     return {
         "schema_version": "1.1",
-        "environment_mode": "separate",
         "artifacts": ["/app"],
         "task": {
             "name": f"{TASK_NAMESPACE}/{case.case_id}",
@@ -525,7 +458,7 @@ def _build_task_toml(
                 "workdir": case.runner.workdir,
             },
         },
-        "verifier": {"timeout_sec": verifier_timeout_sec},
+        "verifier": {"timeout_sec": verifier_timeout_sec, "environment_mode": "separate"},
         "agent": {"timeout_sec": agent_timeout_sec},
         "environment": {
             "build_timeout_sec": build_timeout_sec,
@@ -543,37 +476,16 @@ def _copytree(src: Path, dst: Path) -> None:
     shutil.copytree(src, dst, ignore=_COPY_IGNORE, dirs_exist_ok=True)
 
 
-def _copy_final_tests(case: CaseAssets, task_tests_dir: Path) -> None:
-    """Copy milestones/final acceptance tests into tests/final/."""
-    acceptance = case.acceptance
-    final_out = task_tests_dir / "final"
-    if final_out.exists():
-        shutil.rmtree(final_out)
-    final_out.mkdir(parents=True)
+def _stage_task_files(case: CaseAssets, case_root: Path, task_dir: Path) -> None:
+    """Keep private tests out of the public Docker build context."""
+    from cbrun.recipe import stage_benchmark_bundle
+    from cbrun.recipe_image import test_asset_fetcher
 
-    acceptance_src = acceptance.acceptance_dir
-    for test_file in acceptance.test_files:
-        rel = test_file.relative_to(acceptance_src)
-        dest = final_out / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(test_file, dest)
-
-    for extra in ("run_acceptance.sh", "run_acceptance_meta.json"):
-        src = acceptance_src / extra
-        if src.is_file():
-            shutil.copy2(src, final_out / extra)
-
-    # Large third-party files the tests read come from their official URLs.
-    if (acceptance_src / TEST_ASSETS_MANIFEST).is_file():
-        shutil.copy2(acceptance_src / TEST_ASSETS_MANIFEST, final_out / TEST_ASSETS_MANIFEST)
-        materialize_test_assets(acceptance_src, final_out)
-
-    harbor_manifest = _harbor_manifest(
-        acceptance.test_manifest, acceptance_src, CONTAINER_TESTS_FINAL
-    )
-    (final_out / "test_manifest.json").write_text(
-        json.dumps(harbor_manifest, indent=2) + "\n", encoding="utf-8"
-    )
+    with stage_benchmark_bundle(
+        case_root, case.acceptance.acceptance_dir, fetch_test_assets=test_asset_fetcher()
+    ) as bundle:
+        shutil.copytree(bundle / "environment", task_dir / "environment")
+        shutil.copytree(bundle / "final", task_dir / "tests" / "final")
 
 
 def build_task(
@@ -632,16 +544,22 @@ def build_task(
         _build_instruction(case, contract_text), encoding="utf-8"
     )
 
-    _copytree(TEMPLATE_DIR / "environment", task_dir / "environment")
+    from cbrun.recipe_image import ensure_environment_image
+
+    case_root = Path(case_dir).resolve()
+    image = ensure_environment_image(case_root)
+    _stage_task_files(case, case_root, task_dir)
+    template = TEMPLATE_DIR / "environment" / "Dockerfile"
+    (task_dir / "environment" / "Dockerfile").write_text(
+        template.read_text(encoding="utf-8").replace("{{recipe_image}}", image),
+        encoding="utf-8",
+    )
     _copytree(TEMPLATE_DIR / "tests", task_dir / "tests")
     _copytree(TEMPLATE_DIR / "solution", task_dir / "solution")
-
-    _write_single_prd_file(task_dir, prd_text)
 
     harbor_dir = Path(__file__).resolve().parent
     for name in ("final_judge.py", "test_counts.py", "pytest_launcher.py"):
         shutil.copy2(harbor_dir / name, task_dir / "tests" / name)
-    _copy_final_tests(case, task_dir / "tests")
 
     gt_dir = case.gt_milestone.code_dir
     if gt_dir.is_dir():

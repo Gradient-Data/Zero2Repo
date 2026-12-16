@@ -393,6 +393,26 @@ whole prompt into one argv slot and fails once it exceeds 128KiB.
   and `summary.json` records `denylist_enforced=false` so a skipped scan is
   not mistaken for a clean scan.
 
+## Recover a fixed download from a local file
+
+From the benchmark directory, export the current inventory. Omit the case
+option to include all cases.
+
+```bash
+python -m cbrun.dependencies --case case021 > downloads.json
+CBRUN_LOCAL_DOWNLOADS=/absolute/path/to/inputs cbrun --case case021 --build-images
+```
+
+Use a dedicated directory containing only the replacement files. Name each
+file by its listed filename or SHA-256. The installer checks the original
+digest before serving the bytes at the original URL. A different build of
+the same version is rejected. The option forces a fresh recipe build and
+requires Docker host networking and a proxy-aware installer. Other requests
+still need network access. Use this for one case without --supply.
+The inventory covers declared fixed downloads and resources. Version fields
+are included when supplied by the recipe. Package-manager resolution,
+base images and hidden test downloads are separate.
+
 ## Full-suite supply: local store and proxy
 
 `cbrun --all` (with or without `--build-images`) always uses this. A run on

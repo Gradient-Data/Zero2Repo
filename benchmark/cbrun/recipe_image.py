@@ -398,6 +398,9 @@ def _build_env_image(
 
     case_id = case_dir.name
     tag = env_recipe_tag(case_id)
+    local_dir = os.environ.get("CBRUN_LOCAL_DOWNLOADS")
+    if local_dir:
+        force = True
     if not force and image_exists(tag):
         if _image_probe_clean(tag, case_dir):
             print(f"[cbrun] reusing env image {tag}", flush=True)
@@ -415,7 +418,13 @@ def _build_env_image(
     run = supply.active()
     with contextlib.ExitStack() as stack:
         session = None
-        if run is not None:
+        if local_dir:
+            from .dependencies import local_downloads
+
+            if run is not None:
+                raise RecipeLockError("CBRUN_LOCAL_DOWNLOADS requires a single direct build without --supply")
+            session = stack.enter_context(local_downloads(case_dir, Path(local_dir)))
+        elif run is not None:
             lock = run.case_lock(case_dir)
             session = stack.enter_context(run.locked(case_id, lock.entries))
         argv = _env_install_argv(case_dir, base_image, runner, container_name, session)
@@ -588,6 +597,15 @@ def _stage_deliverable(
     return tag
 
 
+def ensure_environment_image(case_dir: Path, *, force: bool = False) -> str:
+    """Prepare the recipe environment without embedding any hidden tests."""
+    case_dir = case_dir.resolve()
+    lock = load_lock(case_dir)
+    validate_lock_env_install(lock)
+    runner = resolve_lock_runner(lock, _load_manifest_runner(case_dir))
+    return _build_env_image(case_dir, lock, runner, force=force)
+
+
 def ensure_deliverable_image(
     case_dir: Path | str,
     *,
@@ -599,6 +617,7 @@ def ensure_deliverable_image(
     """
     case_dir = Path(case_dir).resolve()
     tag = deliverable_tag(case_dir.name)
+    force = force or bool(os.environ.get("CBRUN_LOCAL_DOWNLOADS"))
     rebuild_env = force
     if not force and image_exists(tag):
         if not image_matches(tag, deliverable_fingerprint(case_dir)):
@@ -615,10 +634,7 @@ def ensure_deliverable_image(
             )
             rebuild_env = True
 
-    lock = load_lock(case_dir)
-    validate_lock_env_install(lock)
-    runner = resolve_lock_runner(lock, _load_manifest_runner(case_dir))
-    env_tag = _build_env_image(case_dir, lock, runner, force=rebuild_env)
+    env_tag = ensure_environment_image(case_dir, force=rebuild_env)
     return _stage_deliverable(case_dir, env_tag, force=True)
 
 
