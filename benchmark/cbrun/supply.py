@@ -628,7 +628,7 @@ def record_base(run: SupplyRun) -> Path:
     try:
         proc = subprocess.run(
             [
-                "docker", "build", *session.build_args(),
+                "docker", "build", "--no-cache", *session.build_args(),
                 "--secret", f"id=bootstrap_ca,src={session.hub.ca.bundle}",
                 "--build-arg", f"FROM_IMAGE={from_image}",
                 "-t", scratch, str(BASE_IMAGE_DOCKERFILE_DIR),
