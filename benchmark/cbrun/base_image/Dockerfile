@@ -13,11 +13,10 @@
 # step ends, so the certificate never lands in a layer. Without a proxy those
 # lines do nothing.
 
-ARG FROM_IMAGE=ubuntu:24.04
+ARG FROM_IMAGE=ubuntu:24.04@sha256:786a8b558f7be160c6c8c4a54f9a57274f3b4fb1491cf65146521ae77ff1dc54
 FROM ${FROM_IMAGE}
 
 ARG UBUNTU_VERSION=24.04
-ARG APT_MIRROR=archive.ubuntu.com
 ARG PIP_INDEX=https://pypi.org/simple/
 ARG PIP_TRUSTED_HOST="pypi.org files.pythonhosted.org"
 ARG NPM_REGISTRY=https://registry.npmjs.org
@@ -27,7 +26,6 @@ ARG NODE_TARBALL_SHA256=c6fa75c841cbffac851678a472f2a5bd612fff8308ef39236190e1f8
 ARG VITEST_VERSION=3.2.6
 ARG TYPESCRIPT_VERSION=5.9.3
 ARG TYPES_NODE_VERSION=20
-ARG PYTEST_VERSION=9.0.3
 ARG SYS_PYTEST_VERSION=9.1.0
 ARG MINICONDA_URL=https://repo.anaconda.com/miniconda/Miniconda3-py313_26.3.2-2-Linux-x86_64.sh
 ARG MINICONDA_SHA256=2284bafb7863a23411b19874d216e237964d4b32dd9beb6807fa8b2d84570961
@@ -42,20 +40,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PIP_NO_CACHE_DIR=1 \
     NPM_CONFIG_REGISTRY=${NPM_REGISTRY}
 
-RUN set -eux; \
-    if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then \
-      sed -i \
-        "s|http://archive.ubuntu.com/ubuntu|http://${APT_MIRROR}/ubuntu|g; \
-         s|http://security.ubuntu.com/ubuntu|http://${APT_MIRROR}/ubuntu|g" \
-        /etc/apt/sources.list.d/ubuntu.sources; \
-    elif [ -f /etc/apt/sources.list ]; then \
-      sed -i \
-        "s|http://archive.ubuntu.com|http://${APT_MIRROR}|g; \
-         s|http://security.ubuntu.com|http://${APT_MIRROR}|g" \
-        /etc/apt/sources.list; \
-    fi; \
-    apt-get update; \
-    apt-get install -y --no-install-recommends \
+RUN --mount=type=secret,id=bootstrap_ca,required=true,mode=0444 set -eux; \
+    cp /etc/apt/sources.list.d/ubuntu.sources /tmp/original.sources; \
+    sed -E 's#http://(archive|security)\.ubuntu\.com/ubuntu#https://snapshot.ubuntu.com/ubuntu/20260617T133324Z#g' /tmp/original.sources > /etc/apt/sources.list.d/ubuntu.sources; \
+    apt-get -o Acquire::https::CaInfo=/run/secrets/bootstrap_ca -o APT::Update::Error-Mode=any update; \
+    apt-get -o Acquire::https::CaInfo=/run/secrets/bootstrap_ca install -y --no-install-recommends \
         build-essential \
         pkg-config \
         git \
@@ -112,7 +101,7 @@ RUN set -eux; \
         "typescript@${TYPESCRIPT_VERSION}" \
         "@types/node@${TYPES_NODE_VERSION}"
 
-RUN set -eux; \
+RUN --mount=type=bind,source=reference-images.json,target=/tmp/reference.json set -eux; \
     if [ -n "${https_proxy:-}" ]; then \
       trap 'rm -f /tmp/cbrun-ca-bundle.pem' EXIT; \
       curl -fsS --max-time 30 http://cbrun-proxy.invalid/ca-bundle.pem -o /tmp/cbrun-ca-bundle.pem; \
@@ -139,7 +128,9 @@ RUN set -eux; \
     for ch in "${CONDA_PKGS_MAIN}" "${CONDA_PKGS_R}" "${CONDA_PKGS_MSYS2}"; do \
       /opt/conda/bin/conda tos accept --override-channels --channel "$ch"; \
     done; \
-    /opt/conda/bin/conda install -y "pytest=${PYTEST_VERSION}"; \
+    /opt/conda/bin/python -c 'import json; packages, = [v["conda"] for v in json.load(open("/tmp/reference.json")).values() if "conda" in v]; print(chr(10).join("=".join(p[:3]) for p in packages))' > /tmp/conda-specs; \
+    /opt/conda/bin/conda install -y --file /tmp/conda-specs; \
+    rm /tmp/conda-specs; \
     /opt/conda/bin/conda clean -afy; \
     ln -sf /opt/conda/etc/profile.d/conda.sh /etc/profile.d/conda.sh
 
@@ -154,7 +145,13 @@ RUN python3 --version \
     && tsc --version
 
 # Present on the golden image (added after the toolchain layers).
-RUN apt-get update -qq \
+RUN sed -E 's#http://(archive|security)\.ubuntu\.com/ubuntu#https://snapshot.ubuntu.com/ubuntu/20260714T012336Z#g' /tmp/original.sources > /etc/apt/sources.list.d/ubuntu.sources \
+    && apt-get -o APT::Update::Error-Mode=any update -qq \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo \
+    && sed "s/security.ubuntu.com/archive.ubuntu.com/g" /tmp/original.sources > /etc/apt/sources.list.d/ubuntu.sources && rm /tmp/original.sources \
     && command -v sudo \
     && rm -rf /var/lib/apt/lists/*
+
+RUN --mount=type=bind,source=reference-images.json,target=/tmp/reference.json \
+    --mount=type=bind,source=verify.py,target=/tmp/verify.py \
+    /opt/conda/bin/python /tmp/verify.py

@@ -1,5 +1,8 @@
 # zero2repo — Benchmark Harness
 
+Check the [reference base images and package versions](cbrun/base_image/README.md) before building case environments.
+
+
 Standalone evaluation layer for [zero2repo](https://zero2repo.ai/)
 cases (formerly CodingBench).
 

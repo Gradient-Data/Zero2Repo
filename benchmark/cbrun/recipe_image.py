@@ -219,6 +219,15 @@ def _load_manifest_runner(case_dir: Path) -> dict[str, Any]:
     return runner
 
 
+def pinned_base_source(public: str) -> str:
+    """Resolve the shared build input from the Dockerfile used by build.sh."""
+    lines = (BASE_IMAGE_DOCKERFILE_DIR / "Dockerfile").read_text().splitlines()
+    source, = [line.removeprefix("ARG FROM_IMAGE=") for line in lines if line.startswith("ARG FROM_IMAGE=")]
+    if source.partition("@")[0] != public or "@sha256:" not in source:
+        raise RecipeLockError(f"No pinned base image for {public}")
+    return source
+
+
 def _ensure_base_image(base_image: str) -> None:
     """Make *base_image* available locally.
 
@@ -241,6 +250,8 @@ def _pull_or_build_base_image(base_image: str) -> None:
         _build_base_image_from_supply(run, base_image)
         return
     from_image = public_base_pull_ref(base_image)
+    if from_image != base_image:
+        from_image = pinned_base_source(from_image)
     print(f"[cbrun] pulling {from_image}", flush=True)
     proc = subprocess.run(["docker", "pull", from_image], **build_output())
     if proc.returncode != 0:
@@ -267,6 +278,7 @@ def _pull_or_build_base_image(base_image: str) -> None:
             "build",
             "--build-arg",
             f"FROM_IMAGE={from_image}",
+            "--secret", "id=bootstrap_ca,src=/etc/ssl/certs/ca-certificates.crt",
             "-t",
             base_image,
             str(BASE_IMAGE_DOCKERFILE_DIR),
@@ -296,6 +308,7 @@ def _build_base_image_from_supply(run, base_image: str) -> None:
         proc = subprocess.run(
             [
                 "docker", "build", *session.build_args(),
+                "--secret", f"id=bootstrap_ca,src={session.hub.ca.bundle}",
                 "--build-arg", f"FROM_IMAGE={from_image}",
                 "-t", base_image, str(BASE_IMAGE_DOCKERFILE_DIR),
             ],

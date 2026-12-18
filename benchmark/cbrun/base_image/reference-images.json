@@ -1,0 +1,1513 @@
+{
+  "sha256:9d93201ad496a7aef41d57a910f4e1752b2c65771e9e5cf4869cc0e706147903": {
+    "cases": [
+      "case001",
+      "case002",
+      "case004",
+      "case005",
+      "case006",
+      "case007",
+      "case008",
+      "case010",
+      "case014",
+      "case015",
+      "case016"
+    ]
+  },
+  "sha256:c2b1157f85698d3d3a3b4ed4e598315aea77c7e090be895eef18271af4e54ca7": {
+    "Architecture": "amd64",
+    "Created": "2026-07-14T09:23:39.662536524+08:00",
+    "Os": "linux",
+    "RootFS": {
+      "Layers": [
+        "sha256:98effb2dfe85d4c431f97d90482075f19e5fc3a57c2dd423d8bdfd4813620043",
+        "sha256:5290effe92dd1ae46665b719411e5e683768fbeccc97c40df5e76c27fb7bb693",
+        "sha256:32052944b06c70f2fdfed07adbe78c07a74cfada7c98acae53d2f205546b17b5",
+        "sha256:dce17341ab81680933c641593a9951d74f3b3284b0e57c861461e07c8a320ad5",
+        "sha256:38f953f26c49e101a0abbe1ef8d1be182a85c5945799ea94a45283317db5ee2e",
+        "sha256:cadf60cba9a8bfd679868d0942ce7f5465729461d2318e94e501f70030eb87d2",
+        "sha256:7f799ff37a7d1560437b18f902eb12e01a54884eff80046bb6d7729b95716768"
+      ],
+      "Type": "layers"
+    },
+    "cases": [
+      "case003",
+      "case009",
+      "case011",
+      "case012",
+      "case013",
+      "case017",
+      "case018",
+      "case019",
+      "case020",
+      "case021",
+      "case022",
+      "case023",
+      "case024",
+      "case025",
+      "case026",
+      "case027",
+      "case028",
+      "case029",
+      "case030",
+      "case031",
+      "case032",
+      "case033",
+      "case034",
+      "case035",
+      "case036",
+      "case037",
+      "case038",
+      "case039",
+      "case040",
+      "case041",
+      "case042",
+      "case043",
+      "case044",
+      "case045",
+      "case046",
+      "case047",
+      "case048",
+      "case049",
+      "case050",
+      "case051",
+      "case052",
+      "case053",
+      "case054",
+      "case055",
+      "case056",
+      "case057",
+      "case058",
+      "case059",
+      "case060",
+      "case061",
+      "case062",
+      "case063",
+      "case064"
+    ],
+    "conda": [
+      [
+        "_libgcc_mutex",
+        "0.1",
+        "main",
+        "476626712f60e5ef0fe04c354727152b1ee5285d57ccd3575c7be930122bd051"
+      ],
+      [
+        "_openmp_mutex",
+        "5.1",
+        "1_gnu",
+        "576011048d23f2e03372263493c5529f802286ff53e8426df99a5b11cc2572f3"
+      ],
+      [
+        "anaconda-anon-usage",
+        "0.7.6",
+        "pyhb46e38b_100",
+        "403ef7e93dee117ffb1dca2d0f032fc3a4449381ec88c6726e3066d57171e8ce"
+      ],
+      [
+        "anaconda-auth",
+        "0.14.2",
+        "py313h06a4308_0",
+        "bb7670ef2a1e349d700725aef411f5c0771a2d0ae74948add091c313b9cbe858"
+      ],
+      [
+        "anaconda-cli-base",
+        "0.8.2",
+        "py313h06a4308_0",
+        "6ea3ced350e4d3f744774ba3bc5aa6a5eff3751d0ddd39ac6496868efbd78226"
+      ],
+      [
+        "annotated-types",
+        "0.6.0",
+        "py313h06a4308_1",
+        "382f07779f01e3a6621b963ebd8f01b1759fd71c64cb8d47b4b1da17451e07a4"
+      ],
+      [
+        "anyio",
+        "4.12.1",
+        "py313h06a4308_0",
+        "f14560ae804db5d9289a4ddec171cbbacf78dd49b4a640f21fd0829ee55b333f"
+      ],
+      [
+        "archspec",
+        "0.2.5",
+        "pyhd3eb1b0_0",
+        "d7c38d818d5f88e636de5d9fba2365be56f3230ee2656ab3b552c1e4bbd07668"
+      ],
+      [
+        "boltons",
+        "25.0.0",
+        "py313h06a4308_0",
+        "248e6cb425de676a39915d1c241e0434d9ec8b19d27771f7132907519f7fbc77"
+      ],
+      [
+        "brotlicffi",
+        "1.2.0.0",
+        "py313h7354ed3_0",
+        "1d13694da029eb587dcdce691e4a6a1590ac5de65f0cde234fff849fd7985168"
+      ],
+      [
+        "bzip2",
+        "1.0.8",
+        "h5eee18b_6",
+        "235f266d5f9c3c61748bb1af0eff21bc7ed2a2a356b97ff28d9c1135039b08b0"
+      ],
+      [
+        "c-ares",
+        "1.34.6",
+        "hd44998d_0",
+        "a5bdd98c8c2ef2bbe52b0fb018ddda3e62f91b2f96089e66e903052e1e91498e"
+      ],
+      [
+        "ca-certificates",
+        "2026.5.14",
+        "h06a4308_0",
+        "5950470e038010db93938a18891cacf9878e2b0929396754529b01485213f9aa"
+      ],
+      [
+        "certifi",
+        "2026.5.20",
+        "py313h06a4308_0",
+        "3139ce7e371fed80ff4185cb2bfd742e6b06162057100210d3a80e6c001304ef"
+      ],
+      [
+        "cffi",
+        "1.17.1",
+        "py313h1fdaa30_1",
+        "a73724da92c99b750725fa9d5067f241016cfdce7b6197cbedbaab05237e6943"
+      ],
+      [
+        "charset-normalizer",
+        "3.4.4",
+        "py313h06a4308_0",
+        "d84312b64791eac1dad798c86110a0ac53e7d980d6d4c5d32f60ebbb82e4eb4b"
+      ],
+      [
+        "click",
+        "8.2.1",
+        "py313h06a4308_1",
+        "c743088f34421989511925c4fd47bd2d1627e0d47a9ce17ac522971456559dbf"
+      ],
+      [
+        "conda",
+        "26.3.2",
+        "py313h06a4308_1",
+        "089116977dd9cac39a806e0420cbc14ffdc4533b9dac975fb320acd65537674f"
+      ],
+      [
+        "conda-anaconda-telemetry",
+        "0.3.0",
+        "pyhd3eb1b0_1",
+        "93b33a69c7e6b410ecb02c9922c71d8e07b9f4b874139a0d350165f8d1d557f3"
+      ],
+      [
+        "conda-anaconda-tos",
+        "0.2.2",
+        "py313h06a4308_1",
+        "db63dbb7179e28fed7616989cf9c52637a5cd4008929bd5d5c9063094ec098cd"
+      ],
+      [
+        "conda-content-trust",
+        "0.3.1",
+        "py313h06a4308_0",
+        "46c65d8d7b1c166b12128c04d6a86f568eeea907d1394e69e88b57c544c3e678"
+      ],
+      [
+        "conda-libmamba-solver",
+        "26.4.0",
+        "pyh3785b3c_0",
+        "9fb5f001da926efe52f122683bb2cef9d3a5dd2b25034905930fe9e3c050140d"
+      ],
+      [
+        "conda-package-handling",
+        "2.4.0",
+        "py313h06a4308_1",
+        "d1e652dbd4390b12bcf938ece3e85636c12ab54d91a25de7dd1ac8ca84b1b8b1"
+      ],
+      [
+        "conda-package-streaming",
+        "0.12.0",
+        "py313h06a4308_1",
+        "8d1ff42b4560986c9d46ef2114cd77ae791ec4400a5ba4eb9a4b22ad540466c1"
+      ],
+      [
+        "cpp-expected",
+        "1.1.0",
+        "hdb19cb5_0",
+        "8718137ba3afc2eb8eb986e17442968aec45b32bbd746b64bc239c3019ec7216"
+      ],
+      [
+        "cryptography",
+        "45.0.7",
+        "py313h0a354b3_0",
+        "d8f0adf24b2e76208ec47780de6514c82c72ff008ab7ff7f954a11b5fe94281e"
+      ],
+      [
+        "dbus",
+        "1.16.2",
+        "h5bd4931_0",
+        "ff936d58ce18451f18cba16a8ade9365199a6321d4eb1c60c1eb1d8e3932c65b"
+      ],
+      [
+        "distro",
+        "1.9.0",
+        "py313h06a4308_0",
+        "57e25d204f2e891ab2f68a776b9e21cc681adfe089ea35a18aa05e5aa950a4c7"
+      ],
+      [
+        "expat",
+        "2.7.5",
+        "h7354ed3_0",
+        "ca2c5e649f35a9bdf6af0db5c596ebe060f5f6136417285348ab8e1eaa2f1dfa"
+      ],
+      [
+        "fmt",
+        "12.1.0",
+        "h44f220b_0",
+        "75206a86cdcdb0752db803e8ab8b27589d376413f16f8b280f8864b27702636d"
+      ],
+      [
+        "frozendict",
+        "2.4.6",
+        "py313hee96239_0",
+        "bbd8544cebc4a43a7c92898ffed3d4e668c236dbd3e7c6307758c31b75f0e3d3"
+      ],
+      [
+        "gettext",
+        "0.25.1",
+        "h92eb808_0",
+        "1a83e26f502a98bce1348b67f61e8ada17304080be574e743a434ccbefc8c142"
+      ],
+      [
+        "gettext-tools",
+        "0.25.1",
+        "h6a67909_0",
+        "040af24b30b7928def70ffc1fb0deb502156796993a26d95aeb3df90b92b755c"
+      ],
+      [
+        "h11",
+        "0.16.0",
+        "py313h06a4308_1",
+        "96dcaec2513ff1034fc52b8b13e5500d41b05671d85f8bff24895bf807129812"
+      ],
+      [
+        "httpcore",
+        "1.0.9",
+        "py313h06a4308_0",
+        "43cf7bc5c9c8a5a7470c5b7c6b1ad0f67319bf4de5b958d7c1e7027e63029cc4"
+      ],
+      [
+        "httpx",
+        "0.28.1",
+        "py313h06a4308_1",
+        "ea875a1564f96bd1fdbaf82e6fa51d829f099b7f69a5a9e76c5ea9d5483d9288"
+      ],
+      [
+        "icu",
+        "73.1",
+        "h6a678d5_0",
+        "f60e8a4b965ba50214f5a7a24308c060860fa5062d9d69d581287a520006abba"
+      ],
+      [
+        "idna",
+        "3.11",
+        "py313h06a4308_0",
+        "2cbd75d6f8a108b989d3f580ffc40fbee43349e272794d1227fb11fe31191196"
+      ],
+      [
+        "iniconfig",
+        "2.3.0",
+        "py313h06a4308_0",
+        "be6035dcc3523e5a7eed29cd97fd6f417224a8db3ad9cf9fee74a44f9cac4e69"
+      ],
+      [
+        "jansson",
+        "2.14",
+        "h5eee18b_1",
+        "e76928987010e8d60fe7e2edbbf733643ed16f17eb9cbcd96bc4dcb2d823dec2"
+      ],
+      [
+        "jaraco.classes",
+        "3.4.0",
+        "py313h06a4308_0",
+        "74c2d4abcff4a9dcce44b7a2180bf08b834cfc72ac9745ff318fb44b27c93516"
+      ],
+      [
+        "jaraco.context",
+        "6.1.0",
+        "py313h06a4308_0",
+        "ef4eebc2a04a062e54a6d4c318f70b88a737cb48706b2e9b1ec1f12cd0e24214"
+      ],
+      [
+        "jaraco.functools",
+        "4.4.0",
+        "py313h06a4308_0",
+        "cd3eca2672458d798fc63a1e9293f61866c8f0d797fc2f4e10fe2f3503f0a4b2"
+      ],
+      [
+        "jeepney",
+        "0.7.1",
+        "pyhd3eb1b0_0",
+        "a74312540427eb9b5b613afe7fdfbd1b271530e177c94d186e2aeea907e50522"
+      ],
+      [
+        "jsonpatch",
+        "1.33",
+        "py313h06a4308_1",
+        "a84eba19b44745aa7892ed30a461b4da6b315e93b50d468de72486d0a8a9f892"
+      ],
+      [
+        "jsonpointer",
+        "3.1.1",
+        "py313h06a4308_0",
+        "4004b09332ddfe32e7d0cf306566885c8a430d59eb092ff3bd5a4796d7da7125"
+      ],
+      [
+        "keyring",
+        "25.7.0",
+        "py313h06a4308_0",
+        "549e460fd45bddce3a1492dbb1af7b227e0428318b4accf8c08209a5d96b38ed"
+      ],
+      [
+        "ld_impl_linux-64",
+        "2.44",
+        "h9e0c5a2_3",
+        "4a4875ab4354d4a1bf1695850efad8787d7063387ed6b5aec5ecb659869e2590"
+      ],
+      [
+        "libarchive",
+        "3.8.2",
+        "h3ec8f01_0",
+        "47b727b2add2529ee9f983fefda5307a728941e95f48b467119865ef17ec417c"
+      ],
+      [
+        "libasprintf",
+        "0.25.1",
+        "hf2ab22a_0",
+        "b2f3a2a452022b990a76205957145a567b5aba86910fc20c4e2f853b4687132c"
+      ],
+      [
+        "libasprintf-devel",
+        "0.25.1",
+        "hf2ab22a_0",
+        "a2652c79b33be9f2d2ea0a98dbb5f0b63b16598b4b16600f15f89d98655a1a6f"
+      ],
+      [
+        "libbrotlicommon",
+        "1.2.0",
+        "h32cd6e7_0",
+        "a389948434028846cd8a844a0fda48e2dbff9d639563c8cee643f754d30a90cd"
+      ],
+      [
+        "libbrotlidec",
+        "1.2.0",
+        "ha2c5f68_0",
+        "475bcf1824c93184cd4f2091481a5e6da5d593c5fc466a53c449e14aa30e850d"
+      ],
+      [
+        "libbrotlienc",
+        "1.2.0",
+        "h2e96acb_0",
+        "31c153a8165bef6673fb460b9dd4cb6ed4904585cc455ab827282044fcfcce95"
+      ],
+      [
+        "libcurl",
+        "8.19.0",
+        "ha05a353_0",
+        "d485833f2828450de36e7abf46645b05c56a72175c2d42e1963c92dce9fce2f6"
+      ],
+      [
+        "libev",
+        "4.33",
+        "h7f8727e_1",
+        "75f04cf201848d58df127caf9f316f71e1103b28e00b5add9b0c8025e52d7569"
+      ],
+      [
+        "libexpat",
+        "2.7.5",
+        "h7354ed3_0",
+        "cda922c9f09bfa17933d55849b9232416872b068018ab89580e379d5487a2c14"
+      ],
+      [
+        "libffi",
+        "3.4.8",
+        "hc5d346e_2",
+        "e3fbc1100922e09b9e472ae1e92d0b83438e559f4817a55da34288890e56a087"
+      ],
+      [
+        "libgcc",
+        "15.2.0",
+        "h69a1729_7",
+        "baf9d8d16e2a8ae7a4d1b80f2c1a932deaca1a87c677a370f6ab4688482db47b"
+      ],
+      [
+        "libgcc-ng",
+        "15.2.0",
+        "h166f726_7",
+        "3a3678f17a8916777d03b83f19f673107b4a9bf55366234dcfa42edbd5173123"
+      ],
+      [
+        "libgettextpo",
+        "0.25.1",
+        "hf2ab22a_0",
+        "c1585ccdee3503c2e055014197f63b99ac47a7493c612beef2162cbdd9f5528c"
+      ],
+      [
+        "libgettextpo-devel",
+        "0.25.1",
+        "hf2ab22a_0",
+        "dcf5a9cf369a65a01367967177721b943a2927fa4305c4b4d04d80764d943f8c"
+      ],
+      [
+        "libgomp",
+        "15.2.0",
+        "h4751f2c_7",
+        "835e44371812c91563a00dec8bc98c460f8b9f33f50543244bc8774c446a2172"
+      ],
+      [
+        "libiconv",
+        "1.18",
+        "h75a1612_0",
+        "8852881ce7522ad4b9eb45ba94cd353f6b381ffd3f9fb5d31426ce2abd8c3ab0"
+      ],
+      [
+        "libidn2",
+        "2.3.8",
+        "hf80d704_0",
+        "675beb2f9d9c876b87601b043d7e9e3b87cbec6b2172453932602db74e0099d7"
+      ],
+      [
+        "libkrb5",
+        "1.22.1",
+        "h869c75e_1",
+        "9537c247898fcc6ebc32a7e0454e0b73825e7fd056fc6cdb2d6f3a9333b8bddd"
+      ],
+      [
+        "libmamba",
+        "2.3.2",
+        "h4e16ee8_2",
+        "10a5fb228b7f8776bc0c860d4ddcc72c8392cfa0c16f8362fa0af0256728fa41"
+      ],
+      [
+        "libmambapy",
+        "2.3.2",
+        "py313heb26620_2",
+        "5de59e85c7c089f60d374d55c1f5f1b95054f64cbf8780a648212dcc8b9ae43b"
+      ],
+      [
+        "libmpdec",
+        "4.0.0",
+        "h5eee18b_0",
+        "61e359466b780d45fc0af671a3959c1877ee68b30b9afb41b8bd112618735cab"
+      ],
+      [
+        "libnghttp2",
+        "1.67.1",
+        "h697f920_0",
+        "73b3c00697e9a1a5693e9ff70f7995dc27ac11a72524cb9fd71b60b6da480a1d"
+      ],
+      [
+        "libsolv",
+        "0.7.30",
+        "h6f1ccf3_2",
+        "7a04f79942f6d2ab8004fc61fa663a9fbc020bec723a45db19d56b81e4bedcf5"
+      ],
+      [
+        "libssh2",
+        "1.11.1",
+        "h251f7ec_0",
+        "57da13c06557d7d6f21a0ac6d1e83a3e990d2217adcc4dc395009eb56ed040a2"
+      ],
+      [
+        "libstdcxx",
+        "15.2.0",
+        "h39759b7_7",
+        "747474162ae421d680ab3374d8b11158701206d4a9c4a8f9de557dd6fc13345a"
+      ],
+      [
+        "libstdcxx-ng",
+        "15.2.0",
+        "hc03a8fd_7",
+        "7a39becf3c7dd6016d4b6d24587071cda2afefcdf2886ad16572095261c87b90"
+      ],
+      [
+        "libunistring",
+        "1.3",
+        "hb25bd0a_0",
+        "7b30c28b4cf48110e983bcee62816c5ac6089379e5aac6f65b8c563430b01754"
+      ],
+      [
+        "libuuid",
+        "1.41.5",
+        "h5eee18b_0",
+        "2a401aafabac51b7736cfe12d2ab205d29052640ea8183253c9d0a8e7ed0d49a"
+      ],
+      [
+        "libxcb",
+        "1.17.0",
+        "h9b100fa_0",
+        "f9cd1564fc83261ddba7496404f18143d4f8fda52e42c040005c1b1ad3e47f56"
+      ],
+      [
+        "libxml2",
+        "2.13.9",
+        "h2c43086_0",
+        "9bb90ed726ba5868488184f03aa1c18fe654e00aa36b570a16a66c3d350a868b"
+      ],
+      [
+        "libzlib",
+        "1.3.1",
+        "h47b2149_1",
+        "45de7095ec747c8d0e3e47af6f74ff9cbb208473f42b940a284e1998c248b173"
+      ],
+      [
+        "lmdb",
+        "0.9.31",
+        "hb25bd0a_0",
+        "839f0cd7e4a13088dcd9b8ac3213e8992725dd67f8e1a747c54132013b87d4b9"
+      ],
+      [
+        "lz4-c",
+        "1.9.4",
+        "h6a678d5_1",
+        "cc19d62a7f2c0af8e1f0e5bf643cf34475a35d5dc82733d679e575daa7b863aa"
+      ],
+      [
+        "markdown-it-py",
+        "4.0.0",
+        "py313h06a4308_1",
+        "bfed5539652f10a2c344501a4d9928856b50d323fdd390c578fd08e856b7d648"
+      ],
+      [
+        "mdurl",
+        "0.1.2",
+        "py313h06a4308_0",
+        "b4af3847be42fd97001227f10b8e6347aefb45199bcf5f358e870f4c43cbdd9a"
+      ],
+      [
+        "menuinst",
+        "2.4.2",
+        "py313h06a4308_1",
+        "4a7cbe8e343d05ea964f6b390b4e8e876423080ddc8efee42da96255a8e45dc8"
+      ],
+      [
+        "more-itertools",
+        "11.0.2",
+        "py313h06a4308_0",
+        "772cd3c79506ee5060cb6c75db0a4ccdd0cb2ca2364992d0549f0ffabcabb210"
+      ],
+      [
+        "msgpack-python",
+        "1.1.1",
+        "py313h6a678d5_0",
+        "c9077c988bbab8f4315f9f98657f62d8d0dc87505756d78db808bccb88b32dd5"
+      ],
+      [
+        "ncurses",
+        "6.5",
+        "h7934f7d_0",
+        "5ab33c1e90efbb3507116ae00d1f6740ec74104bb7028dc017f5f76796cee154"
+      ],
+      [
+        "nlohmann_json",
+        "3.11.2",
+        "h6a678d5_0",
+        "fd26e0dadf88a0de5851d059eddc2079defdda748a74b32a36393dfe25a8a48a"
+      ],
+      [
+        "openssl",
+        "3.5.7",
+        "h1b28b03_0",
+        "dc81e47be134c1449a1232ace2af3688f7b61666717bc90a25deadc152d6344c"
+      ],
+      [
+        "packaging",
+        "26.0",
+        "py313h06a4308_0",
+        "61b1ba92620a61f58dda80ce01252668b4400b29b5751fccbdab73ab30192ecc"
+      ],
+      [
+        "pcre2",
+        "10.46",
+        "hf426167_0",
+        "c817569288774a61a8081a9e3aa13de5b24f2fd7c971618c7593c4f1764ad0f8"
+      ],
+      [
+        "pip",
+        "26.0.1",
+        "pyhc872135_1",
+        "a3ffa3423f3a1c2a5184fd3e83c4555c9b6d627b0ed2e101b2ab615d585c1f40"
+      ],
+      [
+        "pkce",
+        "1.0.3",
+        "py313h06a4308_0",
+        "eaa82556ef0d4f93c075c6e668be0bc84fc76f2401d98304feab16b3a2280f24"
+      ],
+      [
+        "platformdirs",
+        "4.9.4",
+        "py313h06a4308_0",
+        "91417a676c885bf5bfcbeade3c41314d8843b7aa40d5b293f3588c011b88aed1"
+      ],
+      [
+        "pluggy",
+        "1.6.0",
+        "py313h06a4308_0",
+        "55a5e11175cddad88e4e05fcf03c02083ba5ed1f547884ad070e85e66066f563"
+      ],
+      [
+        "pthread-stubs",
+        "0.3",
+        "h0ce48e5_1",
+        "119c5ad43fb92b2f14a25c53276072ee77ff6b40c72e6617b523b9de0eb0822a"
+      ],
+      [
+        "pybind11-abi",
+        "5",
+        "hd3eb1b0_0",
+        "f50092cadf160051b3d2a8e7597d5e13c96487f9383eaaf803063a1bab3c3bd7"
+      ],
+      [
+        "pycosat",
+        "0.6.6",
+        "py313h5eee18b_2",
+        "e8b63564435784af273ef7a9e99955e3675f0798b294a103d2840f258f051f41"
+      ],
+      [
+        "pycparser",
+        "3.0",
+        "py313h06a4308_0",
+        "51454fb76630c6858e090293b2be0936851a1fb1877e1480c7f3b5c090b8b69f"
+      ],
+      [
+        "pydantic",
+        "2.13.2",
+        "py313h06a4308_0",
+        "8b7b6551fa1ae6a1c7b75a3e3dc1251c823e406f8fb16045a4308fc34a4b5a32"
+      ],
+      [
+        "pydantic-core",
+        "2.46.2",
+        "py313h6e1b9ff_0",
+        "de2fcaa0b046289d32e92022d2a185f299c5b647aceae163c0f37b7d3953e7ec"
+      ],
+      [
+        "pydantic-settings",
+        "2.12.0",
+        "py313h06a4308_0",
+        "cb5a99e9367a101fda496ad62cb52e8931772d8bb8f5853b32650d7644afc229"
+      ],
+      [
+        "pygments",
+        "2.20.0",
+        "py313h06a4308_0",
+        "7810c45255be54a77fc8f708d5eace48eebe12267e2e9cedffcdb067c1bc1340"
+      ],
+      [
+        "pyjwt",
+        "2.12.1",
+        "py313h06a4308_0",
+        "7cb7783f40374743f4c0c9d49686dfd29745d6a66d8ae26ddc8308f20ef831e8"
+      ],
+      [
+        "pysocks",
+        "1.7.1",
+        "py313h06a4308_1",
+        "b13f6e99c9e451e2f4aa7216da208ea0c68a9cecafa945d59c9b7c8d554a7005"
+      ],
+      [
+        "pytest",
+        "9.0.3",
+        "py313h06a4308_0",
+        "17e551f185c6c8b4c97a93098d3849a087300696266bcb938026ce9110b3e59d"
+      ],
+      [
+        "python",
+        "3.13.13",
+        "hb7b561f_100_cp313",
+        "e43d4697c40efbeaddbe332ead42e50847310fe6169792a3f59ee7f667dc26b3"
+      ],
+      [
+        "python-dotenv",
+        "1.2.1",
+        "py313h06a4308_0",
+        "0b9592d613f10c12d18ef188e3eec0f7ff94ebbdab8ee77f73ddc02d3c77051a"
+      ],
+      [
+        "python_abi",
+        "3.13",
+        "3_cp313",
+        "2d5e8d21633aa763912fbae5a2f3ffd8c1f3c363b66b0397ad0e25f325460112"
+      ],
+      [
+        "readchar",
+        "4.2.1",
+        "py313h06a4308_0",
+        "e1c9e9a33eb6d5a47bdc4ada2379e51419633e237674ca69a0a0676c17b15e0c"
+      ],
+      [
+        "readline",
+        "8.3",
+        "hc2a1206_0",
+        "0a438fa74f2776bde137017d6c18214b5da65b557f6a59f877fa4e091582f789"
+      ],
+      [
+        "reproc",
+        "14.2.4",
+        "h6a678d5_2",
+        "3c9233dc26c1e4264966c5b95ab7cb80748153ae1c3de688a503d9f84c888210"
+      ],
+      [
+        "reproc-cpp",
+        "14.2.4",
+        "h6a678d5_2",
+        "7211f85590295c8dc29622fe02514f081a3a25dcc2dafcc741365ddb5aedee95"
+      ],
+      [
+        "requests",
+        "2.33.1",
+        "py313h06a4308_0",
+        "fb7227e6713f831d1558659e3dc71a69e9f53374372972f0e9c0d8ce14220e82"
+      ],
+      [
+        "rich",
+        "14.2.0",
+        "py313h06a4308_0",
+        "4006abedbb05553a7f667566d23afbac4beea2097a96d0508c629b044affde0c"
+      ],
+      [
+        "ruamel.yaml",
+        "0.18.16",
+        "py313h4aee224_0",
+        "83d992869476949a782ae72360b1e3b6a224f9238eae988cfad48a968c8b2d8d"
+      ],
+      [
+        "ruamel.yaml.clib",
+        "0.2.14",
+        "py313h4aee224_0",
+        "df7d182c5909cf1ae37d0ac9878f22ad91e76fdb87f045c0240d4486a7451789"
+      ],
+      [
+        "secretstorage",
+        "3.5.0",
+        "py313h3e8c6aa_0",
+        "a5dc14f868fcc6b98b5093305e985b1aff2a0ce3fa4edef94932602b23dd8a4b"
+      ],
+      [
+        "semver",
+        "3.0.4",
+        "py313h06a4308_0",
+        "ce726cfd41df7c8a86cbcdedd2ab214ce8ed33a50d74b590260cc53627298336"
+      ],
+      [
+        "setuptools",
+        "82.0.1",
+        "py313h06a4308_0",
+        "3b19305eb5670d0eafa08575636138a86c88b7a1d3a34fc225bd4fb51e0d4dcc"
+      ],
+      [
+        "shellingham",
+        "1.5.4",
+        "py313h06a4308_0",
+        "47d5ad98d9f8b7aa0f48cfe606df993fa4e1b1d41ea2896da3a6f1eae0937a89"
+      ],
+      [
+        "simdjson",
+        "3.10.1",
+        "hdb19cb5_0",
+        "452430e6b5df349770e48ef41b2a1ecb8e92ec2b3fc31ddea89478f32ea14c16"
+      ],
+      [
+        "sqlite",
+        "3.51.2",
+        "h3e8d24a_0",
+        "af5dcb4809daf5ab309df062dbdb5df46575743775da9bf1939dae6f61ca36b4"
+      ],
+      [
+        "tk",
+        "8.6.15",
+        "h54e0aa7_0",
+        "a3bcd301ddd0bdb2f52f9bd3274fabe3c33d43ed61e58ee657efeac01b4be157"
+      ],
+      [
+        "tomli",
+        "2.4.0",
+        "py313h06a4308_0",
+        "881c460e980d563ae40d9382356f42e4f63bcf8762575abb18170630d3de899c"
+      ],
+      [
+        "tomlkit",
+        "0.13.3",
+        "py313h06a4308_0",
+        "158dd73f8c64c1211ef362a68382c1cd1b1a4814b4c84b4859e5fe066304f22e"
+      ],
+      [
+        "tqdm",
+        "4.67.3",
+        "py313h7040dfc_1",
+        "2dae6e5073fc7597727f5fc968f2a7be9fcb5f464d684d6d66d9e8664ab5baf6"
+      ],
+      [
+        "truststore",
+        "0.10.1",
+        "py313h06a4308_1",
+        "5236b0311bb9dc1b8643fed1666c2ff465225d055e14f7730ca43e63258c6257"
+      ],
+      [
+        "typer",
+        "0.20.0",
+        "py313h06a4308_1",
+        "abf3e9b5820c78d1ca3d41b91f9b7b67d13d3e6c3f2892cc10f6f2361b3f0c3f"
+      ],
+      [
+        "typer-slim",
+        "0.20.0",
+        "py313h06a4308_1",
+        "31e03fddda42d42d36db861c134ea402e4a7abe20a69a7a2b5bb07d42530737b"
+      ],
+      [
+        "typer-slim-standard",
+        "0.20.0",
+        "py313h06a4308_1",
+        "b8a7d942b5032ecb3fd4faa83c7f51aa290d38773eb74195d7df136998aef8b6"
+      ],
+      [
+        "typing-extensions",
+        "4.15.0",
+        "py313h06a4308_0",
+        "8aed1c54e0b3b89551f84dd7815d05e5369632f134661e15fa325f08892e46a7"
+      ],
+      [
+        "typing-inspection",
+        "0.4.2",
+        "py313h06a4308_0",
+        "00aa2a9ef266a76e0823cf313c961dccede14699c163261b3422151bcce4c725"
+      ],
+      [
+        "typing_extensions",
+        "4.15.0",
+        "py313h06a4308_0",
+        "e878aa8e2f1ce2fd0e6d21baeb729023e4a5eeca0e7c8d83b7a244b73bbf3294"
+      ],
+      [
+        "tzdata",
+        "2026a",
+        "he532380_0",
+        "bab9c667cb352cdbbc895b4aa8c867221e2e98d5310d884e494540c0b5c1efce"
+      ],
+      [
+        "urllib3",
+        "2.6.3",
+        "py313h06a4308_0",
+        "450d16974ba2405a26ad7da3a2a2dc4f395246427d3f3471520f7a0810e57e74"
+      ],
+      [
+        "wheel",
+        "0.46.3",
+        "py313h06a4308_0",
+        "9899eb565f7010fe91efefc9e2b4dc2bc08065430e9e14e3414e7f297948a232"
+      ],
+      [
+        "xorg-libx11",
+        "1.8.12",
+        "h9b100fa_1",
+        "e9e6228687c03d1c1318f6d7434e6c54f1a5e821def15d4926a5ce4c0a01a17e"
+      ],
+      [
+        "xorg-libxau",
+        "1.0.12",
+        "h9b100fa_0",
+        "68acf87da69a0237d5083798a9cc9b89d2887a84a5323aa740006b53cd5159ef"
+      ],
+      [
+        "xorg-libxdmcp",
+        "1.1.5",
+        "h9b100fa_0",
+        "459c8497d1c22b020404b481fa12011abeb27d8eefde37dd4ac9f5a443fd5ac7"
+      ],
+      [
+        "xorg-xorgproto",
+        "2024.1",
+        "h5eee18b_1",
+        "aa6d3ab9be5b43d3e8ac0c7e23f2a83c3959f8f30ec758e2fcae91f87a9b23b4"
+      ],
+      [
+        "xz",
+        "5.8.2",
+        "h448239c_0",
+        "6394c59cbb6ff035f3a5e4d599a32214cb304b362299fd40be39d7ed20bef9d1"
+      ],
+      [
+        "yaml-cpp",
+        "0.8.0",
+        "h6a678d5_1",
+        "47beed31dd48cbe0041f221e5b4521f2bd3d907b5dcc74cabfae9346c2ba5784"
+      ],
+      [
+        "zlib",
+        "1.3.1",
+        "h47b2149_1",
+        "a31e7df4e55a0040e533095c09275a9d58747fb19e5cf9825820af20d4d55c02"
+      ],
+      [
+        "zstandard",
+        "0.25.0",
+        "py313h89db63a_0",
+        "d4e57786ede4c9e9c4009ae3feace769ec2f831d5823cad5a8f21eba3fcb0fcd"
+      ],
+      [
+        "zstd",
+        "1.5.7",
+        "h11fc155_0",
+        "5d1b1c5041b80b47d2ff06c0ebda0c334f53f521efac824fc79a139cfd9fc4f5"
+      ]
+    ],
+    "dpkg": [
+      "apt:amd64=2.8.3 installed",
+      "base-files:amd64=13ubuntu10.4 installed",
+      "base-passwd:amd64=3.6.3build1 installed",
+      "bash:amd64=5.2.21-2ubuntu4 installed",
+      "binutils:amd64=2.42-4ubuntu2.10 installed",
+      "binutils-common:amd64=2.42-4ubuntu2.10 installed",
+      "binutils-x86-64-linux-gnu:amd64=2.42-4ubuntu2.10 installed",
+      "bsdutils:amd64=1:2.39.3-9ubuntu6.5 installed",
+      "build-essential:amd64=12.10ubuntu1 installed",
+      "bzip2:amd64=1.0.8-5.1build0.1 installed",
+      "ca-certificates:all=20260601~24.04.1 installed",
+      "coreutils:amd64=9.4-3ubuntu6.2 installed",
+      "cpp:amd64=4:13.2.0-7ubuntu1 installed",
+      "cpp-13:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "cpp-13-x86-64-linux-gnu:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "cpp-x86-64-linux-gnu:amd64=4:13.2.0-7ubuntu1 installed",
+      "curl:amd64=8.5.0-2ubuntu10.9 installed",
+      "dash:amd64=0.5.12-6ubuntu5 installed",
+      "debconf:all=1.5.86ubuntu1 installed",
+      "debianutils:amd64=5.17build1 installed",
+      "diffutils:amd64=1:3.10-1build1 installed",
+      "dpkg:amd64=1.22.6ubuntu6.6 installed",
+      "dpkg-dev:all=1.22.6ubuntu6.6 installed",
+      "e2fsprogs:amd64=1.47.0-2.4~exp1ubuntu4.1 installed",
+      "findutils:amd64=4.9.0-5build1 installed",
+      "g++:amd64=4:13.2.0-7ubuntu1 installed",
+      "g++-13:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "g++-13-x86-64-linux-gnu:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "g++-x86-64-linux-gnu:amd64=4:13.2.0-7ubuntu1 installed",
+      "gcc:amd64=4:13.2.0-7ubuntu1 installed",
+      "gcc-13:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "gcc-13-base:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "gcc-13-x86-64-linux-gnu:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "gcc-14-base:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "gcc-x86-64-linux-gnu:amd64=4:13.2.0-7ubuntu1 installed",
+      "git:amd64=1:2.43.0-1ubuntu7.3 installed",
+      "git-man:all=1:2.43.0-1ubuntu7.3 installed",
+      "gpgv:amd64=2.4.4-2ubuntu17.4 installed",
+      "grep:amd64=3.11-4build1 installed",
+      "gzip:amd64=1.12-1ubuntu3.1 installed",
+      "hostname:amd64=3.23+nmu2ubuntu2 installed",
+      "init-system-helpers:all=1.66ubuntu1 installed",
+      "libacl1:amd64=2.3.2-1build1.1 installed",
+      "libapparmor1:amd64=4.0.1really4.0.1-0ubuntu0.24.04.7 installed",
+      "libapt-pkg6.0t64:amd64=2.8.3 installed",
+      "libasan8:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libassuan0:amd64=2.5.6-1build1 installed",
+      "libatomic1:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libattr1:amd64=1:2.5.2-1build1.1 installed",
+      "libaudit-common:all=1:3.1.2-2.1build1.1 installed",
+      "libaudit1:amd64=1:3.1.2-2.1build1.1 installed",
+      "libbinutils:amd64=2.42-4ubuntu2.10 installed",
+      "libblkid1:amd64=2.39.3-9ubuntu6.5 installed",
+      "libbrotli1:amd64=1.1.0-2build2 installed",
+      "libbz2-1.0:amd64=1.0.8-5.1build0.1 installed",
+      "libc-bin:amd64=2.39-0ubuntu8.7 installed",
+      "libc-dev-bin:amd64=2.39-0ubuntu8.7 installed",
+      "libc6:amd64=2.39-0ubuntu8.7 installed",
+      "libc6-dev:amd64=2.39-0ubuntu8.7 installed",
+      "libcap-ng0:amd64=0.8.4-2build2 installed",
+      "libcap2:amd64=1:2.66-5ubuntu2.4 installed",
+      "libcc1-0:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libcom-err2:amd64=1.47.0-2.4~exp1ubuntu4.1 installed",
+      "libcrypt-dev:amd64=1:4.4.36-4build1 installed",
+      "libcrypt1:amd64=1:4.4.36-4build1 installed",
+      "libctf-nobfd0:amd64=2.42-4ubuntu2.10 installed",
+      "libctf0:amd64=2.42-4ubuntu2.10 installed",
+      "libcurl3t64-gnutls:amd64=8.5.0-2ubuntu10.9 installed",
+      "libcurl4t64:amd64=8.5.0-2ubuntu10.9 installed",
+      "libdb5.3t64:amd64=5.3.28+dfsg2-7 installed",
+      "libdebconfclient0:amd64=0.271ubuntu3 installed",
+      "libdpkg-perl:all=1.22.6ubuntu6.6 installed",
+      "liberror-perl:all=0.17029-2 installed",
+      "libexpat1:amd64=2.6.1-2ubuntu0.4 installed",
+      "libext2fs2t64:amd64=1.47.0-2.4~exp1ubuntu4.1 installed",
+      "libffi8:amd64=3.4.6-1build1 installed",
+      "libgcc-13-dev:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "libgcc-s1:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libgcrypt20:amd64=1.10.3-2build1 installed",
+      "libgdbm-compat4t64:amd64=1.23-5.1build1 installed",
+      "libgdbm6t64:amd64=1.23-5.1build1 installed",
+      "libgmp10:amd64=2:6.3.0+dfsg-2ubuntu6.1 installed",
+      "libgnutls30t64:amd64=3.8.3-1.1ubuntu3.5 installed",
+      "libgomp1:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libgpg-error0:amd64=1.47-3build2.1 installed",
+      "libgprofng0:amd64=2.42-4ubuntu2.10 installed",
+      "libgssapi-krb5-2:amd64=1.20.1-6ubuntu2.6 installed",
+      "libhogweed6t64:amd64=3.9.1-2.2build1.1 installed",
+      "libhwasan0:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libidn2-0:amd64=2.3.7-2build1.1 installed",
+      "libisl23:amd64=0.26-3build1.1 installed",
+      "libitm1:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libjansson4:amd64=2.14-2build2 installed",
+      "libk5crypto3:amd64=1.20.1-6ubuntu2.6 installed",
+      "libkeyutils1:amd64=1.6.3-3build1 installed",
+      "libkrb5-3:amd64=1.20.1-6ubuntu2.6 installed",
+      "libkrb5support0:amd64=1.20.1-6ubuntu2.6 installed",
+      "libldap2:amd64=2.6.10+dfsg-0ubuntu0.24.04.1 installed",
+      "liblsan0:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "liblz4-1:amd64=1.9.4-1build1.1 installed",
+      "liblzma5:amd64=5.6.1+really5.4.5-1ubuntu0.3 installed",
+      "libmd0:amd64=1.1.0-2build1.1 installed",
+      "libmount1:amd64=2.39.3-9ubuntu6.5 installed",
+      "libmpc3:amd64=1.3.1-1build1.1 installed",
+      "libmpfr6:amd64=4.2.1-1build1.1 installed",
+      "libncursesw6:amd64=6.4+20240113-1ubuntu2 installed",
+      "libnettle8t64:amd64=3.9.1-2.2build1.1 installed",
+      "libnghttp2-14:amd64=1.59.0-1ubuntu0.3 installed",
+      "libnpth0t64:amd64=1.6-3.1build1 installed",
+      "libp11-kit0:amd64=0.25.3-4ubuntu2.1 installed",
+      "libpam-modules:amd64=1.5.3-5ubuntu5.5 installed",
+      "libpam-modules-bin:amd64=1.5.3-5ubuntu5.5 installed",
+      "libpam-runtime:all=1.5.3-5ubuntu5.5 installed",
+      "libpam0g:amd64=1.5.3-5ubuntu5.5 installed",
+      "libpcre2-8-0:amd64=10.42-4ubuntu2.1 installed",
+      "libperl5.38t64:amd64=5.38.2-3.2ubuntu0.2 installed",
+      "libpkgconf3:amd64=1.8.1-2build1 installed",
+      "libproc2-0:amd64=2:4.0.4-4ubuntu3.2 installed",
+      "libpsl5t64:amd64=0.21.2-1.1build1 installed",
+      "libpython3-stdlib:amd64=3.12.3-0ubuntu2.1 installed",
+      "libpython3.12-minimal:amd64=3.12.3-1ubuntu0.13 installed",
+      "libpython3.12-stdlib:amd64=3.12.3-1ubuntu0.13 installed",
+      "libquadmath0:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libreadline8t64:amd64=8.2-4build1 installed",
+      "librtmp1:amd64=2.4+20151223.gitfa8646d.1-2build7 installed",
+      "libsasl2-2:amd64=2.1.28+dfsg1-5ubuntu3.1 installed",
+      "libsasl2-modules-db:amd64=2.1.28+dfsg1-5ubuntu3.1 installed",
+      "libseccomp2:amd64=2.5.5-1ubuntu3.1 installed",
+      "libselinux1:amd64=3.5-2ubuntu2.1 installed",
+      "libsemanage-common:all=3.5-1build5 installed",
+      "libsemanage2:amd64=3.5-1build5 installed",
+      "libsepol2:amd64=3.5-2build1 installed",
+      "libsframe1:amd64=2.42-4ubuntu2.10 installed",
+      "libsmartcols1:amd64=2.39.3-9ubuntu6.5 installed",
+      "libsqlite3-0:amd64=3.45.1-1ubuntu2.5 installed",
+      "libss2:amd64=1.47.0-2.4~exp1ubuntu4.1 installed",
+      "libssh-4:amd64=0.10.6-2ubuntu0.4 installed",
+      "libssl3t64:amd64=3.0.13-0ubuntu3.11 installed",
+      "libstdc++-13-dev:amd64=13.3.0-6ubuntu2~24.04.1 installed",
+      "libstdc++6:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libsystemd0:amd64=255.4-1ubuntu8.15 installed",
+      "libtasn1-6:amd64=4.19.0-3ubuntu0.24.04.2 installed",
+      "libtinfo6:amd64=6.4+20240113-1ubuntu2 installed",
+      "libtsan2:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libubsan1:amd64=14.2.0-4ubuntu2~24.04.1 installed",
+      "libudev1:amd64=255.4-1ubuntu8.15 installed",
+      "libunistring5:amd64=1.1-2build1.1 installed",
+      "libuuid1:amd64=2.39.3-9ubuntu6.5 installed",
+      "libxxhash0:amd64=0.8.2-2build1 installed",
+      "libzstd1:amd64=1.5.5+dfsg2-2build1.1 installed",
+      "linux-libc-dev:amd64=6.8.0-124.124 installed",
+      "login:amd64=1:4.13+dfsg1-4ubuntu3.2 installed",
+      "logsave:amd64=1.47.0-2.4~exp1ubuntu4.1 installed",
+      "lto-disabled-list:all=47 installed",
+      "make:amd64=4.3-4.1build2 installed",
+      "mawk:amd64=1.3.4.20240123-1build1 installed",
+      "media-types:all=10.1.0 installed",
+      "mount:amd64=2.39.3-9ubuntu6.5 installed",
+      "ncurses-base:all=6.4+20240113-1ubuntu2 installed",
+      "ncurses-bin:amd64=6.4+20240113-1ubuntu2 installed",
+      "netbase:all=6.4 installed",
+      "openssl:amd64=3.0.13-0ubuntu3.11 installed",
+      "passwd:amd64=1:4.13+dfsg1-4ubuntu3.2 installed",
+      "patch:amd64=2.7.6-7build3 installed",
+      "perl:amd64=5.38.2-3.2ubuntu0.2 installed",
+      "perl-base:amd64=5.38.2-3.2ubuntu0.2 installed",
+      "perl-modules-5.38:all=5.38.2-3.2ubuntu0.2 installed",
+      "pkg-config:amd64=1.8.1-2build1 installed",
+      "pkgconf:amd64=1.8.1-2build1 installed",
+      "pkgconf-bin:amd64=1.8.1-2build1 installed",
+      "procps:amd64=2:4.0.4-4ubuntu3.2 installed",
+      "python3:amd64=3.12.3-0ubuntu2.1 installed",
+      "python3-minimal:amd64=3.12.3-0ubuntu2.1 installed",
+      "python3-pip:all=24.0+dfsg-1ubuntu1.3 installed",
+      "python3-pip-whl:all=24.0+dfsg-1ubuntu1.3 installed",
+      "python3-pkg-resources:all=68.1.2-2ubuntu1.2 installed",
+      "python3-setuptools:all=68.1.2-2ubuntu1.2 installed",
+      "python3-setuptools-whl:all=68.1.2-2ubuntu1.2 installed",
+      "python3-venv:amd64=3.12.3-0ubuntu2.1 installed",
+      "python3-wheel:all=0.42.0-2 installed",
+      "python3.12:amd64=3.12.3-1ubuntu0.13 installed",
+      "python3.12-minimal:amd64=3.12.3-1ubuntu0.13 installed",
+      "python3.12-venv:amd64=3.12.3-1ubuntu0.13 installed",
+      "readline-common:all=8.2-4build1 installed",
+      "rpcsvc-proto:amd64=1.4.2-0ubuntu7 installed",
+      "sed:amd64=4.9-2ubuntu0.24.04.1 installed",
+      "sensible-utils:all=0.0.22 installed",
+      "sudo:amd64=1.9.15p5-3ubuntu5.24.04.2 installed",
+      "sysvinit-utils:amd64=3.08-6ubuntu3 installed",
+      "tar:amd64=1.35+dfsg-3build1 installed",
+      "tzdata:all=2026a-0ubuntu0.24.04.1 installed",
+      "ubuntu-keyring:all=2023.11.28.1 installed",
+      "unminimize:amd64=0.2.1 installed",
+      "unzip:amd64=6.0-28ubuntu4.1 installed",
+      "util-linux:amd64=2.39.3-9ubuntu6.5 installed",
+      "wget:amd64=1.21.4-1ubuntu4.1 installed",
+      "xz-utils:amd64=5.6.1+really5.4.5-1ubuntu0.3 installed",
+      "zlib1g:amd64=1:1.3.dfsg-3.1ubuntu2.1 installed"
+    ],
+    "history_oldest_first": [
+      "/bin/sh -c #(nop)  ARG RELEASE",
+      "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
+      "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04",
+      "/bin/sh -c #(nop) ADD file:46ac5b8ee4c64ad9ebe840abd5619f571a617ac19483764d47d0eeba7907934f in / ",
+      "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]",
+      "/bin/sh -c #(nop)  ARG UBUNTU_VERSION",
+      "/bin/sh -c #(nop)  ARG APT_MIRROR=mirrors.aliyun.com",
+      "/bin/sh -c #(nop)  ARG PIP_INDEX=https://mirrors.aliyun.com/pypi/simple/",
+      "/bin/sh -c #(nop)  ARG PIP_TRUSTED_HOST=mirrors.aliyun.com",
+      "/bin/sh -c #(nop)  ARG NPM_REGISTRY=https://registry.npmmirror.com",
+      "/bin/sh -c #(nop)  ARG NODE_MIRROR=https://npmmirror.com/mirrors/node",
+      "/bin/sh -c #(nop)  ARG NODE_VERSION=20.18.1",
+      "/bin/sh -c #(nop)  ARG MINICONDA_URL=https://mirrors.aliyun.com/anaconda/miniconda/Miniconda3-latest-Linux-x86_64.sh",
+      "/bin/sh -c #(nop)  ARG CONDA_PKGS_MAIN=https://mirrors.aliyun.com/anaconda/pkgs/main",
+      "/bin/sh -c #(nop)  ARG CONDA_PKGS_R=https://mirrors.aliyun.com/anaconda/pkgs/r",
+      "/bin/sh -c #(nop)  ARG CONDA_PKGS_MSYS2=https://mirrors.aliyun.com/anaconda/pkgs/msys2",
+      "/bin/sh -c #(nop)  ARG CONDA_CLOUD=https://mirrors.aliyun.com/anaconda/cloud",
+      "/bin/sh -c #(nop)  ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8 PIP_NO_CACHE_DIR=1 NPM_CONFIG_REGISTRY=https://registry.npmjs.org",
+      "|12 APT_MIRROR=archive.ubuntu.com CONDA_CLOUD=https://conda.anaconda.org CONDA_PKGS_MAIN=https://repo.anaconda.com/pkgs/main CONDA_PKGS_MSYS2=https://repo.anaconda.com/pkgs/msys2 CONDA_PKGS_R=https://repo.anaconda.com/pkgs/r MINICONDA_URL=https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh NODE_MIRROR=https://nodejs.org/dist NODE_VERSION=20.18.1 NPM_REGISTRY=https://registry.npmjs.org PIP_INDEX=https://pypi.org/simple/ PIP_TRUSTED_HOST=pypi.org files.pythonhosted.org UBUNTU_VERSION=24.04 /bin/sh -c set -eux;     if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then       sed -i         \"s|http://archive.ubuntu.com/ubuntu|http://${APT_MIRROR}/ubuntu|g;          s|http://security.ubuntu.com/ubuntu|http://${APT_MIRROR}/ubuntu|g\"         /etc/apt/sources.list.d/ubuntu.sources;     elif [ -f /etc/apt/sources.list ]; then       sed -i         \"s|http://archive.ubuntu.com|http://${APT_MIRROR}|g;          s|http://security.ubuntu.com|http://${APT_MIRROR}|g\"         /etc/apt/sources.list;     fi;     apt-get update;     apt-get install -y --no-install-recommends       build-essential pkg-config git curl wget ca-certificates unzip xz-utils       python3 python3-pip python3-venv;     rm -rf /var/lib/apt/lists/*",
+      "|12 APT_MIRROR=archive.ubuntu.com CONDA_CLOUD=https://conda.anaconda.org CONDA_PKGS_MAIN=https://repo.anaconda.com/pkgs/main CONDA_PKGS_MSYS2=https://repo.anaconda.com/pkgs/msys2 CONDA_PKGS_R=https://repo.anaconda.com/pkgs/r MINICONDA_URL=https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh NODE_MIRROR=https://nodejs.org/dist NODE_VERSION=20.18.1 NPM_REGISTRY=https://registry.npmjs.org PIP_INDEX=https://pypi.org/simple/ PIP_TRUSTED_HOST=pypi.org files.pythonhosted.org UBUNTU_VERSION=24.04 /bin/sh -c set -eux;     printf '%s\\n'       '[global]'       \"index-url = ${PIP_INDEX}\"       \"trusted-host = ${PIP_TRUSTED_HOST}\"       > /etc/pip.conf",
+      "|12 APT_MIRROR=archive.ubuntu.com CONDA_CLOUD=https://conda.anaconda.org CONDA_PKGS_MAIN=https://repo.anaconda.com/pkgs/main CONDA_PKGS_MSYS2=https://repo.anaconda.com/pkgs/msys2 CONDA_PKGS_R=https://repo.anaconda.com/pkgs/r MINICONDA_URL=https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh NODE_MIRROR=https://nodejs.org/dist NODE_VERSION=20.18.1 NPM_REGISTRY=https://registry.npmjs.org PIP_INDEX=https://pypi.org/simple/ PIP_TRUSTED_HOST=pypi.org files.pythonhosted.org UBUNTU_VERSION=24.04 /bin/sh -c set -eux;     if [ \"${UBUNTU_VERSION}\" = \"24.04\" ]; then       python3 -m pip install --no-cache-dir --break-system-packages         -i \"${PIP_INDEX}\" pytest;     else       python3 -m pip install --no-cache-dir -i \"${PIP_INDEX}\" pytest;     fi",
+      "|12 APT_MIRROR=archive.ubuntu.com CONDA_CLOUD=https://conda.anaconda.org CONDA_PKGS_MAIN=https://repo.anaconda.com/pkgs/main CONDA_PKGS_MSYS2=https://repo.anaconda.com/pkgs/msys2 CONDA_PKGS_R=https://repo.anaconda.com/pkgs/r MINICONDA_URL=https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh NODE_MIRROR=https://nodejs.org/dist NODE_VERSION=20.18.1 NPM_REGISTRY=https://registry.npmjs.org PIP_INDEX=https://pypi.org/simple/ PIP_TRUSTED_HOST=pypi.org files.pythonhosted.org UBUNTU_VERSION=24.04 /bin/sh -c set -eux;     curl -fsSL \"${NODE_MIRROR}/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz\"       | tar -xJ -C /usr/local --strip-components=1;     npm install -g vitest@3 typescript@5 @types/node@20",
+      "|12 APT_MIRROR=archive.ubuntu.com CONDA_CLOUD=https://conda.anaconda.org CONDA_PKGS_MAIN=https://repo.anaconda.com/pkgs/main CONDA_PKGS_MSYS2=https://repo.anaconda.com/pkgs/msys2 CONDA_PKGS_R=https://repo.anaconda.com/pkgs/r MINICONDA_URL=https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh NODE_MIRROR=https://nodejs.org/dist NODE_VERSION=20.18.1 NPM_REGISTRY=https://registry.npmjs.org PIP_INDEX=https://pypi.org/simple/ PIP_TRUSTED_HOST=pypi.org files.pythonhosted.org UBUNTU_VERSION=24.04 /bin/sh -c set -eux;     curl -fsSL \"${MINICONDA_URL}\" -o /tmp/miniconda.sh;     bash /tmp/miniconda.sh -b -p /opt/conda;     rm -f /tmp/miniconda.sh;     printf '%s\\n'       'channels:'       '  - defaults'       'show_channel_urls: true'       'default_channels:'       '  - '\"${CONDA_PKGS_MAIN}\"       '  - '\"${CONDA_PKGS_R}\"       '  - '\"${CONDA_PKGS_MSYS2}\"       'custom_channels:'       '  conda-forge: '\"${CONDA_CLOUD}\"       '  bioconda: '\"${CONDA_CLOUD}\"       | tee /opt/conda/.condarc /root/.condarc > /dev/null;     for ch in \"${CONDA_PKGS_MAIN}\" \"${CONDA_PKGS_R}\" \"${CONDA_PKGS_MSYS2}\"; do       /opt/conda/bin/conda tos accept --override-channels --channel \"$ch\";     done;     /opt/conda/bin/conda install -y pytest;     /opt/conda/bin/conda clean -afy;     ln -sf /opt/conda/etc/profile.d/conda.sh /etc/profile.d/conda.sh",
+      "/bin/sh -c #(nop)  ENV PATH=/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "|12 APT_MIRROR=archive.ubuntu.com CONDA_CLOUD=https://conda.anaconda.org CONDA_PKGS_MAIN=https://repo.anaconda.com/pkgs/main CONDA_PKGS_MSYS2=https://repo.anaconda.com/pkgs/msys2 CONDA_PKGS_R=https://repo.anaconda.com/pkgs/r MINICONDA_URL=https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh NODE_MIRROR=https://nodejs.org/dist NODE_VERSION=20.18.1 NPM_REGISTRY=https://registry.npmjs.org PIP_INDEX=https://pypi.org/simple/ PIP_TRUSTED_HOST=pypi.org files.pythonhosted.org UBUNTU_VERSION=24.04 /bin/sh -c python3 --version     && pytest --version     && conda --version     && node --version     && npm --version     && vitest --version     && tsc --version",
+      "bash -lc apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo && command -v sudo"
+    ],
+    "node": "v20.18.1",
+    "python_distributions": [
+      [
+        "PyJWT",
+        "2.12.1"
+      ],
+      [
+        "PySocks",
+        "1.7.1"
+      ],
+      [
+        "Pygments",
+        "2.20.0"
+      ],
+      [
+        "SecretStorage",
+        "3.5.0"
+      ],
+      [
+        "anaconda-anon-usage",
+        "0.7.6"
+      ],
+      [
+        "anaconda-auth",
+        "0.14.2"
+      ],
+      [
+        "anaconda-cli-base",
+        "0.8.2"
+      ],
+      [
+        "annotated-types",
+        "0.6.0"
+      ],
+      [
+        "anyio",
+        "4.12.1"
+      ],
+      [
+        "archspec",
+        "0.2.5"
+      ],
+      [
+        "boltons",
+        "25.0.0"
+      ],
+      [
+        "brotlicffi",
+        "1.2.0.0"
+      ],
+      [
+        "certifi",
+        "2026.5.20"
+      ],
+      [
+        "cffi",
+        "1.17.1"
+      ],
+      [
+        "charset-normalizer",
+        "3.4.4"
+      ],
+      [
+        "click",
+        "8.2.1"
+      ],
+      [
+        "conda",
+        "26.3.2"
+      ],
+      [
+        "conda-anaconda-telemetry",
+        "0.3.0"
+      ],
+      [
+        "conda-anaconda-tos",
+        "0.2.2"
+      ],
+      [
+        "conda-content-trust",
+        "0.3.1"
+      ],
+      [
+        "conda-libmamba-solver",
+        "26.4.0"
+      ],
+      [
+        "conda-package-handling",
+        "2.4.0"
+      ],
+      [
+        "conda_package_streaming",
+        "0.12.0"
+      ],
+      [
+        "cryptography",
+        "45.0.7"
+      ],
+      [
+        "distro",
+        "1.9.0"
+      ],
+      [
+        "frozendict",
+        "2.4.6"
+      ],
+      [
+        "h11",
+        "0.16.0"
+      ],
+      [
+        "httpcore",
+        "1.0.9"
+      ],
+      [
+        "httpx",
+        "0.28.1"
+      ],
+      [
+        "idna",
+        "3.11"
+      ],
+      [
+        "iniconfig",
+        "2.3.0"
+      ],
+      [
+        "jaraco.classes",
+        "3.4.0"
+      ],
+      [
+        "jaraco.context",
+        "6.1.0"
+      ],
+      [
+        "jaraco.functools",
+        "4.4.0"
+      ],
+      [
+        "jeepney",
+        "0.7.1"
+      ],
+      [
+        "jsonpatch",
+        "1.33"
+      ],
+      [
+        "jsonpointer",
+        "3.1.1"
+      ],
+      [
+        "keyring",
+        "25.7.0"
+      ],
+      [
+        "libmambapy",
+        "2.3.2"
+      ],
+      [
+        "markdown-it-py",
+        "4.0.0"
+      ],
+      [
+        "mdurl",
+        "0.1.2"
+      ],
+      [
+        "menuinst",
+        "2.4.2"
+      ],
+      [
+        "more-itertools",
+        "11.0.2"
+      ],
+      [
+        "msgpack",
+        "1.1.1"
+      ],
+      [
+        "packaging",
+        "26.0"
+      ],
+      [
+        "pip",
+        "26.0.1"
+      ],
+      [
+        "pkce",
+        "1.0.3"
+      ],
+      [
+        "platformdirs",
+        "4.9.4"
+      ],
+      [
+        "pluggy",
+        "1.6.0"
+      ],
+      [
+        "pycosat",
+        "0.6.6"
+      ],
+      [
+        "pycparser",
+        "3.0"
+      ],
+      [
+        "pydantic",
+        "2.13.2"
+      ],
+      [
+        "pydantic-settings",
+        "2.12.0"
+      ],
+      [
+        "pydantic_core",
+        "2.46.2"
+      ],
+      [
+        "pytest",
+        "9.0.3"
+      ],
+      [
+        "python-dotenv",
+        "1.2.1"
+      ],
+      [
+        "readchar",
+        "4.2.1"
+      ],
+      [
+        "requests",
+        "2.33.1"
+      ],
+      [
+        "rich",
+        "14.2.0"
+      ],
+      [
+        "ruamel.yaml",
+        "0.18.16"
+      ],
+      [
+        "ruamel.yaml.clib",
+        "0.2.14"
+      ],
+      [
+        "semver",
+        "3.0.4"
+      ],
+      [
+        "setuptools",
+        "82.0.1"
+      ],
+      [
+        "shellingham",
+        "1.5.4"
+      ],
+      [
+        "tomli",
+        "2.4.0"
+      ],
+      [
+        "tomlkit",
+        "0.13.3"
+      ],
+      [
+        "tqdm",
+        "4.67.3"
+      ],
+      [
+        "truststore",
+        "0.10.1"
+      ],
+      [
+        "typer",
+        "0.20.0"
+      ],
+      [
+        "typer-slim",
+        "0.20.0"
+      ],
+      [
+        "typing-inspection",
+        "0.4.2"
+      ],
+      [
+        "typing_extensions",
+        "4.15.0"
+      ],
+      [
+        "urllib3",
+        "2.6.3"
+      ],
+      [
+        "wheel",
+        "0.46.3"
+      ],
+      [
+        "zstandard",
+        "0.25.0"
+      ]
+    ],
+    "runtime": {
+      "Cmd": [
+        "bash",
+        "-lc",
+        "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo && command -v sudo"
+      ],
+      "Env": [
+        "PATH=/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "DEBIAN_FRONTEND=noninteractive",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "PIP_NO_CACHE_DIR=1",
+        "NPM_CONFIG_REGISTRY=https://registry.npmjs.org"
+      ]
+    }
+  }
+}

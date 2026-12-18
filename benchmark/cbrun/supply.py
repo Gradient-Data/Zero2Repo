@@ -247,7 +247,10 @@ def _digest(*parts: str) -> str:
 def base_inputs_digest() -> str:
     from .recipe_image import BASE_IMAGE_DOCKERFILE_DIR
 
-    return _digest((BASE_IMAGE_DOCKERFILE_DIR / "Dockerfile").read_text(encoding="utf-8"))
+    return _digest(*(
+        (BASE_IMAGE_DOCKERFILE_DIR / name).read_text(encoding="utf-8")
+        for name in ("Dockerfile", "reference-images.json", "verify.py")
+    ))
 
 
 def case_inputs_digest(case_dir: Path) -> str:
@@ -613,7 +616,10 @@ def record_base(run: SupplyRun) -> Path:
     tag = str(base.get("image") or "")
     if not public or not tag:
         raise SupplyError("supply manifest base needs 'from' and 'image'")
-    from_image = _pinned_public_image(public)
+    from .recipe_image import pinned_base_source
+
+    from_image = pinned_base_source(public)
+    subprocess.run(["docker", "pull", from_image], check=True)
     scratch = f"{tag}-supply-record"
     declared = base_files(run.manifest)
     session = run.hub.session(
@@ -623,6 +629,7 @@ def record_base(run: SupplyRun) -> Path:
         proc = subprocess.run(
             [
                 "docker", "build", *session.build_args(),
+                "--secret", f"id=bootstrap_ca,src={session.hub.ca.bundle}",
                 "--build-arg", f"FROM_IMAGE={from_image}",
                 "-t", scratch, str(BASE_IMAGE_DOCKERFILE_DIR),
             ]
