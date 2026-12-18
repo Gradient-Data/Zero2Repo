@@ -99,7 +99,7 @@ def test_f14_t19(tmp_path):
         grammar = project / 'grammar.js'
         grammar.write_text("module.exports = grammar({name:'probe', rules:{document: $ => 'ok'}});\n")
         result = run_command(CLI, ['generate', '--abi', version, '--output', str(project / 'src'), str(grammar)], product_dir=ROOT, env=os.environ, timeout=120)
-        assert result.returncode != 0 and result.stderr
+        assert result.returncode > 0 and result.stderr
 
 
 def test_f14_t04(tmp_path):
@@ -210,7 +210,7 @@ def test_f14_t18(tmp_path):
     runtime.ts_parser_delete(parser)
     result = generate_input(tmp_path / 'invalid-eof', 'grammar.js',
                             "module.exports = grammar({name:'probe',rules:{document: $ => token(seq('end', eof()))}})")
-    assert result.returncode != 0 and result.stderr
+    assert result.returncode > 0 and result.stderr
 
 
 def generate_input(project, filename, content, *options):
@@ -250,10 +250,10 @@ def test_f14_t02(tmp_path):
     assert json.loads(good.stderr)['error'] is None
     for name, filename, content in [('evaluation', 'grammar.js', 'throw new Error("failed")'), ('json', 'grammar.json', '{')]:
         result = generate_input(tmp_path / name, filename, content)
-        assert result.returncode != 0
+        assert result.returncode > 0
         assert result.stderr
     result = run_command(CLI, ['generate', '--json-summary', str(tmp_path / 'missing.json')], product_dir=ROOT, env=os.environ, timeout=120)
-    assert result.returncode != 0
+    assert result.returncode > 0
     assert json.loads(result.stderr)['error'] is not None
 
 
@@ -261,7 +261,7 @@ def test_f14_t05(tmp_path):
     for index, pattern in enumerate((r'(?=a)a', r'(?!a)b', r'(?<=a)b', r'(?<!a)b', r'(a)\1', r'^a', r'a$')):
         content = "module.exports = grammar({name:'probe',rules:{document: $ => token(new RustRegex(" + json.dumps(pattern) + "))}})"
         result = generate_input(tmp_path / str(index), 'grammar.js', content)
-        assert result.returncode != 0, pattern
+        assert result.returncode > 0, pattern
         assert json.loads(result.stderr)['error'] is not None
 
 
@@ -274,7 +274,7 @@ def test_f14_t13(tmp_path):
     ]
     for name, rules, declarations in cases:
         result = generate_input(tmp_path / name, 'grammar.js', "module.exports = grammar({name:'probe'," + declarations + 'rules:{' + rules + '}})')
-        assert result.returncode != 0, name
+        assert result.returncode > 0, name
         if name == 'undefined':
             assert result.stderr
         else:
@@ -299,7 +299,7 @@ def test_f14_t14(tmp_path):
     assert parse(runtime, parser, '') == (False, parse_sexpression('(document (ending))'))
     runtime.ts_parser_delete(parser)
     result = generate_input(tmp_path / 'invalid', 'grammar.js', "module.exports = grammar({name:'probe',rules:{document: $ => $.empty, empty: $ => optional('x')}})")
-    assert result.returncode != 0
+    assert result.returncode > 0
     assert json.loads(result.stderr)['error'] is not None
 
 
@@ -310,7 +310,7 @@ def test_f14_t20(tmp_path):
     assert good.returncode == 0, good.stderr
     for name, item in [('undefined', '$.missing')]:
         result = generate_input(tmp_path / name, 'grammar.js', "module.exports = grammar({name:'probe'," + declaration.replace('ITEM', item) + 'rules:{' + rules + '}})')
-        assert result.returncode != 0, name
+        assert result.returncode > 0, name
         if name == 'undefined':
             assert result.stderr
         else:

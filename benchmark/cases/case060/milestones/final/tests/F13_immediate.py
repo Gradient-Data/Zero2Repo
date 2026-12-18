@@ -27,7 +27,7 @@ def test_f13_t04(f13_client):
     with rust_project(product_dir=Path('/app'), product_name='velnora', cargo=Path('/usr/local/bin/cargo'), sources=sources) as project:
         for name in cases:
             result = project.check(args=('--bin', name))
-            assert result.process.returncode != 0
+            assert result.process.returncode > 0
             assert result.errors_in_source(project.root / f'src/bin/{name}.rs', source_root=project.root)
 
 

@@ -32,7 +32,7 @@ fn main() {
     project.run(built.executable("immutable")).require_success()
     path.write_text(source + "    value.set_field(&mut db).to(4);\n}\n")
     result = project.check(args=("--bin", "immutable"))
-    assert result.process.returncode != 0
+    assert result.process.returncode > 0
     assert result.errors_in_source(path, source_root=project.root), result.process.stderr
 
 

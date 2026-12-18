@@ -306,7 +306,7 @@ func (p CompiledProgram) Encode() []byte
 
 The persistent binary envelope has a 10-byte header. Bytes 0 through 3 are ASCII `NUMB`; bytes 4 through 5 are the unsigned 16-bit major version in little-endian order; bytes 6 through 7 are the unsigned 16-bit minor version in little-endian order.
 
-An encoded value consists of the header and a nonempty opaque payload. The header by itself is a version prefix, not a complete encoded value.
+Bytes 8 and 9 are opaque to version readers. An encoded value consists of the header and a nonempty opaque payload. The header by itself is a version prefix, not a complete encoded value.
 
 ## `velqora.Vars`
 
@@ -320,7 +320,7 @@ func (v Vars) Encode() []byte
 
 The persistent binary envelope has a 10-byte header. Bytes 0 through 3 are ASCII `NVAR`; bytes 4 through 5 are the unsigned 16-bit major version in little-endian order; bytes 6 through 7 are the unsigned 16-bit minor version in little-endian order.
 
-An encoded value consists of the header and a nonempty opaque payload. The header by itself is a version prefix, not a complete encoded value.
+Bytes 8 and 9 are opaque to version readers. An encoded value consists of the header and a nonempty opaque payload. The header by itself is a version prefix, not a complete encoded value.
 
 ## `velqora.DecodeCompiledProgram`
 

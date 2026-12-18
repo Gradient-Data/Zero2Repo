@@ -31,9 +31,9 @@ def test_discovery_and_selection(tmp_path):
     _, second_path = spec_file(tmp_path / 'zz_later' / 'another', source,
                                {'balances': [balance], 'testCases': [{'it': 'hidden-mismatch', 'expect.postings': []}]})
     result = run_command(['velqora', 'test', str(tmp_path)])
-    assert result.returncode != 0 and 'hidden-mismatch' in result.stderr, result
+    assert result.returncode > 0 and 'hidden-mismatch' in result.stderr, result
     default = subprocess.run(['velqora', 'test'], cwd=tmp_path, capture_output=True, text=True, timeout=30)
-    assert default.returncode != 0 and 'hidden-mismatch' in default.stderr, default
+    assert default.returncode > 0 and 'hidden-mismatch' in default.stderr, default
     second_path.unlink()
     program.write_text('vars { account $src number $n = meta(@config, "amount") } send [USD $n] (source = $src destination = @bob)')
     merged = {'variables': {'src': 'alice'}, 'balances': [{'account': 'alice', 'asset': 'USD', 'amount': 2}],
@@ -51,9 +51,9 @@ def test_discovery_and_selection(tmp_path):
     for field in ('balances', 'metadata'):
         duplicate = dict(merged, **{field: merged[field] * 2})
         write_json(path, duplicate)
-        assert run_command(['velqora', 'test', str(path)]).returncode != 0
+        assert run_command(['velqora', 'test', str(path)]).returncode > 0
     path.write_text('{')
-    assert run_command(['velqora', 'test', str(path)]).returncode != 0
+    assert run_command(['velqora', 'test', str(path)]).returncode > 0
     program.write_text('vars { number $n } send [USD $n] (source = @alice destination = @bob)')
     write_json(path, {'balances': [balance], 'testCases': [
         {'it': 'selected', 'focus': True, 'variables': {'n': '3'}, 'expect.postings': [posting]},
@@ -61,23 +61,23 @@ def test_discovery_and_selection(tmp_path):
         {'it': 'skipped', 'focus': True, 'skip': True, 'variables': {'n': 'invalid'}, 'expect.postings': []},
     ]})
     result = run_command(['velqora', 'test', str(path)])
-    assert result.returncode != 0
+    assert result.returncode > 0
     summary = re.sub(r'\x1b\[[0-9;]*m', '', result.stdout)
     lines = [line.strip() for line in summary.splitlines() if re.match(r'^\s*Tests\b', line)]
     assert len(lines) == 1, result.stdout
     counts = re.findall(r'(?<![A-Za-z0-9_.])([+-]?[0-9]+) skipped\b', lines[0])
     assert len(counts) == 1 and int(counts[0]) == 2, result.stdout
     write_json(path, {'testCases': []})
-    assert run_command(['velqora', 'test', str(path)]).returncode != 0
+    assert run_command(['velqora', 'test', str(path)]).returncode > 0
     program.write_text(source)
     write_json(path, {'balances': [balance], 'testCases': [{'it': 'companion-control', 'expect.postings': [posting]}]})
     assert run_command(['velqora', 'test', str(path)]).returncode == 0
     program.unlink()
-    assert run_command(['velqora', 'test', str(path)]).returncode != 0
+    assert run_command(['velqora', 'test', str(path)]).returncode > 0
     empty_directory = tmp_path / 'empty'
     empty_directory.mkdir()
-    assert run_command(['velqora', 'test', str(empty_directory)]).returncode != 0
-    assert run_command(['velqora', 'test', str(tmp_path / 'absent')]).returncode != 0
+    assert run_command(['velqora', 'test', str(empty_directory)]).returncode > 0
+    assert run_command(['velqora', 'test', str(tmp_path / 'absent')]).returncode > 0
 
 
 def test_case_local_duplicate_inputs(tmp_path):
@@ -114,7 +114,7 @@ def test_case_local_duplicate_inputs(tmp_path):
         # mismatch cannot masquerade as input validation.
         duplicate['amount' if field == 'balances' else 'value'] = 9 if field == 'balances' else '5'
         write_json(path, {**shared, 'testCases': [{**case, field: [*case[field], duplicate]}]})
-        assert run_command(['velqora', 'test', str(path)]).returncode != 0, field
+        assert run_command(['velqora', 'test', str(path)]).returncode > 0, field
 
 
 def starter_inputs(spec):
@@ -189,11 +189,11 @@ def test_create_starter(tmp_path):
             else:
                 assert generated_posts == [posting]
     program.write_text('vars { number $n = meta(@alice, "missing") } set_tx_meta("n", $n)')
-    assert run_command(['velqora', 'test-init', str(program)]).returncode != 0
+    assert run_command(['velqora', 'test-init', str(program)]).returncode > 0
     program.write_text('send [USD -1] (source = @alice destination = @bob)')
-    assert run_command(['velqora', 'test-init', str(program)]).returncode != 0
+    assert run_command(['velqora', 'test-init', str(program)]).returncode > 0
     program.write_text('send [')
-    assert run_command(['velqora', 'test-init', str(program)]).returncode != 0
+    assert run_command(['velqora', 'test-init', str(program)]).returncode > 0
 
 
 def test_migration(tmp_path):
@@ -235,7 +235,7 @@ def test_migration(tmp_path):
                   'expect.txMetadata': [{'key': 'note', 'value': 'kept'}]}]}
     write_json(path, legacy)
     result = run_command(['velqora', 'test', '--migrate', str(path)])
-    assert result.returncode != 0
+    assert result.returncode > 0
     migrated = json.loads(path.read_text())
     row_key = lambda row: json.dumps(row, sort_keys=True)
     assert sorted(migrated['balances'], key=row_key) == sorted([
@@ -261,13 +261,13 @@ def test_migration(tmp_path):
     path.chmod(0o444)
     path.parent.chmod(0o555)
     try:
-        assert run_command(['velqora', 'test', '--migrate', str(path)]).returncode != 0
+        assert run_command(['velqora', 'test', '--migrate', str(path)]).returncode > 0
         assert json.loads(path.read_text()) == unwritable
     finally:
         path.parent.chmod(0o700)
         path.chmod(0o644)
     path.write_text('{')
-    assert run_command(['velqora', 'test', '--migrate', str(path)]).returncode != 0
+    assert run_command(['velqora', 'test', '--migrate', str(path)]).returncode > 0
 
 
 def test_expectations(tmp_path):
@@ -286,7 +286,7 @@ def test_expectations(tmp_path):
     assert result.returncode == 0, result.stderr
     write_json(path, {'balances': balances, 'testCases': [{'it': 'empty', 'expect.postings': []}]})
     result = run_command(['velqora', 'test', str(path)])
-    assert result.returncode != 0
+    assert result.returncode > 0
     assert 'empty' in result.stderr
     program = tmp_path / 'main.num'
     program.write_text('send [USD 2] (source = @alice destination = @bob) send [USD 1] (source = @alice destination = @bob) set_tx_meta("a", "1") set_tx_meta("b", "2") set_account_meta(@bob, "x", "3") set_account_meta(@alice, "y", "4")')
@@ -330,11 +330,11 @@ def test_expectations(tmp_path):
                          ('expect.metadata', expected['expect.metadata'] * 2)]:
         write_json(path, {'balances': balances, 'testCases': [{**expected, field: wrong}]})
         result = run_command(['velqora', 'test', str(path)])
-        assert result.returncode != 0 and 'complete' in result.stderr, (field, result)
+        assert result.returncode > 0 and 'complete' in result.stderr, (field, result)
     for field in ('expect.postings', 'expect.movements', 'expect.txMetadata', 'expect.metadata', 'expect.endBalances'):
         write_json(path, {'balances': balances, 'testCases': [{**expected, field: []}]})
         result = run_command(['velqora', 'test', str(path)])
-        assert result.returncode != 0 and 'complete' in result.stderr, (field, result)
+        assert result.returncode > 0 and 'complete' in result.stderr, (field, result)
     program.write_text('send [USD 2] (source = scoped(@alice, "sub") \\ "RED" destination = scoped(@bob, "out")) '
                        'send [USD 1] (source = scoped(@alice, "sub") \\ "RED" destination = scoped(@bob, "out")) '
                        'send [USD 2] (source = scoped(@alice, "sub") \\ "BLUE" destination = scoped(@bob, "out")) '
@@ -373,12 +373,12 @@ def test_expectations(tmp_path):
     for field, wrong in [('scope', 'other'), ('color', 'BLUE')]:
         spec['testCases'][0]['expect.endBalances.include'] = [{**destination, field: wrong}]
         write_json(path, spec)
-        assert run_command(['velqora', 'test', str(path)]).returncode != 0
+        assert run_command(['velqora', 'test', str(path)]).returncode > 0
     spec['testCases'][0]['expect.endBalances.include'] = [destination]
     for field, wrong in [('source', 'absent'), ('destination', 'absent'), ('asset', 'GBP'), ('sourceScope', 'absent'), ('destinationScope', 'absent'), ('color', 'GREEN')]:
         spec['testCases'][0]['expect.movements'] = [{**movements[0], field: wrong}, *movements[1:]]
         write_json(path, spec)
-        assert run_command(['velqora', 'test', str(path)]).returncode != 0, field
+        assert run_command(['velqora', 'test', str(path)]).returncode > 0, field
 
 
 def test_expected_failures(tmp_path):
@@ -396,7 +396,7 @@ def test_expected_failures(tmp_path):
     assert result.returncode == 0, result.stderr
     write_json(path, {'testCases': [{'it': 'wrong', 'variables': {'amount': '3'}, 'expect.error.negativeAmount': True}]})
     result = run_command(['velqora', 'test', str(path)])
-    assert result.returncode != 0 and 'wrong' in result.stderr
+    assert result.returncode > 0 and 'wrong' in result.stderr
     for name, case in (
         ('unexpected-success', {'variables': {'amount': '0'}, 'expect.error.missingFunds': True}),
         ('unexpected-failure', {'variables': {'amount': '3'}}),
@@ -404,4 +404,4 @@ def test_expected_failures(tmp_path):
     ):
         write_json(path, {'testCases': [{'it': name, **case}]})
         result = run_command(['velqora', 'test', str(path)])
-        assert result.returncode != 0
+        assert result.returncode > 0

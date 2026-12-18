@@ -116,7 +116,7 @@ def test_f03_t02(tmp_path):
     assert_tree(parse(tmp_path, env, cfg, source, '--lib-path', str(library), '--lang-name', 'alpha', '--scope', 'source.beta'), 'alpha')
     assert_query(tmp_path, env, cfg, source, 'alpha', '--lib-path', str(library), '--lang-name', 'alpha', '--scope', 'source.beta')
     failure = parse(tmp_path, env, cfg, source, '--scope', 'source.missing')
-    assert failure.returncode != 0 and failure.stderr
+    assert failure.returncode > 0 and failure.stderr
 
 
 def test_f03_t03(tmp_path):
@@ -163,7 +163,7 @@ def test_f03_t05(tmp_path):
     assert_query(tmp_path, env, cfg, source, 'second')
     source.write_text('other')
     failure = parse(tmp_path, env, cfg, source)
-    assert failure.returncode != 0 and failure.stderr
+    assert failure.returncode > 0 and failure.stderr
 
 
 def test_f03_t06(tmp_path):
@@ -200,7 +200,7 @@ def test_f03_t06(tmp_path):
         if path.name == 'bad.json':
             path.write_text('{ invalid')
         result = invoke(['dump-languages', '--config-path', str(path)], tmp_path, env)
-        assert result.returncode != 0 and result.stderr
+        assert result.returncode > 0 and result.stderr
 
 
 def replace_parser(folder, node):
@@ -275,7 +275,7 @@ def test_f03_t08(tmp_path):
     assert_query(tmp_path, env, cfg, source, 'changed', '--rebuild')
     (repo / 'src/parser.c').write_text('invalid C source\n')
     result = parse(tmp_path, env, cfg, source, '--rebuild')
-    assert result.returncode != 0 and result.stderr
+    assert result.returncode > 0 and result.stderr
     query = tmp_path / 'selection-query.scm'
     result = invoke(['query', '--config-path', str(cfg), '--rebuild', str(query), str(source)], tmp_path, env)
-    assert result.returncode != 0 and result.stderr
+    assert result.returncode > 0 and result.stderr

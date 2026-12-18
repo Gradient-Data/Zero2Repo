@@ -169,10 +169,10 @@ def test_f10_t05(cli_query, predicate_consumers):
                       '#any-of?', '#any-of? "alpha"', '#any-of? @word @word',
                       '#not-any-of? @word @word']:
         result = cli_query('alpha', '(' + condition + ')')
-        assert result.returncode != 0
+        assert result.returncode > 0
         assert result.stderr
     result = cli_query('alpha', '(#match? @word "[")')
-    assert result.returncode != 0 and result.stderr
+    assert result.returncode > 0 and result.stderr
     predicate_consumers('invalid')
 
 

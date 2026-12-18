@@ -73,10 +73,12 @@ def test_f07_t03():
     with Server() as server, server.client() as c:
         assert c.execute('SADD', 'src', b'x', b'y') == 2
         assert c.execute('SADD', 'dst', b'y', b'z') == 2
-        assert c.execute('SMOVE', 'src', 'dst', b'x') == 1
+        moved = c.execute('SMOVE', 'src', 'dst', b'x')
+        assert type(moved) is int and moved == 1, moved
         assert set_members(c.execute('SMEMBERS', 'src')) == {b'y'}
         assert set_members(c.execute('SMEMBERS', 'dst')) == {b'x', b'y', b'z'}
-        assert c.execute('SMOVE', 'src', 'dst', b'absent') == 0
+        moved = c.execute('SMOVE', 'src', 'dst', b'absent')
+        assert type(moved) is int and moved == 0, moved
         assert set_members(c.execute('SMEMBERS', 'src')) == {b'y'}
         assert set_members(c.execute('SMEMBERS', 'dst')) == {b'x', b'y', b'z'}
         assert c.execute('SET', 'bad', b'keep') == b'OK'
@@ -85,7 +87,9 @@ def test_f07_t03():
         assert c.execute('GET', 'bad') == b'keep'
         assert set_members(c.execute('SMEMBERS', 'src')) == {b'y'}
         assert set_members(c.execute('SMEMBERS', 'dst')) == {b'x', b'y', b'z'}
-        assert isinstance(c.execute('SMOVE', 'src', 'dst', b'y'), int)
+        moved = c.execute('SMOVE', 'src', 'dst', b'y')
+        assert type(moved) is int and moved in (0, 1), moved
+        assert set_members(c.execute('SMEMBERS', 'dst')) == {b'x', b'y', b'z'}
         assert c.execute('SMEMBERS', 'src') == []
         with contextlib.ExitStack() as stack:
             clients = [stack.enter_context(server.client()) for _ in range(4)]
@@ -101,7 +105,10 @@ def test_f07_t03():
                 def invoke(client, command):
                     gate.wait(timeout=3)
                     result = client.execute(*command)
-                    return set_members(result) if command[0] == 'SMEMBERS' else result
+                    if command[0] == 'SMEMBERS':
+                        return set_members(result)
+                    assert type(result) is int and result in (0, 1), result
+                    return result
 
                 history = run_concurrently([Invocation(str(j), cmd,
                     lambda client=client, cmd=cmd: invoke(client, cmd))

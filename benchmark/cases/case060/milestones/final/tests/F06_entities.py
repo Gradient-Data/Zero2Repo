@@ -45,7 +45,7 @@ fn main() {
     project.run(built.executable("mutation")).require_success()
     path.write_text(source + "    entity.set_value(&mut db).to(4);\n}\n")
     checked = project.check(args=("--bin", "mutation"))
-    assert checked.process.returncode != 0
+    assert checked.process.returncode > 0
     assert checked.errors_in_source(path, source_root=project.root), checked.process.stderr
 
 

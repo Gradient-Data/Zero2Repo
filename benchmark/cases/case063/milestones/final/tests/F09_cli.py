@@ -53,5 +53,5 @@ def test_f09_t15(tmp_path):
     assert lines[2:] == ['beta`']
     query.write_text('(unknown) @word\n')
     failure = invoke(['query', '--config-path', str(cfg), str(query), str(source)], repo, env)
-    assert failure.returncode != 0
+    assert failure.returncode > 0
     assert failure.stderr

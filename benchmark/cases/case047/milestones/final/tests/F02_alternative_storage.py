@@ -91,7 +91,7 @@ def test_filesystem_free_build_compiles_and_runs_transactions(tmp_path):
         # trusting the dependency's selected Cargo features.
         (project / "src/lib.rs").write_text("extern crate std;\npub fn probe() {}\n")
         probe = f02_build(project, cargo, args=("--target", target, "--lib"), env={"RUSTFLAGS": flags})
-        assert probe.process.returncode != 0, probe.process
+        assert probe.process.returncode > 0, probe.process
     with f02_storage_caller(no_std=True) as caller:
         f02_assert_views(f01_call(caller, "transactions", tmp_path), [
             {"tables": [], "rows": []},
@@ -109,7 +109,7 @@ def test_filesystem_free_rejects_unwinding_and_file_entries(tmp_path):
         original = manifest.read_text()
         manifest.write_text(original.replace('panic = "abort"', 'panic = "unwind"'))
         rejected = f02_build(project, cargo)
-        assert rejected.process.returncode != 0, rejected.process
+        assert rejected.process.returncode > 0, rejected.process
         manifest.write_text(original)
         for extra in (
             'pub fn file() { let _ = velnora::Database::create("unused"); }',
@@ -122,7 +122,7 @@ def test_filesystem_free_rejects_unwinding_and_file_entries(tmp_path):
             # std is available to the host caller, but not enabled in the product.
             (project / "src/lib.rs").write_text(FREESTANDING_CALLER + '\nextern crate std;\n' + extra)
             rejected = f02_build(project, cargo)
-            assert rejected.process.returncode != 0, rejected.process
+            assert rejected.process.returncode > 0, rejected.process
         (project / "src/lib.rs").write_text(FREESTANDING_CALLER)
         restored = f02_build(project, cargo)
         assert restored.process.returncode == 0, restored.process
@@ -158,7 +158,7 @@ def test_filesystem_free_rejects_unwinding_and_file_entries(tmp_path):
             (project / "src/lib.rs").write_text(FREESTANDING_CALLER + external_types +
                 '\nfn stored<T: velnora::Value>() {}\npub fn integration() { stored::<' + ty + '>(); }')
             rejected = f02_build(project, cargo, args=("--target", target, "--lib"), env=env)
-            assert rejected.process.returncode != 0, rejected.process
+            assert rejected.process.returncode > 0, rejected.process
         manifest.write_text(original)
         (project / "src/lib.rs").write_text(FREESTANDING_CALLER + external_types)
         restored = f02_build(project, cargo, args=("--target", target, "--lib"), env=env)

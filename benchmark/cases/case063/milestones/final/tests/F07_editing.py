@@ -196,7 +196,7 @@ def test_f07_t07(tmp_path):
         assert len(versions[-1]) == end
     for malformed in ('bad', '0 x y'):
         invalid = invoke([*base, '--edits', malformed, '--', str(source)], repo, env)
-        assert invalid.returncode != 0 and invalid.stderr, malformed
+        assert invalid.returncode > 0 and invalid.stderr, malformed
 
 
 def test_f07_t03(tmp_path):

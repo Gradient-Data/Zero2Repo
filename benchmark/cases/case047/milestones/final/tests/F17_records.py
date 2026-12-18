@@ -116,7 +116,7 @@ impl velnora::Value for Bad {
             assert control.process.returncode == 0, (declaration, control.process)
             entry.write_text(good + declaration + '\n' + support)
             result = f02_build(project, cargo)
-            assert result.process.returncode != 0, (declaration, result.process)
+            assert result.process.returncode > 0, (declaration, result.process)
             errors = [m["message"] for m in result.messages if m["reason"] == "compiler-message" and m["message"]["level"] == "error"]
             assert errors and any(any(s["is_primary"] and s["file_name"].endswith("src/main.rs") for s in e["spans"]) for e in errors), (declaration, errors)
         entry.write_text(good)

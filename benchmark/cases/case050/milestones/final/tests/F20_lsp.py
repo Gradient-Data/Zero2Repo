@@ -97,7 +97,7 @@ def test_shared_sessions(tmp_path):
         errors.close()
     missing = "unix;" + str(tmp_path / "missing.sock")
     failed = run_process([candidate_cli(), "lsp", "--remote", missing], cwd=tmp_path, stdin=b"", timeout=15)
-    assert failed.returncode != 0
+    assert failed.returncode > 0
     assert failed.stderr
 
 

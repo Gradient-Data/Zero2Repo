@@ -80,7 +80,7 @@ def test_f04_t07(tmp_path):
     assert parse_sexpression(result.stdout) == expected
     b.write_text('123')
     result = invoke([*base, str(a), str(b)], repo, env)
-    assert result.returncode != 0
+    assert result.returncode > 0
     forest = tree_prefix(result.stdout, 2)
     assert len(forest) == 2 and expected in forest
     erroneous = next(tree for tree in forest if tree != expected)
@@ -89,7 +89,7 @@ def test_f04_t07(tmp_path):
                or any(has_error(child) for child in tree[1:]))
     assert has_error(erroneous)
     missing = invoke([*base, str(tmp_path / 'missing.sample')], repo, env)
-    assert missing.returncode != 0 and missing.stderr
+    assert missing.returncode > 0 and missing.stderr
 
 
 def test_f04_t08(tmp_path):

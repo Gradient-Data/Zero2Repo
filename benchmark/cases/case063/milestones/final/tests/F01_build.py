@@ -93,13 +93,13 @@ def test_f01_t02(tmp_path):
                                product_dir=project, env=os.environ, timeout=120)
         assert compiled.returncode == 0, compiled.stderr.decode(errors='replace')
     linked = build(project, output)
-    assert linked.returncode != 0 and linked.stderr
+    assert linked.returncode > 0 and linked.stderr
     parser.unlink()
     missing = build(project, output)
-    assert missing.returncode != 0 and missing.stderr
+    assert missing.returncode > 0 and missing.stderr
     parser.write_text('this is not valid C\n')
     broken = build(project, output)
-    assert broken.returncode != 0 and broken.stderr
+    assert broken.returncode > 0 and broken.stderr
 
 
 def prepare_wasm(tmp_path):
@@ -156,7 +156,7 @@ def test_f01_t04(tmp_path):
                            (tmp_path / 'missing.so', 'external_tokens'),
                            (invalid_library, 'external_tokens')]:
         rejected = parse_with(path, language)
-        assert rejected.returncode != 0 and rejected.stderr
+        assert rejected.returncode > 0 and rejected.stderr
 
     module = prepare_wasm(tmp_path)
     invalid = tmp_path / 'invalid.wasm'

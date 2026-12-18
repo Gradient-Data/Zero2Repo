@@ -26,6 +26,10 @@ def test_report_delivery_targets_formats_and_failures(tmp_path):
                  ('default', None, (), report_suffixes, export_suffixes),
                  ('no-reports', ('txt', 'json'), ('--reports', ''), (), export_suffixes),
                  ('no-exports', ('txt', 'json'), ('--exports', ''), report_suffixes, ()),
+                 ('multi-select', ('txt',), ('--reports', 'balance', 'register',
+                                               '--formats', 'txt', 'json',
+                                               '--exports', 'identity', 'accounts'),
+                  ('bal', 'reg'), ('identity.txn', 'accounts.toml')),
                  ('register-only', ('txt',), ('--formats', 'json', '--reports', 'register',
                                                   '--exports', 'accounts', 'equity'), ('reg',),
                   ('accounts.toml', 'equity.txn'))]
@@ -33,7 +37,11 @@ def test_report_delivery_targets_formats_and_failures(tmp_path):
         result, output = delivery_run(tmp_path / name, journal, formats=formats, options=options,
                                       balance_view='tree' if name == 'both' else 'flat')
         assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
-        selected_formats = ('json',) if name == 'register-only' else ('txt',) if formats is None else formats
+        selected_formats = ('txt',) if formats is None else formats
+        if '--formats' in options:
+            start = options.index('--formats') + 1
+            end = next((i for i in range(start, len(options)) if options[i].startswith('--')), len(options))
+            selected_formats = options[start:end]
         expected_files = {'report.' + r + '.' + f for r in reports for f in selected_formats}
         expected_files.update('report.' + e for e in exports)
         assert {p.name for p in output.iterdir()} & output_names == expected_files

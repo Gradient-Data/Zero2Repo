@@ -1,10 +1,12 @@
 # Interface Contract
 
-Run `target/release/zelquora` from the product root. Text files and captured output use UTF-8. Successful commands exit `0`. Rejected data, configuration, setup destinations or output writes exit `1` with a diagnostic on stderr. Command-line syntax errors, including incomplete or conflicting argument combinations and unsupported report, export or format arguments, exit `2` with a diagnostic on stderr. Reports without a file destination appear on stdout.
+Run `target/release/zelquora` from the product root. Text files and captured output use UTF-8. Successful commands exit `0`. Rejected data, configuration, setup destinations or output writes exit `1` with a diagnostic on stderr. Command-line syntax errors, including incomplete or conflicting argument combinations and unsupported report, export or format arguments, exit `2` with a diagnostic on stderr. Filter definitions, account expressions and Git revisions are data even when supplied on the command line. Reports without a file destination appear on stdout.
 
 ## `zelquora`
 
-The command accepts `--config <path>`, `--input.file <path>`, `--input.fs.path <path>`, `--input.fs.dir <directory>`, `--input.fs.ext <extension>`, `--input.git.repository <path>`, `--input.git.dir <directory>`, `--input.git.ext <extension>`, `--input.git.ref <reference>`, `--input.git.commit <commit>`, `--output.dir <directory>`, `--output.prefix <prefix>`, `--api-filter-def <JSON>`, `--price.before <timestamp>`, `--pricedb <path>`, `--accounts <expressions...>`, `--invert`, `--reports <selection>`, `--exports <selection>` and `--formats <selection>`.
+Both `kernel.input.git.repo` and `--input.git.repository` accept a Git working tree root or its `.git` directory.
+
+The command accepts `--config <path>`, `--input.file <path>`, `--input.fs.path <path>`, `--input.fs.dir <directory>`, `--input.fs.ext <extension>`, `--input.git.repository <path>`, `--input.git.dir <directory>`, `--input.git.ext <extension>`, `--input.git.ref <reference>`, `--input.git.commit <commit>`, `--output.dir <directory>`, `--output.prefix <prefix>`, `--api-filter-def <JSON>`, `--price.before <timestamp>`, `--pricedb <path>`, `--accounts <expressions...>`, `--invert`, `--reports <selection...>`, `--exports <selection...>` and `--formats <selection...>`.
 
 `new <directory>` creates a setup in the named directory; `init` creates one in the current directory. The setup configuration is `conf/zelquora.toml` and the journal directory is `txns`.
 

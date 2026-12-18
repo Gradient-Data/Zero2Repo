@@ -369,7 +369,7 @@ def f02_check_client(project, source, *, reject, borrow_error=False):
     if not reject:
         result.process.require_success()
         return
-    assert result.process.returncode != 0, "Invalid consumer was accepted"
+    assert result.process.returncode > 0, "Invalid consumer was accepted"
     errors = result.errors_in_source(path, source_root=project.root)
     assert errors, result.process.stdout + result.process.stderr
     if borrow_error:

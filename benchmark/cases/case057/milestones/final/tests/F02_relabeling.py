@@ -265,4 +265,6 @@ def test_f02_t06():
                     wait_for(lambda: server.vector(f'identity_probe{{job="{job}"}}'),
                              lambda rs: len(rs) == 1 and float(rs[0]['value'][1]) > value,
                              timeout=5, description='fresh working control samples')
-                assert all(counts >= 1 for job, counts in failure_counts().items() if job in bad_rules)
+                final_counts = failure_counts()
+                for job in bad_rules:
+                    assert job in final_counts and final_counts[job] >= 1, (job, final_counts)

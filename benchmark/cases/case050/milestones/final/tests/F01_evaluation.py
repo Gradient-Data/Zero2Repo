@@ -1,6 +1,7 @@
 # feature: F01
 import base64
 import json
+from decimal import Decimal
 from fractions import Fraction
 
 import pytest
@@ -103,7 +104,10 @@ def test_numeric_precision(driver):
     ]:
         result = evaluate(driver, source, "number")
         assert "error" not in result, result
-        decoded = Fraction(int(result["mantissa"])) * Fraction(10) ** result["exponent"]
+        # Parse the full integer exactly without changing Python's global digit limit.
+        mantissa = result["mantissa"]
+        assert mantissa.removeprefix("-").isascii() and mantissa.removeprefix("-").isdigit()
+        decoded = Fraction(Decimal(mantissa)) * Fraction(10) ** result["exponent"]
         assert abs(decoded - expected) <= abs(expected) * Fraction(1, 2**255), (source, result)
 
 
@@ -213,5 +217,5 @@ def test_expression_selection(tmp_path):
         assert values == expected
     for expression in ("missing", "a.x", "b.c.d"):
         result = run_process([cli, "export", str(source), "-e", expression])
-        assert result.returncode != 0
+        assert result.returncode > 0
         assert result.stderr

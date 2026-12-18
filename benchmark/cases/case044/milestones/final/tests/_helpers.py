@@ -523,6 +523,10 @@ class RespClient:
         data = self.socket.recv(65536)
         if not data:
             raise EOFError("peer closed before a complete frame")
+        # Pipelined replies can stall on delayed ACKs. Linux resets this
+        # socket option after each burst, so renew it after each read.
+        if self.socket.family in (_socket.AF_INET, _socket.AF_INET6):
+            self.socket.setsockopt(_socket.IPPROTO_TCP, _socket.TCP_QUICKACK, 1)
         self.received.extend(data)
         self._buffer.extend(data)
 

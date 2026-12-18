@@ -136,6 +136,17 @@ def test_git_storage(tmp_path):
     args[-1] = later
     assert report(tmp_path, cfg, *args) == expected_postings(("Assets:Later", "4"), ("Assets:Additional", "6"))
     args[-1] = commit
+    root_cfg = config(tmp_path / "conf/root.toml", '{ storage = "git", git = { repo = "../repo", dir = "ledger", ext = "alt", ref = "first" } }')
+    first_entries = expected_postings(("Assets:Committed", "3"), ("Assets:Additional", "6"))
+    assert report(tmp_path, root_cfg) == first_entries
+    assert report(tmp_path, cfg, args[0], "../repo", *args[2:]) == first_entries
+    # A real commit from an unrelated repository has valid syntax but is unavailable here.
+    other = tmp_path / "other"
+    other.mkdir()
+    git_init("git", other, cwd=tmp_path)
+    write_text(other / "ledger/other.alt", journal_txn(" Assets:Other  1 EUR\n Equity:Opening\n"))
+    foreign = git_commit("git", other, "unrelated", cwd=tmp_path, name="Tester", email="test@example.org")
+    reject(invoke(tmp_path, cfg, *args[:-1], foreign))
     reject(invoke(tmp_path, cfg, *args[:-1], "not-a-commit"))
     reject(invoke(tmp_path, cfg, "--input.git.repository", "missing", "--input.git.dir", "ledger", "--input.git.ext", "alt", "--input.git.ref", "HEAD"))
     path.unlink()

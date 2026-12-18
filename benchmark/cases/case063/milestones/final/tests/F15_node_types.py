@@ -72,7 +72,7 @@ def test_f15_t04(tmp_path):
     assert good.returncode == 0, good.stderr
     assert identities(entry(descriptions(tmp_path / 'good'), '_value')['subtypes']) == {('a', True), ('b', True)}
     bad = generate(tmp_path / 'bad', "document: $ => $._value, _value: $ => choice($._pair, $.c), _pair: $ => seq($.a, $.b), a: $ => 'a', b: $ => 'b', c: $ => 'c',", declaration)
-    assert bad.returncode != 0 and bad.stderr
+    assert bad.returncode > 0 and bad.stderr
 
 
 def test_f15_t05(tmp_path):

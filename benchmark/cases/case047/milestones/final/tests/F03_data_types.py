@@ -41,7 +41,7 @@ fn main() { stored::<REPLACEMENT>(); let _: TableDefinition<u64, REPLACEMENT> = 
             # Only the key/value positions change in the otherwise valid caller.
             entry.write_text(baseline.replace(f'TableDefinition<u64, {ty}>', f'TableDefinition<{ty}, u64>'))
             rejected = f02_build(project, cargo)
-            assert rejected.process.returncode != 0, rejected.process
+            assert rejected.process.returncode > 0, rejected.process
             entry.write_text(baseline)
             restored = f02_build(project, cargo)
             assert restored.process.returncode == 0, restored.process

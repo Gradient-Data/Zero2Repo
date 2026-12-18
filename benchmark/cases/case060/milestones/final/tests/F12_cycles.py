@@ -55,7 +55,7 @@ fn main() { let db = velnora::DatabaseImpl::default(); query(&db); }
                       sources={f"src/bin/{name}.rs": source for name, source in cases.items()}) as project:
         for name in cases:
             result = project.check(args=("--bin", name))
-            assert result.process.returncode != 0
+            assert result.process.returncode > 0
             assert result.errors_in_source(project.root / f"src/bin/{name}.rs", source_root=project.root)
 
 

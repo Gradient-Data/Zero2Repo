@@ -103,7 +103,7 @@ def test_f08_t03(f08_client):
     project.check(args=("--bin", "empty")).process.require_success()
     path.write_text(prefix + 'enum Empty {}\nfn main() {}\n')
     result = project.check(args=("--bin", "empty"))
-    assert result.process.returncode != 0
+    assert result.process.returncode > 0
     assert result.errors_in_source(path, source_root=project.root), result.process.stderr
 
 

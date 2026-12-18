@@ -55,7 +55,7 @@ def test_f16_t01(tmp_path):
     nested.mkdir()
     (nested / 'cases.txt').write_text(case('correct') + case('wrong', expected='(document (other))'))
     result, data = report(repo, env)
-    assert result.returncode != 0
+    assert result.returncode > 0
     assert {x['name']: x['outcome'] for x in cases(data['parse_results'])} == {'correct': 'Passed', 'wrong': 'Failed'}
     failure, = data['parse_failures']
     assert failure['name'] == 'wrong' and not failure['is_cst']
@@ -76,7 +76,7 @@ def test_f16_t01(tmp_path):
         + case('concrete', source='value = 321', expected=cst, attrs=('cst',))
         + case('wrong concrete', source='value = 321', expected=cst.replace('"="', '"+"'), attrs=('cst',)))
     result, data = report(repo, env, '--rebuild')
-    assert result.returncode != 0
+    assert result.returncode > 0
     assert {x['name']: x['outcome'] for x in cases(data['parse_results'])} == {
         'fields': 'Passed', 'wrong field': 'Failed', 'concrete': 'Passed', 'wrong concrete': 'Failed'}
     failures = {x['name']: x for x in data['parse_failures']}
@@ -98,7 +98,7 @@ def test_f16_t03(tmp_path):
     repo, corpus, env = setup_project(tmp_path)
     (corpus / 'cases.txt').write_text(case('live') + case('skipped', attrs=('skip',)) + case('elsewhere', attrs=('platform(windows)',)) + case('error', source='123', expected='', attrs=('error',)) + case('stop', expected='(document (other))', attrs=('fail-fast',)) + case('later'))
     result, data = report(repo, env)
-    assert result.returncode != 0
+    assert result.returncode > 0
     outcomes = {x['name']: x['outcome'] for x in cases(data['parse_results'])}
     # Unexecuted cases may be omitted or explicitly reported as skipped.
     assert outcomes.pop('later', 'Skipped') == 'Skipped'
@@ -119,7 +119,7 @@ def test_f16_t03(tmp_path):
     # An error annotation is judged by the presence of a parse error.
     (corpus / 'cases.txt').write_text(case('clean', source='hello', expected='', attrs=('error',)) + case('after'))
     result, data = report(repo, env)
-    assert result.returncode != 0
+    assert result.returncode > 0
     assert {x['name']: x['outcome'] for x in cases(data['parse_results'])} == {
         'clean': 'Failed', 'after': 'Passed'}
 
@@ -134,7 +134,7 @@ def test_f16_t04(tmp_path):
     corpus.mkdir(parents=True)
     (corpus / 'cases.txt').write_text(case('default', expected='(document (zeta))') + case('explicit', expected='(document (alpha))', attrs=('language(alpha)',)) + case('both', expected='(document (zeta))', attrs=('language(zeta)', 'language(alpha)')))
     result, data = report(repo, env)
-    assert result.returncode != 0
+    assert result.returncode > 0
     outcomes = {x['name']: x['outcome'] for x in cases(data['parse_results'])}
     assert outcomes['explicit'] == 'Passed' and outcomes['default'] == 'Passed' and outcomes['both'] == 'Failed'
     failure, = data['parse_failures']
@@ -162,7 +162,7 @@ def test_f16_t05(tmp_path):
     path.write_text(case('broken', source='123', expected='(document (other))'))
     before = path.read_text()
     result, data = report(repo, env, '--update')
-    assert result.returncode != 0
+    assert result.returncode > 0
     identity, actual_source, expectation = example_identity_and_source(path.read_text())
     assert parse_sexpression(expectation) == parse_sexpression(example_identity_and_source(before)[2])
     assert (identity, actual_source) == (('broken',), '123')
@@ -173,7 +173,7 @@ def test_f16_t05(tmp_path):
     path.write_text(case('missing', source='alpha=one; beta=two', expected='(document (other))'))
     before = path.read_text()
     result, data = report(repo, env, '--update', '--rebuild')
-    assert result.returncode != 0
+    assert result.returncode > 0
     identity, actual_source, expectation = example_identity_and_source(path.read_text())
     assert parse_sexpression(expectation) == parse_sexpression(example_identity_and_source(before)[2])
     assert (identity, actual_source) == (('missing',), 'alpha=one; beta=two')
@@ -201,11 +201,11 @@ def test_f16_t06(tmp_path):
     assert item['outcome']['AssertionPassed']['assertion_count'] == 1
     source.write_text('hello\n# <- string\n')
     result, data = report(repo, env)
-    assert result.returncode != 0
+    assert result.returncode > 0
     item, = cases(data['highlight_results'])
     assert item['name'] == 'example.aa' and 'AssertionFailed' in item['outcome']
     source.write_text('hello   world\n#     ^ keyword\n')
     result, data = report(repo, env)
-    assert result.returncode != 0
+    assert result.returncode > 0
     item, = cases(data['highlight_results'])
     assert item['name'] == 'example.aa' and 'AssertionFailed' in item['outcome']

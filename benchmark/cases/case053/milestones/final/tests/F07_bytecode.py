@@ -100,7 +100,8 @@ func main() {
   } { must(c.a.CanRead(c.b)==c.ok,fmt.Sprint(c)) }
   enc,p,e := velqora.Compile(`vars { number $n string $s } send [USD $n] (source = @world destination = @sink) set_tx_meta("s", $s)`); must(e==nil,fmt.Sprint(e))
   v,e:=enc.Encode(map[string]string{"n":"7","s":"text"}); must(e==nil,fmt.Sprint(e))
-  for i,b := range [][]byte{p.Encode(),v.Encode()} {
+  envelopes:=[][]byte{p.Encode(),v.Encode()}
+  for i,b := range envelopes {
    peek:=velqora.PeekCompiledProgramVersion; decode:=func(b []byte) error { _,e:=velqora.DecodeCompiledProgram(b); return e }
    if i==1 { peek=velqora.PeekVarsVersion; decode=func(b []byte) error { _,e:=velqora.DecodeVars(b); return e } }
    magic:=[]string{"NUMB","NVAR"}[i]
@@ -112,6 +113,24 @@ func main() {
    must(len(b)>10,"missing encoded payload")
    got,e=peek(b[:10]); must(e==nil && got==velqora.CurrentBytecodeVersion,fmt.Sprintf("header-only inspection: %v %v",got,e))
    e=decode(b[:10]); must(e!=nil && !is[velqora.UnsupportedBytecodeVersionError](e),fmt.Sprintf("truncated payload: %T %v",e,e))
+   // Inspection depends only on the envelope kind and version, even for a damaged body.
+   for n:=1;n<9;n++ {
+    _,e=peek(b[:n]); must(e!=nil,fmt.Sprintf("%s accepted a %d-byte prefix",magic,n))
+   }
+   wrongKind:=envelopes[1-i]
+   _,e=peek(wrongKind); must(e!=nil,fmt.Sprintf("%s reader accepted a different envelope kind",magic))
+   must(decode(wrongKind)!=nil,fmt.Sprintf("%s decoder accepted a different envelope kind",magic))
+   for _,offset:=range []int{8,9} {
+    prefix:=append([]byte(nil),b[:10]...)
+    prefix[offset]^=0xff
+    got,e=peek(prefix)
+    must(e==nil && got==velqora.CurrentBytecodeVersion,fmt.Sprintf("%s metadata at %d changed version inspection: %v %v",magic,offset,got,e))
+   }
+   for _,n:=range []int{11,10+(len(b)-10)/2,len(b)-1} {
+    if n>=len(b) || n<=10 { continue }
+    got,e=peek(b[:n])
+    must(e==nil && got==velqora.CurrentBytecodeVersion,fmt.Sprintf("%s partial payload at %d: %v %v",magic,n,got,e))
+   }
    // The persistent interchange header has public version fields; payload stays opaque.
    candidates:=[]velqora.BytecodeVersion{{Major:velqora.CurrentBytecodeVersion.Major+1,Minor:0}}
    if velqora.CurrentBytecodeVersion.Minor<65535 { candidates=append(candidates,velqora.BytecodeVersion{Major:velqora.CurrentBytecodeVersion.Major,Minor:velqora.CurrentBytecodeVersion.Minor+1}) }
@@ -120,6 +139,7 @@ func main() {
     binary.LittleEndian.PutUint16(foreign[4:6],version.Major)
     binary.LittleEndian.PutUint16(foreign[6:8],version.Minor)
     got,e:=peek(foreign); must(e==nil && got==version,fmt.Sprintf("peek %v: %v %v",version,got,e))
+    got,e=peek(foreign[:10]); must(e==nil && got==version,fmt.Sprintf("foreign header %v: %v %v",version,got,e))
     e=decode(foreign); must(is[velqora.UnsupportedBytecodeVersionError](e),fmt.Sprintf("version %v: %T %v",version,e,e))
    }
    bad:=append([]byte(nil),b...); bad[0]^=0xff

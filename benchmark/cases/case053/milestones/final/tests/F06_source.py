@@ -66,7 +66,7 @@ def test_check_errors_and_bounded_source(tmp_path):
     ]
     for source in invalid:
         result = check(tmp_path, source)
-        assert result.returncode != 0, source
+        assert result.returncode > 0, source
         assert str(tmp_path / 'source.num') + ':' in result.stdout
     cases = (
         ('vars { number $n = unknown_operation(1) } set_tx_meta("n", $n)', 'unknown_operation'),
@@ -153,7 +153,7 @@ def test_compatibility_version_and_feature(tmp_path):
     missing = check(tmp_path, '// @version interpreter 0.0.15\n' + body)
     enabled = check(tmp_path, '// @version interpreter 0.0.15\n// @feature_flag experimental-oneof\n' + body)
     untargeted = check(tmp_path, body)
-    assert old.returncode != 0 and missing.returncode != 0
+    assert old.returncode > 0 and missing.returncode > 0
     assert enabled.returncode == 0 and untargeted.returncode == 0
     cases = (
         (15, 'experimental-oneof', body),
@@ -169,12 +169,12 @@ def test_compatibility_version_and_feature(tmp_path):
         selection = f'// @feature_flag {flag}\n' if flag else ''
         def target(patch):
             return f'// @version interpreter 0.0.{patch}\n'
-        assert check(tmp_path, target(minimum - 1) + selection + source).returncode != 0, source
+        assert check(tmp_path, target(minimum - 1) + selection + source).returncode > 0, source
         assert check(tmp_path, target(minimum) + selection + source).returncode == 0, source
         assert check(tmp_path, source).returncode == 0, source
-        assert check(tmp_path, target(minimum - 1) + source).returncode != 0, source
+        assert check(tmp_path, target(minimum - 1) + source).returncode > 0, source
         if flag:
-            assert check(tmp_path, target(minimum) + source).returncode != 0, source
+            assert check(tmp_path, target(minimum) + source).returncode > 0, source
 
 
 def has_signature(value, pattern, *, operation=False):
