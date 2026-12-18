@@ -145,9 +145,9 @@ RUN python3 --version \
     && tsc --version
 
 # Present on the golden image (added after the toolchain layers).
-RUN sed -E 's#http://(archive|security)\.ubuntu\.com/ubuntu#https://snapshot.ubuntu.com/ubuntu/20260714T012336Z#g' /tmp/original.sources > /etc/apt/sources.list.d/ubuntu.sources \
-    && apt-get -o APT::Update::Error-Mode=any update -qq \
-    && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo \
+RUN --mount=type=secret,id=bootstrap_ca,required=true,mode=0444 sed -E 's#http://(archive|security)\.ubuntu\.com/ubuntu#https://snapshot.ubuntu.com/ubuntu/20260714T012336Z#g' /tmp/original.sources > /etc/apt/sources.list.d/ubuntu.sources \
+    && apt-get -o Acquire::https::CaInfo=/run/secrets/bootstrap_ca -o APT::Update::Error-Mode=any update -qq \
+    && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::https::CaInfo=/run/secrets/bootstrap_ca install -y -qq sudo \
     && sed "s/security.ubuntu.com/archive.ubuntu.com/g" /tmp/original.sources > /etc/apt/sources.list.d/ubuntu.sources && rm /tmp/original.sources \
     && command -v sudo \
     && rm -rf /var/lib/apt/lists/*
