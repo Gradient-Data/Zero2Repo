@@ -556,6 +556,28 @@ of `agent.log` shows a terminating infra signal (`invalid_api_key` /
 trials appear as `INFRA(<signal>)` in the matrix; `aggregate.invalid_runs`
 and `reward_mean_valid` ignore them as model skill.
 
+### Replaying a saved submission
+
+Archive the entire `judge_workspace/` directory, including `app/` and its sibling
+`workspace-manifest.json`. Preserve links, empty directories and executable bits.
+Keep dependencies and build outputs even if Git ignores them. Keep an independent
+copy of the manifest with the original results.
+
+```bash
+python -m cbrun.rejudge --case case012 --workspace /path/to/judge_workspace \
+  --require-workspace-manifest --out /path/to/new-result
+```
+
+Rejudge checks the inventory before starting Docker. A mismatch stops replay
+without a reward. Restore the original archive before retrying. Older exports
+and standalone controls without an inventory produce a warning unless strict
+verification is requested, in which case replay stops. A manifest created after
+files went missing cannot verify the original submission.
+
+Recipe environment and deliverable images track install inputs. A changed
+installer or environment asset invalidates cached images on the next normal
+build. An explicit `--image` uses that image as supplied.
+
 Asset and control checks:
 
 ```bash

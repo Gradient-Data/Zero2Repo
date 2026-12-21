@@ -399,6 +399,17 @@ def _strip_env_image(
             raise RecipeLockError("; ".join(probe.errors))
 
 
+def environment_fingerprint(case_dir: Path) -> str:
+    """Include the mounted install inputs even when the install command is unchanged."""
+    source = case_dir / "source"
+    return digest({
+        "recipe": file_manifest(recipe_lock_path(case_dir)),
+        "runner": _load_manifest_runner(case_dir),
+        "assets": file_manifest(source / "env"),
+        "denylist": file_manifest(_denylist_file(case_dir)),
+    })
+
+
 def _build_env_image(
     case_dir: Path,
     lock: dict[str, Any],
@@ -411,10 +422,11 @@ def _build_env_image(
 
     case_id = case_dir.name
     tag = env_recipe_tag(case_id)
+    fingerprint = environment_fingerprint(case_dir)
     local_dir = os.environ.get("CBRUN_LOCAL_DOWNLOADS")
     if local_dir:
         force = True
-    if not force and image_exists(tag):
+    if not force and image_exists(tag) and image_matches(tag, fingerprint):
         if _image_probe_clean(tag, case_dir):
             print(f"[cbrun] reusing env image {tag}", flush=True)
             return tag
@@ -478,6 +490,7 @@ def _build_env_image(
     # The install command (and with it the proxy settings) would otherwise
     # become the image's default command.
     commit_changes = ["-c", 'CMD ["/bin/bash"]'] if run is not None else []
+    commit_changes.extend(["-c", f"LABEL {FINGERPRINT_LABEL}={fingerprint}"])
     commit = subprocess.run(
         ["docker", "commit", *commit_changes, container_name, pre_tag],
         capture_output=True,
@@ -660,6 +673,7 @@ def deliverable_fingerprint(case_dir: Path) -> str:
     return digest(
         {
             "staged": staged,
+            "environment": environment_fingerprint(case_dir),
             "staging": staging_shell_command(),
             "lock": lock.read_text(encoding="utf-8") if lock.is_file() else None,
         }

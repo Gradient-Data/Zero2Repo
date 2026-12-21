@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .docker_env import Container, _shq, full_output
 from .images import _agent_user_snippet
+from .workspace import record_workspace
 
 __all__ = [
     "JudgeOutcome",
@@ -112,7 +113,8 @@ def export_app(container: Container, dest: Path) -> Path:
     if not ok:
         raise RuntimeError("could not export candidate /app; refusing to judge an empty replacement")
     workspace = dest / "app"
-    return workspace if workspace.is_dir() else dest
+    record_workspace(workspace)
+    return workspace
 
 
 def import_app(container: Container, host_app: Path) -> None:
