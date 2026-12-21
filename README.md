@@ -6,13 +6,10 @@
 
 **Can a coding agent turn a product specification into a working repository from an empty workspace?**
 
+[![Hugging Face Trajectories](https://img.shields.io/badge/Hugging%20Face-Trajectories-FFD21E?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/datasets/Amorth710/Zero2repo_Trajectory)
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2609.38269-b31b1b)](https://arxiv.org/abs/2609.38269)
 [![Website](https://img.shields.io/badge/Website-zero2repo.ai-0f766e)](https://zero2repo.ai/)
 [![GitHub Stars](https://img.shields.io/github/stars/Gradient-Data/Zero2Repo?style=flat&color=f97316)](https://github.com/Gradient-Data/Zero2Repo/stargazers)
-
-[**Website**](https://zero2repo.ai/) ·
-[**Paper**](https://arxiv.org/abs/2609.38269) ·
-[**PDF**](https://arxiv.org/pdf/2609.38269)
 
 [**Leaderboard**](https://zero2repo.ai/#leaderboard) · [**Per-task results (CSV)**](https://zero2repo.ai/zero2repo-v1.csv) · [**Quick start**](#quick-start)
 
@@ -65,8 +62,7 @@ Four unsuccessful Opus attempts recorded a model switch.
 
 Model trajectories on the first 43 cases (`case001`–`case043`) and their reference
 solutions, each verified at reward 1.0 against the same hidden tests, are published
-on Hugging Face:
-[Amorth710/Zero2repo_Trajectory](https://huggingface.co/datasets/Amorth710/Zero2repo_Trajectory).
+on Hugging Face.
 
 ---
 
@@ -306,7 +302,7 @@ The [Apache License 2.0](LICENSE) covers Zero2Repo's original cases, hidden
 tests, and `cbrun` evaluation harness. Third-party materials retain their
 original licenses.
 
-The [trajectory dataset](https://huggingface.co/datasets/Amorth710/Zero2repo_Trajectory)
+The trajectory dataset
 is distributed separately. This repository's license does not cover it.
 
 Bring your own model provider credentials; this
