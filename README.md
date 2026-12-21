@@ -2,11 +2,9 @@
 
 <img src="figures/exam.gif" width="468" alt="The exam, one hidden run. Hidden tests resolve to 1 when every hidden test passed.">
 
-# Zero2Repo
+# Zero2Repo: A Benchmark for Real-World Vibe Coding
 
-### Can coding agents build repositories from scratch?
-
-**A product spec, an empty workspace, and hidden acceptance tests. The agent builds the repository.**
+**Can a coding agent turn a product specification into a working repository from an empty workspace?**
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2609.38269-b31b1b)](https://arxiv.org/abs/2609.38269)
 [![Website](https://img.shields.io/badge/Website-zero2repo.ai-0f766e)](https://zero2repo.ai/)
@@ -14,27 +12,51 @@
 
 [**Website**](https://zero2repo.ai/) ·
 [**Paper**](https://arxiv.org/abs/2609.38269) ·
-[**PDF**](zero2repo.pdf)
+[**PDF**](https://arxiv.org/pdf/2609.38269)
 
-Formerly CodingBench. Same exam. Clearer name.
+[**Leaderboard**](https://zero2repo.ai/#leaderboard) · [**Per-task results (CSV)**](https://zero2repo.ai/zero2repo-v1.csv) · [**Quick start**](#quick-start)
 
 </div>
 
+Zero2Repo evaluates real-world vibe coding on **64 tasks** drawn from existing software projects.
+An agent reads a natural-language specification, designs the architecture, and implements the
+project in a terminal. A separate offline container runs hidden acceptance tests on the final
+workspace. An attempt earns 1 only if every test passes. Otherwise it earns 0.
+
+## Zero2Repo v1 results
+
+Nine model and agent configurations made three attempts per task. **306 of 1,728 attempts passed.**
+Together, the configurations solved 23 of 64 tasks, including four of the 21 new tasks.
+GPT-6.3 Astra solved 22 of those 23. **41 tasks** saw no passes in 27 attempts each.
+
+| Model | Agent | Pass@1 | Pass@3 | All three |
+|---|---|---:|---:|---:|
+| GPT-6.3 Astra | Codex | 30.2% | 22/64 | 17/64 |
+| GPT-6 Astra | Codex | 26.0% | 20/64 | 14/64 |
+| GPT-6.1 Sol | Codex | 25.0% | 19/64 | 13/64 |
+| Opus 5.5 | Claude Code | 23.4% | 20/64 | 11/64 |
+| Sonnet 5.5 | Claude Code | 17.7% | 13/64 | 9/64 |
+| DeepSeek 1214 | Claude Code | 11.5% | 10/64 | 5/64 |
+| Kimi K3.1 Pro | Claude Code | 10.4% | 8/64 | 6/64 |
+| DeepSeek 1017 | Claude Code | 9.9% | 7/64 | 5/64 |
+| Qwen 3.8 Max | Claude Code | 5.2% | 5/64 | 2/64 |
+
+**Pass@1** is the share of 192 attempts that passed for each configuration.
+**Pass@3** counts tasks solved at least once. **All three** counts tasks solved on every attempt.
+
+The [interactive leaderboard](https://zero2repo.ai/#leaderboard) includes confidence intervals
+and a task-by-task breakdown. Scores include work graded at the time limit.
+Four unsuccessful Opus attempts recorded a model switch.
+
 <p align="center">
-  <img src="figures/intro.png" width="100%" alt="Data flow for one Zero2Repo task. The specification is given to the agent; hidden tests run only after submission, in a fresh offline judge container.">
+  <img src="figures/intro.png" width="100%" alt="Data flow for one Zero2Repo task. The specification is given to the agent; a fresh offline container runs hidden tests on the final workspace.">
 </p>
 
 <p align="center">
-<em>One task, from the public specification to a binary reward. The agent builds in an empty workspace. After an explicit submission, a fresh offline container receives the hidden tests and writes the reward.</em>
+<em>The agent works in an empty directory. The judge tests the finished repository offline.</em>
 </p>
 
-Zero2Repo evaluates coding agents on **repo-scale, from-scratch** tasks.
-
-The agent receives a product spec and an empty workspace, implements the project
-in a real shell environment, and is scored by **hidden, deterministic acceptance
-tests** (binary reward: `1.0` / `0.0`). No LLM-as-judge.
-
-This repository ships:
+## What's included
 
 - **64 released cases** under `benchmark/cases/` (`case001`–`case064`), each with a
   public spec, hidden acceptance tests and a pinned environment recipe
@@ -50,13 +72,9 @@ on Hugging Face:
 
 ## Why Zero2Repo
 
-Most coding benchmarks either hand the agent an existing repository and ask for a
-patch (SWE-bench, Terminal-Bench), or ask for a single function in an isolated
-sandbox (HumanEval, MBPP). Neither measures the workflow that real users lean on
-most: **give an agent a requirements document and let it build the whole project
-from nothing.**
-
-Zero2Repo targets exactly that gap. Every case asks the agent to:
+A product specification describes what the software must do. The agent decides
+how to organize the code, manage dependencies, and verify that the pieces work together.
+Each task evaluates three parts of that workflow.
 
 1. **Read a full natural-language spec** and recover module boundaries, data
    flow, behavioral constraints and a public interface contract.
@@ -128,6 +146,10 @@ distribution, test on another".
 - Python 3.10+
 - Docker (for full agent trials)
 - An agent CLI API key (Codex / OpenCode / Claude Code / Cursor)
+
+Before choosing concurrency, check the [hardware and scheduling guide for all 64 cases](benchmark/README.md#hardware-and-scheduling).
+Cases 021 and 022 each need an otherwise idle host with four available physical cores.
+Case 009 needs a reflink-capable scratch filesystem.
 
 ### Install
 
@@ -263,12 +285,12 @@ harbor run --config configs/agents/codex.yaml
 
 ## Citation
 
-If you use Zero2Repo, please cite the paper. The PDF is also in this repository
-as [`zero2repo.pdf`](zero2repo.pdf).
+If you use Zero2Repo, please cite the [paper on arXiv](https://arxiv.org/abs/2609.38269).
+The original paper covers 43 tasks. The v1 results above cover all 64.
 
 ```bibtex
 @misc{yang2026zero2repocodingagentsbuild,
-  title         = {Zero2Repo: Can Coding Agents Build Repositories from Scratch?},
+  title         = {Zero2Repo: A Benchmark for Real-World Vibe Coding},
   author        = {Pei Yang and Tianyu Shi and Yuhang Yao and Wanyi Chen and Tongyun Yang and Dun Pei and Haonan Wang and Pengbin Feng and Guanxu Yu and Jingchun Huang and Zeyu Zhang and Shuhan Sun and Hao Li and Alex Gu and Xiang Li and Jie Xiao and Xinyu Wang and Hanxin Chen and Daqi Li and Qi Jia and Hongshan Lin and Zhizhou Gu and Zijun Tian and Weizhi Du and Lynn Ai and Eric Yang},
   year          = {2026},
   eprint        = {2609.38269},
