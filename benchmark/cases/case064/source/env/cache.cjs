@@ -12,10 +12,8 @@ async function worker () {
     const i = next++
     const { resolved, integrity, sha256 } = entries[i]
     const file = `/tmp/npm-package-${i}.tgz`
-    const mirror = resolved.replace('https://registry.npmjs.org/', 'https://registry.npmmirror.com/')
     const download = url => run('curl', ['-sSL', '--retry', '5', '--retry-delay', '2', '--speed-limit', '1024', '--speed-time', '60', '-o', file, '-w', '%{http_code}', url])
-    let result = await download(mirror)
-    if (['403', '404', '410'].includes(result.stdout)) result = await download(resolved)
+    const result = await download(resolved)
     if (result.stdout !== '200') throw new Error(`Download failed: ${resolved}: ${result.stdout} ${result.stderr}`)
     const bytes = fs.readFileSync(file)
     if (sha256 !== undefined && createHash('sha256').update(bytes).digest('hex') !== sha256) {

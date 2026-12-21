@@ -3,7 +3,7 @@ set -euo pipefail
 cd /
 task_tmp=$(mktemp -d)
 trap 'rm -rf "$task_tmp"' EXIT
-curl --fail --location --retry 4 --connect-timeout 20 --speed-limit 1024 --speed-time 30 https://mirrors.aliyun.com/nodejs-release/v24.14.0/node-v24.14.0-linux-x64.tar.xz -o "$task_tmp/node.tar.xz"
+curl --fail --location --retry 4 --connect-timeout 20 --speed-limit 1024 --speed-time 30 https://nodejs.org/dist/v24.14.0/node-v24.14.0-linux-x64.tar.xz -o "$task_tmp/node.tar.xz"
 echo "41cd79bb7877c81605a9e68ec4c91547774f46a40c67a17e34d7179ef11729df  $task_tmp/node.tar.xz" | sha256sum -c -
 mkdir -p /opt/node
 tar -xJf "$task_tmp/node.tar.xz" -C /opt/node --strip-components=1
@@ -16,7 +16,7 @@ mkdir -p /opt/npm-cache
 mkdir -p /opt/node/etc
 cat > /opt/node/etc/npmrc <<'EOF'
 cache=/opt/npm-cache
-registry=https://registry.npmmirror.com/
+registry=https://registry.npmjs.org/
 audit=false
 fund=false
 EOF

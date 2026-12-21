@@ -144,12 +144,9 @@ def install_crate(package):
         raise ValueError(f'Unsupported registry: {package["source"]}')
     with tempfile.TemporaryDirectory() as temporary:
         archive = Path(temporary) / 'package.crate'
-        mirror = f'https://mirrors.aliyun.com/crates/api/v1/crates/{name}/{version}/download'
-        if not download(mirror, archive, package['checksum']):
-            official = f'https://static.crates.io/crates/{name}/{name}-{version}.crate'
-            print(f'Mirror refused {name} {version}; using {official}', flush=True)
-            if not download(official, archive, package['checksum']):
-                raise RuntimeError(f'Pinned package unavailable: {name} {version}')
+        url = f'https://static.crates.io/crates/{name}/{name}-{version}.crate'
+        if not download(url, archive, package['checksum']):
+            raise RuntimeError(f'Pinned package unavailable: {name} {version}')
         with tarfile.open(archive) as contents:
             contents.extractall(VENDOR, filter='data')
     directory = VENDOR / f'{name}-{version}'
@@ -166,9 +163,7 @@ def install_web_tools():
         node = json.loads((ASSETS / 'node.json').read_text())
         archive = Path(temporary) / 'node.tar.xz'
         if not download(node['url'], archive, node['sha256'], node['size']):
-            print('Node mirror refused the pinned release; using official source', flush=True)
-            if not download(node['official'], archive, node['sha256'], node['size']):
-                raise RuntimeError('Pinned Node release unavailable')
+            raise RuntimeError('Pinned Node release unavailable')
         with tarfile.open(archive) as contents:
             contents.extractall(temporary, filter='data')
         (Path(temporary) / 'node-v24.7.0-linux-x64').rename('/opt/node')
@@ -200,12 +195,8 @@ CACHE = '/opt/emsdk/upstream/emscripten/cache'
         def fetch_npm(item):
             index, package = item
             archive = Path(temporary) / f'{index}.tgz'
-            mirror = package['resolved'].replace('https://registry.npmjs.org/',
-                                                  'https://registry.npmmirror.com/')
-            if not download(mirror, archive, package['integrity'], probe_size=True):
-                print(f'Mirror refused {package["name"]}; using official npm source', flush=True)
-                if not download(package['resolved'], archive, package['integrity'], probe_size=True):
-                    raise RuntimeError(f'Pinned npm package unavailable: {package["resolved"]}')
+            if not download(package['resolved'], archive, package['integrity'], probe_size=True):
+                raise RuntimeError(f'Pinned npm package unavailable: {package["resolved"]}')
             return {**package, 'archive': str(archive)}
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
             records = list(executor.map(fetch_npm, enumerate(packages)))
@@ -248,7 +239,6 @@ def install_swift_alias():
 def main():
     with tempfile.TemporaryDirectory() as temporary:
         for component in json.loads((ASSETS / 'toolchain.json').read_text()):
-            # The documented mirror does not serve pinned historical toolchains.
             archive = Path(temporary) / (component['name'] + '.tar.xz')
             if not download(component['url'], archive, component['sha256'], component['size']):
                 raise RuntimeError(f'Pinned toolchain unavailable: {component["url"]}')

@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory(prefix='go-install-') as tmp:
     archive = str(Path(tmp) / 'go.tar.gz')
     run(['curl', '--fail', '--location', '--retry', '5', '--connect-timeout', '30',
          '--speed-limit', '10240', '--speed-time', '60', '--output', archive,
-         f'https://mirrors.aliyun.com/golang/go{GO_VERSION}.linux-amd64.tar.gz'])
+         f'https://go.dev/dl/go{GO_VERSION}.linux-amd64.tar.gz'])
     run(['sha256sum', '--check', '-'], input=f'{GO_SHA256}  {archive}\n')
     run(['tar', '-xzf', archive, '-C', '/usr/local'])
 
@@ -38,7 +38,7 @@ Path('/usr/local/bin/gofmt').symlink_to('/usr/local/go/bin/gofmt')
 Path('/opt/go-modules').mkdir(parents=True, exist_ok=True)
 
 env = dict(os.environ, GOTOOLCHAIN='local', GOMODCACHE='/opt/go-modules',
-           GOPROXY='https://mirrors.aliyun.com/goproxy/,https://proxy.golang.org',
+           GOPROXY='https://proxy.golang.org',
            GOSUMDB='sum.golang.org', GOWORK='off')
 
 

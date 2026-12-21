@@ -118,8 +118,7 @@ def tool_fetch(tool):
         directory = Path(temporary)
         archive = directory / 'tool.tar'
         checksum = 'sha256-' + base64.b64encode(bytes.fromhex(tool['sha256'])).decode()
-        official = tool['url'].replace('https://mirrors.aliyun.com/nodejs-release/', 'https://nodejs.org/dist/')
-        download(official, archive, checksum, parallel=True)
+        download(tool['url'], archive, checksum, parallel=True)
         with tarfile.open(archive) as tar:
             tar.extractall(directory / 'unpacked', filter='data')
         root, = (directory / 'unpacked').iterdir()

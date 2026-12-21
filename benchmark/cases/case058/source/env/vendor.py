@@ -109,7 +109,7 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as temp:
             raw = pathlib.Path(temp) / 'index'
-            fetch('https://mirrors.aliyun.com/crates.io-index/' + path, raw)
+            fetch('https://index.crates.io/' + path, raw)
             entries = [json.loads(line) for line in raw.read_text().splitlines()]
         if name in versions:
             entries = [entry for entry in entries if entry['vers'] in versions[name]]

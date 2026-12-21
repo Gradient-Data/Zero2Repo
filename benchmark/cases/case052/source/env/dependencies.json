@@ -11,7 +11,7 @@
     {
       "name": "node",
       "version": "18.20.8",
-      "url": "https://mirrors.aliyun.com/nodejs-release/v18.20.8/node-v18.20.8-linux-x64.tar.xz",
+      "url": "https://nodejs.org/dist/v18.20.8/node-v18.20.8-linux-x64.tar.xz",
       "sha256": "5467ee62d6af1411d46b6a10e3fb5cacc92734dbcef465fea14e7b90993001c9",
       "directory": "/opt/node"
     }
@@ -20,7 +20,7 @@
     {
       "path": "golang.org/x/sys",
       "version": "v0.0.0-20220715151400-c0bba94af5f8",
-      "proxy": "https://mirrors.aliyun.com/goproxy/",
+      "proxy": "https://proxy.golang.org/",
       "sum": "h1:0A+M6Uqn+Eje4kHMK80dtF3JCXC4ykBgQG4Fe06QRhQ=",
       "go_mod_sum": "h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg="
     }

@@ -1,6 +1,5 @@
 #!/bin/bash
 set -euo pipefail
-# The pinned release components are absent from the Alibaba Cloud mirror.
 python3 /env-assets/download-toolchain.py
 for component in rustc cargo rust-std; do
     distribution="$component-1.90.0-x86_64-unknown-linux-gnu"

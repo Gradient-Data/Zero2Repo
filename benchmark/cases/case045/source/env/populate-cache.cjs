@@ -168,15 +168,8 @@ async function cacheArchive(url, dep, headers = {}) {
 }
 async function cacheMetadata(dep) {
   const escaped = npa(dep.name).escapedName;
-  const url = `https://registry.npmmirror.com/${escaped}/${dep.version}`;
-  let manifest;
-  try {
-    manifest = await cacheArchive(url, null, { accept: 'application/json' });
-  } catch (err) {
-    if (![403, 404, 410].includes(err.statusCode)) throw err;
-    console.log(`${dep.name}@${dep.version}: mirror metadata returned ${err.statusCode}; using official registry`);
-    manifest = await cacheArchive(url.replace('registry.npmmirror.com', 'registry.npmjs.org'), null, { accept: 'application/json' });
-  }
+  const url = `https://registry.npmjs.org/${escaped}/${dep.version}`;
+  const manifest = await cacheArchive(url, null, { accept: 'application/json' });
   if (manifest.name !== dep.name || manifest.version !== dep.version) throw new Error(`Version metadata mismatch: ${dep.name}@${dep.version}`);
   if (manifest.dist?.integrity && !ssri.parse(dep.integrity).match(manifest.dist.integrity)) throw new Error(`Version metadata integrity mismatch: ${dep.name}@${dep.version}`);
   dep.downloadSize = manifest.dist?.size;
@@ -205,14 +198,7 @@ async function worker() {
   while (next < deps.length) {
     const dep = deps[next++];
     await cacheMetadata(dep);
-    const url = dep.resolved.replace(/^https:\/\/registry\.npmjs\.org\//, 'https://registry.npmmirror.com/');
-    try {
-      await cacheArchive(url, dep);
-    } catch (err) {
-      if (![403, 404, 410].includes(err.statusCode)) throw err;
-      console.log(`${dep.name}@${dep.version}: mirror returned ${err.statusCode}; using official archive`);
-      await cacheArchive(dep.resolved.replace(/^https:\/\/registry\.npmmirror\.com\//, 'https://registry.npmjs.org/'), dep);
-    }
+    await cacheArchive(dep.resolved, dep);
     if (++complete % 100 === 0) console.log(`Cached ${complete}/${deps.length} pinned packages`);
   }
 }

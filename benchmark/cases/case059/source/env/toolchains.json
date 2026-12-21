@@ -37,7 +37,7 @@
   },
   {
     "name": "node",
-    "url": "https://mirrors.aliyun.com/nodejs-release/v24.10.0/node-v24.10.0-linux-x64.tar.xz",
+    "url": "https://nodejs.org/dist/v24.10.0/node-v24.10.0-linux-x64.tar.xz",
     "sha256": "2642f4428869aca32443660fd71b3918e2be1277a899bdcaeb64c93b54b5af17",
     "kind": "node"
   },

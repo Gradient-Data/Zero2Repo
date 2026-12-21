@@ -5,7 +5,7 @@
     "language_label": "Go / Make / pnpm",
     "docker_image": "ubuntu:24.04",
     "install_command": "python3 /env-assets/install.py",
-    "build_command": "pnpm --dir web/ui install --offline --frozen-lockfile --registry=https://registry.npmmirror.com/ --store-dir=/opt/offline/pnpm --cache-dir=/opt/offline/pnpm-cache --state-dir=/opt/offline/pnpm-state && pnpm --dir web/ui/react-app install --offline --frozen-lockfile --registry=https://registry.npmmirror.com/ --store-dir=/opt/offline/pnpm --cache-dir=/opt/offline/pnpm-cache --state-dir=/opt/offline/pnpm-state && make ui-build assets-compress SKIP_UI_BUILD=true && python3 /opt/offline/build-product.py",
+    "build_command": "pnpm --dir web/ui install --offline --frozen-lockfile --registry=https://registry.npmjs.org/ --store-dir=/opt/offline/pnpm --cache-dir=/opt/offline/pnpm-cache --state-dir=/opt/offline/pnpm-state && pnpm --dir web/ui/react-app install --offline --frozen-lockfile --registry=https://registry.npmjs.org/ --store-dir=/opt/offline/pnpm --cache-dir=/opt/offline/pnpm-cache --state-dir=/opt/offline/pnpm-state && make ui-build assets-compress SKIP_UI_BUILD=true && python3 /opt/offline/build-product.py",
     "test_command_template": "python3 -m pytest -p no:cacheprovider {test_files}",
     "workdir": "."
   },

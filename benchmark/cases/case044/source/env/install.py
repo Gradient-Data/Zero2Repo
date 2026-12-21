@@ -40,7 +40,7 @@ subprocess.run(['dpkg', '--install', *map(str, sorted(Path('/opt/build-packages'
 fetch_all('dependencies.json', Path('/opt/build-deps'))
 subprocess.run([
     'python3', '-m', 'pip', '--isolated', 'install', '--no-cache-dir',
-    '--index-url', 'https://mirrors.aliyun.com/pypi/simple/',
+    '--index-url', 'https://pypi.org/simple/',
     '--require-hashes', '--no-deps', '-r', str(ASSETS / 'python-requirements.txt'),
 ], check=True)
 

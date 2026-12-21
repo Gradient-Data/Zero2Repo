@@ -320,6 +320,12 @@ def fetch_entry(store: Store, entry: Entry, hub: ProxyHub) -> bool:
                 conn.putheader("Accept-Encoding", "identity")
                 conn.endheaders()
                 resp = conn.getresponse()
+                if entry.status == 200:
+                    asset = hub.release_asset(entry.url, resp)
+                    if asset is not None:
+                        resp.close()
+                        conn.close()
+                        conn, resp = asset
                 if resp.status != entry.status:
                     raise StoreError(
                         f"{entry.url}: upstream answered {resp.status}, the lock recorded "

@@ -118,7 +118,7 @@ with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
     for name, filename, mirror in [
         ('go', f"go{tools['go']['version']}.linux-amd64.tar.gz", 'https://go.dev/dl/'),
-        ('node', f"node-v{tools['node']['version']}-linux-x64.tar.xz", f"https://mirrors.aliyun.com/nodejs-release/v{tools['node']['version']}/"),
+        ('node', f"node-v{tools['node']['version']}-linux-x64.tar.xz", f"https://nodejs.org/dist/v{tools['node']['version']}/"),
     ]:
         archive = tmp / filename
         download_archive(mirror + filename, archive, tools[name]['size'])
@@ -275,5 +275,5 @@ for name in ('ui', 'legacy'):
         run('pnpm', 'fetch', '--store-dir=/opt/offline/pnpm',
             '--cache-dir=/opt/offline/pnpm-cache', '--state-dir=/opt/offline/pnpm-state',
             '--config.fetch-retries=4', '--config.fetch-timeout=120000',
-            '--registry=https://registry.npmmirror.com/', '--ignore-scripts', cwd=empty)
+            '--registry=https://registry.npmjs.org/', '--ignore-scripts', cwd=empty)
 run('chmod', '-R', 'a+rX', '/opt/offline')

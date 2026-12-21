@@ -49,8 +49,9 @@ runner.
 
 ## Free development, time-limited
 
-There is **no** limit on steps, turns, edits or cost. The only hard ceilings are
-wall-clock budgets:
+There is **no** limit on steps, turns, edits or cost. Each solve and judge container
+has a **16 GiB memory limit**. See [hardware and scheduling](../README.md#hardware-and-scheduling)
+for case requirements, resource checks and replay guidance. The wall-clock budgets are
 
 * `max_agent_timeout_sec` — solve phase. Final-stage cases use a uniform **2h**
   (`7200s`).

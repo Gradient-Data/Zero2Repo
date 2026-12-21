@@ -16,7 +16,7 @@ def fetch(entry):
     name, version, checksum = entry
     with tempfile.TemporaryDirectory() as tmp:
         archive = pathlib.Path(tmp) / 'crate.tar.gz'
-        url = f'https://mirrors.aliyun.com/crates/api/v1/crates/{name}/{version}/download'
+        url = f'https://static.crates.io/crates/{name}/{name}-{version}.crate'
         subprocess.run(['curl', '-fLSs', '--retry', '5', '--retry-all-errors', '--connect-timeout', '20', '--speed-time', '30', '--speed-limit', '1024', '-o', str(archive), url], check=True)
         if hashlib.sha256(archive.read_bytes()).hexdigest() != checksum:
             raise ValueError(f'Checksum mismatch for {name} {version}')

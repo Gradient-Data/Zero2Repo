@@ -3,7 +3,7 @@ set -eu
 export DEBIAN_FRONTEND=noninteractive
 cat > /etc/apt/sources.list.d/recipe.sources <<'SOURCES'
 Types: deb
-URIs: https://mirrors.aliyun.com/ubuntu/
+URIs: https://archive.ubuntu.com/ubuntu/
 Suites: noble noble-updates noble-security
 Components: main universe
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg

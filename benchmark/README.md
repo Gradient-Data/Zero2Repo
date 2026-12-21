@@ -31,6 +31,69 @@ pip install -e ".[harbor]"
 pip install -e ".[cost]"
 ```
 
+## Hardware and scheduling
+
+These settings apply to **cbrun**. Use native Linux x86-64 with Docker for comparable
+measurements. The 64 published cases have no mandatory GPU profile. For Harbor
+or another scheduler, configure the worker limits and exclusive slots explicitly.
+
+- **Memory** — [cbrun](cbrun/docker_env.py) sets both Docker memory and combined
+  memory-plus-swap limits to **16 GiB per container**. Extra host RAM cannot
+  raise this ceiling. Leave RAM for the OS, Docker, compilation and overlapping
+  containers. The solver and judge may both occupy memory during handoff.
+- **CPU** — cbrun does not reserve dedicated cores or set a fixed CPU quota.
+  Check the Docker host, VM, parent cgroup and CPU affinity. A logical CPU count
+  alone cannot establish the number of idle physical cores.
+- **Time** — the default [limits](cbrun/limits.py) are **2 hours to solve** and
+  **2 hours to judge**, with three longer judge budgets below. A solve timeout
+  still sends the saved workspace to the judge. Keep the resulting score even
+  when no explicit submit marker was written.
+- **Concurrency** — start with one trial, measure peak RAM, CPU and disk pressure,
+  then increase concurrency for shared cases. The estimates below are planning
+  guidance. No universal safe job count has been established.
+
+### Case requirements
+
+Each case appears once. IDs use the numeric suffix of the directory under
+[`cases/`](cases/). All rows inherit the limits above. A shared case can run
+alongside others when the host has sufficient capacity.
+
+| Case IDs | Scheduling | Requirements and planning guidance |
+| --- | --- | --- |
+| 001–008, 010–020, 023–026, 028–031, 034–036, 038–043, 045–046, 048–056, 058, 060–064 | Shared | Standard CPU worker. No additional exclusive slot or special filesystem is declared. Allow disk space for images, build output, test assets and saved workspaces. |
+| 009 | Shared with filesystem support | Supply writable Linux scratch space supporting `FICLONE`, such as reflink-enabled XFS or Btrfs. Set `CBRUN_COW_SCRATCH` to that directory. The [provider](cbrun/substrates.py) can also create a 384 MiB XFS image with `xfsprogs` and loop-mount support. A missing substrate is an environment issue. |
+| 021 | Exclusive | Reserve **four otherwise idle physical cores** on Linux, a CPU quota allowing four cores, and native parallel compilation. The [public specification](cases/case021/public/Full_PRD.md) compares four-worker and one-core median times. |
+| 022 | Exclusive | Allow **at least four idle cores** and a quota of at least four CPUs. Use separate physical cores for the [scaling comparison](cases/case022/public/Full_PRD.md). |
+| 027 | Shared | The [product profile](cases/case027/public/Hardware_Requirements.md) estimates about 4 GB RAM and a few GB of build space. Provide writable temporary storage, loopback TCP and filesystem notifications. Budget separately for Docker. |
+| 032–033 | Shared, start with one | Numerical workloads may create many threads or consume substantial memory. Measure CPU throttling and peak memory before adding workers. |
+| 037, 057, 059 | Shared, long judge | Allow **4 hours for judging** at the default multiplier, in addition to the solve budget. |
+| 044 | Shared, start with one | Server and pipeline tests depend on scheduling and network timing. Monitor CPU and I/O contention and compare timeouts against an isolated run. |
+| 047 | Shared, start with one | The [record-size contract](cases/case047/public/Full_PRD.md) allows up to 3 GiB per key or value and 3.75 GiB combined. Copies and temporary buffers count toward the same 16 GiB limit. Monitor memory events and scratch space. |
+
+### Checking a run
+
+The [suite scheduler](cbrun/cli.py) runs cases marked `host_exclusive` one at a
+time after its shared trials. Separate CLI invocations and standalone
+`cbrun.rejudge` processes do not coordinate. Drain other jobs on the worker
+before running 021 or 022, including during replay.
+
+For a running container on Linux with cgroup v2, replace `CONTAINER` below with
+its ID. Capture the output during the trial and before container removal.
+
+```bash
+docker inspect -f '{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}} {{.HostConfig.CpusetCpus}} {{.HostConfig.ShmSize}}' CONTAINER
+docker exec CONTAINER cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events
+```
+
+Also record host utilization, available RAM and disk pressure over the trial.
+An increase in `oom_kill` shows a process was killed. Check the container limit,
+host pressure and failing assertions before attributing the cause. A timeout
+alone cannot distinguish a slow implementation from a saturated worker.
+If capacity was inadequate, [replay the original workspace](cbrun/README.md#replaying-a-saved-submission)
+on an idle worker with the same limits, tests and image. Keep both reports.
+A reproducible functional error still counts as a failure. Flag incomplete
+runs separately and avoid selecting the best score across retries.
+
 ## cbrun (recommended)
 
 ```bash

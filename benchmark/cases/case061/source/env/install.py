@@ -67,11 +67,7 @@ def install_crate(package):
         raise RuntimeError(f"Unsupported dependency source: {package['source']}")
     with tempfile.TemporaryDirectory(prefix="crate-") as work:
         archive = Path(work) / "source.crate"
-        mirror = f"https://mirrors.aliyun.com/crates/api/v1/crates/{name}/{version}/download"
-        status = download(mirror, archive)
-        if status in (403, 404, 410):
-            print(f"Mirror returned {status} for {name} {version}; using crates.io", flush=True)
-            status = download(f"https://static.crates.io/crates/{name}/{name}-{version}.crate", archive)
+        status = download(f"https://static.crates.io/crates/{name}/{name}-{version}.crate", archive)
         if status != 200:
             raise RuntimeError(f"Download failed for {name} {version}: HTTP {status}")
         verify(archive, checksum)
@@ -86,7 +82,6 @@ def install_crate(package):
 
 
 def main():
-    # The mirror does not serve this pinned release (HTTP 404).
     # Fetch only build components; parallel ranges avoid a slow single connection.
     components = [
         ("rustc", "78b2dd9c6b1fcd2621fa81c611cf5e2d6950690775038b585c64f364422886e0", 77960740),

@@ -11,20 +11,11 @@ ROOT.mkdir(parents=True, exist_ok=True)
 PACKAGES = json.loads(Path('/env-assets/dependencies.json').read_text())
 
 
-def fetch(url, mirror=None):
-    for candidate in (mirror, url) if mirror else (url,):
-        result = subprocess.run([
-            'curl', '--fail', '--location', '--retry', '5', '--connect-timeout', '30',
-            '--speed-limit', '1024', '--speed-time', '30', '--silent', '--show-error',
-            '--write-out', '\n%{http_code}', candidate,
-        ], capture_output=True)
-        body, _, status = result.stdout.rpartition(b'\n')
-        if result.returncode == 0:
-            return body
-        if candidate == mirror and status in (b'403', b'404', b'410'):
-            continue
-        raise RuntimeError(f'Download failed: {candidate}: {result.stderr.decode()} (HTTP {status.decode()})')
-    raise RuntimeError(f'Download failed: {url}')
+def fetch(url):
+    return subprocess.run([
+        'curl', '--fail', '--location', '--retry', '5', '--connect-timeout', '30',
+        '--speed-limit', '1024', '--speed-time', '30', '--silent', '--show-error', url,
+    ], check=True, stdout=subprocess.PIPE).stdout
 
 
 def index_path(name):
@@ -48,7 +39,7 @@ def registry_records(package):
             raise RuntimeError(f'Index blob checksum mismatch: {actual}')
     else:
         path = index_path(package['name'])
-        data = fetch(f'https://index.crates.io/{path}', f'https://mirrors.aliyun.com/crates.io-index/{path}')
+        data = fetch(f'https://index.crates.io/{path}')
     records = [json.loads(line) for line in data.splitlines()]
     matches = [record for record in records if record['vers'] == package['version'] and record['cksum'] == package['checksum']]
     if len(matches) != 1 or ('name' in package and matches[0]['name'] != package['name']):
@@ -61,20 +52,12 @@ def install(package):
     if not package['archive']:
         return
     destination = ROOT / f'{name}-{version}.crate'
-    mirror = f'https://mirrors.aliyun.com/crates/api/v1/crates/{name}/{version}/download'
-    official = f'https://static.crates.io/crates/{name}/{name}-{version}.crate'
-    for url in (mirror, official):
-        result = subprocess.run([
-            'curl', '--fail', '--location', '--retry', '5', '--connect-timeout', '30',
-            '--speed-limit', '1024', '--speed-time', '30', '--silent', '--show-error',
-            '--write-out', '%{http_code}', '--output', str(destination), url,
-        ], capture_output=True, text=True)
-        if result.returncode == 0:
-            break
-        if url == mirror and result.stdout in ('403', '404', '410'):
-            print(f'Mirror returned HTTP {result.stdout} for {name} {version}; using {official}', flush=True)
-            continue
-        raise RuntimeError(f'Download failed: {url}: {result.stderr} (HTTP {result.stdout})')
+    url = f'https://static.crates.io/crates/{name}/{name}-{version}.crate'
+    subprocess.run([
+        'curl', '--fail', '--location', '--retry', '5', '--connect-timeout', '30',
+        '--speed-limit', '1024', '--speed-time', '30', '--silent', '--show-error',
+        '--output', str(destination), url,
+    ], check=True)
     actual = hashlib.sha256(destination.read_bytes()).hexdigest()
     if actual != package['checksum']:
         raise RuntimeError(f'Checksum mismatch for {name} {version}: {actual}')

@@ -22,15 +22,10 @@ def download(module, version, suffix):
     path = f'{escaped}/@v/{version}.{suffix}'
     target = cache / path
     target.parent.mkdir(parents=True, exist_ok=True)
-    for source in ('https://mirrors.aliyun.com/goproxy/', 'https://proxy.golang.org/'):
-        url = source + path
-        p = subprocess.run(['curl', '-fsSL', '--retry', '4', '--connect-timeout', '20', '--speed-time', '30', '--speed-limit', '1024', '-w', '%{http_code}', '-o', str(target), url], text=True, capture_output=True)
-        if p.returncode == 0:
-            return target
-        if source == 'https://mirrors.aliyun.com/goproxy/' and p.stdout in ('403', '404', '410'):
-            print(f'{url}: HTTP {p.stdout}; trying the official Go module proxy', flush=True)
-            continue
-        raise RuntimeError(f'{url}: curl exit {p.returncode}: {p.stderr}')
+    url = 'https://proxy.golang.org/' + path
+    subprocess.run(['curl', '-fsSL', '--retry', '4', '--connect-timeout', '20',
+                    '--speed-time', '30', '--speed-limit', '1024', '-o', str(target), url], check=True)
+    return target
 
 def fetch(item):
     (module, version), sums = item

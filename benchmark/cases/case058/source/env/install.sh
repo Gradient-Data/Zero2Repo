@@ -1,7 +1,6 @@
 #!/bin/bash
 set -euxo pipefail
 export DEBIAN_FRONTEND=noninteractive
-sed -i 's|http://archive.ubuntu.com/ubuntu/|https://mirrors.aliyun.com/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|https://mirrors.aliyun.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources
 apt-get update
 apt-get install -y --no-install-recommends ca-certificates curl xz-utils pkg-config libssl-dev cmake
 curl -fL --connect-timeout 30 --retry 5 --retry-delay 2 --speed-time 30 --speed-limit 1024 -o /tmp/rust.tar.xz https://static.rust-lang.org/dist/rust-1.97.0-x86_64-unknown-linux-gnu.tar.xz
