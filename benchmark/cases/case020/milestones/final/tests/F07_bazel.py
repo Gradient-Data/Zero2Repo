@@ -34,6 +34,7 @@ def test_bazel_dependency_and_toolchain_usage(tmp_path):
     source = source.replace('extern char usage_link_value;',
                             'extern char usage_link_value, caller_link_value;')
     write_file(root / 'main.c', source)
+    write_file(root / 'probe.cc', '#if TOOLCHAIN_CXX != 5\n#error Caller C++ flags were not applied\n#endif\n')
     write_file(root / 'WORKSPACE', '''load("//velmora:dependencies.bzl", "load_velmora_dependencies")
 load_velmora_dependencies()
 ''')
@@ -43,7 +44,7 @@ load_velmora_dependencies()
 )
 config_setting(name="debug", values={"compilation_mode": "dbg", "compiler": "consumer-gcc", "cpu": "consumer-cpu"})
 cc_binary(
-    name="app", srcs=["main.c"], deps=["@nativeusage//:nativeusage"],
+    name="app", srcs=["main.c", "probe.cc"], deps=["@nativeusage//:nativeusage"],
     defines=select({":debug": ["SELECTED_CONFIGURATION=19"], "//conditions:default": ["SELECTED_CONFIGURATION=31"]}),
 )
 ''')
@@ -51,6 +52,7 @@ cc_binary(
         cli_success(client, 'install', root, '-nr', *CMAKE_SETTINGS,
                     '-s', 'build_type='+configuration,
                     '-c', 'tools.build:cflags=["-DTOOLCHAIN_COMPILE=13"]',
+                    '-c', 'tools.build:cxxflags=["-DTOOLCHAIN_CXX=5"]',
                     '-c', 'tools.build:exelinkflags=["-Wl,--defsym,caller_link_value=17"]')
         native_command(client, root, str(bazel), '--batch',
                        '--output_user_root='+str(tmp_path / 'bazel-state'),

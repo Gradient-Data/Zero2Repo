@@ -80,8 +80,9 @@ def boundary_compilation(tmp_path_factory):
     )
 
 
-def boundary_atom_cases(text, atom, accepts, mode, is_word):
-    """Constrain one-unit atoms using independent membership and adjacency."""
+def boundary_atom_cases(text, atom, accepts, mode, is_word, *,
+                        repeat="", minimum=1, maximum=1):
+    """Select spans from independent unit membership, counts and adjacency."""
     units = list(text.encode()) if mode == "Ascii" else list(text)
     spans = ([[i, i + 1] for i in range(len(units))] if mode == "Ascii"
              else scalar_spans(text))
@@ -91,16 +92,28 @@ def boundary_atom_cases(text, atom, accepts, mode, is_word):
     for before, after in ((True, None), (False, None), (None, True),
                           (None, False), (True, True), (False, False)):
         pattern = (("\\b" if before else "\\B") if before is not None else "")
-        pattern += atom
+        pattern += atom + repeat
         pattern += (("\\b" if after else "\\B") if after is not None else "")
-        expected = []
-        for i, unit in enumerate(units):
-            if not accepts(chr(unit) if mode == "Ascii" else unit):
-                continue
+        expected, i = [], 0
+        while i < len(units):
             left = membership[i - 1] if i else False
-            right = membership[i + 1] if i + 1 < len(units) else False
             begins = left != membership[i]
-            ends = membership[i] != right
-            if (before is None or begins == before) and (after is None or ends == after):
-                expected.append(spans[i])
+            ends = []
+            limit = len(units) if maximum is None else min(len(units), i + maximum)
+            for j in range(i + 1, limit + 1):
+                unit = units[j - 1]
+                if not accepts(chr(unit) if mode == "Ascii" else unit):
+                    break
+                right = membership[j] if j < len(units) else False
+                finishes = membership[j - 1] != right
+                if (j - i >= minimum and
+                        (before is None or begins == before) and
+                        (after is None or finishes == after)):
+                    ends.append(j)
+            if ends:
+                j = max(ends)
+                expected.append([spans[i][0], spans[j - 1][1]])
+                i = j
+            else:
+                i += 1
         yield option_request(pattern, actions, mode), [expected]

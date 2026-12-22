@@ -14,9 +14,11 @@ def test_programmatic_paragraphs_and_reading_order(tmp_path):
                   'Moss grows near the stone gate.']
     # Reverse the order and change content as well: neither alphabetical order
     # nor a fixed document can stand in for the caller's document tree.
+    # The longer scenario also exercises retention across multiple pages.
     scenarios = [(paragraphs, (420, 560)),
-                 ([paragraphs[2], 'Silver bells ring at noon.', paragraphs[0]],
-                  (500, 640))]
+                 ([paragraphs[2], 'Silver bells ring at noon.', paragraphs[0]] +
+                  ['Record {} describes a different caller supplied observation.'
+                   .format(index) for index in range(37)], (500, 640))]
     for index, (content, page_size) in enumerate(scenarios):
         destination = tmp_path / ('programmatic-{}'.format(index))
         result = call_public(render_plain_article, destination, content,

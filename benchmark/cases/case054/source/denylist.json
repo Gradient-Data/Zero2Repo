@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "case_id": "case054",
+  "ecosystem": "source",
+  "install_ban": [
+    "ledger",
+    "ledger/ledger",
+    "python3-ledger"
+  ],
+  "import_ban": [
+    "ledger",
+    "ledger/",
+    "ledger::",
+    "libledger"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban upstream Ledger source, distro packages, Python bindings and C++ identifiers; allow CMake, Ninja, Boost, GMP, MPFR, ICU, libedit, GPGME, Python and other infrastructure. Base-image probes found no Python, Node, Perl or system accounting equivalent; the prepared original image is unavailable at Init, and the recipe adds only build/runtime dependencies."
+}

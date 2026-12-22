@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import write_text
-from F04_helpers import require_native_failure
+from F00_delivery_support import require_native_failure
 from F12_helpers import prepare_native, prepare_c_native, wrapped_values, translated_values
 
 

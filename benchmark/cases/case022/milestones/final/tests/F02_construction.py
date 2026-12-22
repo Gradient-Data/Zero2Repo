@@ -42,7 +42,11 @@ def test_inferred_and_explicit_schemas():
                'nested': [{'tags': ['a', 'b']}, {'tags': []}, {'tags': ['c']}]}
     dataset = Dataset.from_dict(columns)
     assert dataset[:] == columns
-    assert dataset.features['integer'].dtype in {'int8', 'int16', 'int32', 'int64', 'uint8', 'uint16', 'uint32', 'uint64'}
+    integer_type = dataset.features['integer'].dtype
+    assert integer_type in {'int8', 'int16', 'int32', 'int64'}
+    width = int(integer_type[3:])
+    assert all(-(2 ** (width - 1)) <= value < 2 ** (width - 1)
+               for value in columns['integer'] if value is not None)
     assert dataset.features['fraction'].dtype in {'float16', 'float32', 'float64'}
     for name, dtype in [('boolean', 'bool'), ('text', 'string'), ('binary', 'binary'), ('empty', 'null')]:
         assert dataset.features[name] == Value(dtype)
@@ -128,6 +132,11 @@ def test_distinct_scalar_values_per_split():
     second = Dataset.from_dict({'number': [9, 9, None], 'text': ['z', 'z', None]})
     for name, expected in [('number', [4, None, -2]), ('text', ['b', 'a', None])]:
         assert Counter(first.unique(name)) == Counter(expected)
+    # Distinct values belong to the logical selection, not its backing table.
+    selected = first.select([3, 0, 3])
+    for name, expected in [('number', [-2, 4]), ('text', [None, 'b'])]:
+        assert Counter(selected.unique(name)) == Counter(expected)
+    assert Counter(first.unique('number')) == Counter([4, None, -2])
     splits = DatasetDict({'first': first, 'second': second})
     for name, expected in [('number', {'first': [4, None, -2], 'second': [9, None]}),
                            ('text', {'first': ['b', 'a', None], 'second': ['z', None]})]:

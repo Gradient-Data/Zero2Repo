@@ -1,0 +1,8 @@
+{
+  "version": "4.0.15",
+  "release_revision": "b412b6307e541b93dd93f01b61181e15c17302ec",
+  "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/b412b6307e541b93dd93f01b61181e15c17302ec/wasm-binaries.tar.xz",
+  "checksum": "md5-WdOlpq0po1fLXhSYolKKVw==",
+  "size": 353229388,
+  "checksum_source": "Official object x-goog-hash response header; generation 1758070450856931"
+}

@@ -13,11 +13,13 @@ def test_function_correspondence_and_relocation(tmp_path):
     assert diff.unmatched_functions == ({removed}, set())
     unchanged = {address_pair(left, right, name) for name in ('_start', 'caller', 'leaf')}
     assert unchanged <= set(diff.identical_functions)
+    assert address_pair(left, right, 'operation') not in set(diff.identical_functions)
     # Reverse the same comparison to exercise the other unmatched carrier.
     reverse = right.analyses.BinDiff(left, cfg_a=diff.cfg_b, cfg_b=diff.cfg_a)
     assert set(reverse.function_matches) == {(b, a) for a, b in expected}
     assert reverse.unmatched_functions == (set(), {removed})
     assert {(b, a) for a, b in unchanged} <= set(reverse.identical_functions)
+    assert address_pair(right, left, 'operation') not in set(reverse.identical_functions)
 
 
 def test_matched_block_operation_changes(tmp_path):

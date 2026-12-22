@@ -102,6 +102,17 @@ def test_union_selection_and_contextual_attribution(collection_api):
                           [[0, 1, 0], [11, 12, 1], [13, 14, 2], [16, 17, 3]]),
                          (b"xq r! s1 tx", [], [])], classify=True),
     ]
+    # Membership and occurrence attribution must both retain declaration
+    # identity above a single machine word. Derive offsets from literal pieces.
+    patterns = [f"v{i};" for i in range(80)]
+    indices = [71, 2, 79, 2]
+    data, tagged = b"", []
+    for index in indices:
+        piece = patterns[index].encode()
+        tagged.append([len(data), len(data) + len(piece), index])
+        data += piece
+    cases.append(collection_case(patterns,
+                 [(data, sorted(set(indices)), tagged)], classify=True))
     assert_success_cases(collection_api, cases)
 
 
@@ -114,6 +125,12 @@ def test_empty_collections_and_nullable_members(collection_api):
         collection_case(["q", "r*", ""], [(b"", [1, 2], [[0, 0, 1]])], classify=True),
         collection_case(["", "q", "r*"], [(b"", [0, 2], [[0, 0, 0]])], classify=True),
     ]
+    # Nullable members also contribute empty occurrences on nonempty input,
+    # after consuming occurrences and at the final input position.
+    cases.append(collection_case(["q", "r*", ""], [
+        (b"qq!", [0, 1, 2], [[0, 1, 0], [1, 2, 0], [2, 2, 1], [3, 3, 1]]),
+        (b"!rr?", [1, 2], [[0, 0, 1], [1, 3, 1], [3, 3, 1], [4, 4, 1]]),
+    ], classify=True))
     assert_success_cases(collection_api, cases)
 
 

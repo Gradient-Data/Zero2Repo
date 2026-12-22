@@ -34,6 +34,13 @@ def test_context_polarity_position_and_extent(matching):
         # A context that accepts the empty string always occurs.
         ("(?<!a*)b", [(b"b", []), (b"ab", [])]),
         ("(?<!x?)b", [(b"b", []), (b"xb", [])]),
+        # Nullable contexts occur even when no context bytes can be consumed.
+        # Positive assertions therefore succeed and negative assertions fail,
+        # at both leading and trailing assertion positions.
+        ("a(?=b*)", [(b"a!aba", [[0, 1], [2, 3], [4, 5]]), (b"", [])]),
+        ("a(?!b*)", [(b"a!aba", []), (b"a", [])]),
+        ("(?!x?)b", [(b"b xb", []), (b"", [])]),
+        ("(?<=a*)b", [(b"b!ab", [[0, 1], [3, 4]])]),
         # A leading negative lookahead excludes candidates starting there.
         ("(?!a)[ab]", [(b"ab", [[1, 2]])]),
         ("(?!ab)[a-z]{2}", [(b"abacab", [[1, 3], [3, 5]])]),

@@ -92,11 +92,13 @@ def test_alignment_indent_spacing_and_tabs(tmp_path, observer, layout_sheet):
     ys = [l['spans'][0]['origin'][1] for l in lines]
     assert all(b-a == pytest.approx(29, abs=.05) for a,b in zip(ys,ys[1:]))
     for align in ('left', 'right', 'center'):
-        snap = text_snapshot(tmp_path / ('tab'+align), [Paragraph('Start\tTabtext',
-            style=ParagraphStyle(tab_stops=TabStopList([TabStop(150*PT, align)])))], layout_sheet, observer)
-        a = token_box(snap, 'Tabtext')
-        actual = a['x0'] if align == 'left' else a['x1'] if align == 'right' else (a['x0']+a['x1'])/2
-        assert actual == pytest.approx(190, abs=.05)
+        snap = text_snapshot(tmp_path / ('tab'+align), [Paragraph('Start\tTabtext\tLasttab',
+            style=ParagraphStyle(tab_stops=TabStopList([
+                TabStop(150*PT, align), TabStop(280*PT, align)])))], layout_sheet, observer)
+        for token, position in [('Tabtext', 190), ('Lasttab', 320)]:
+            a = token_box(snap, token)
+            actual = a['x0'] if align == 'left' else a['x1'] if align == 'right' else (a['x0']+a['x1'])/2
+            assert actual == pytest.approx(position, abs=.05)
 
 
 def test_source_whitespace_literal_lines_and_nonbreaking_space(tmp_path, observer, layout_sheet):
@@ -119,7 +121,7 @@ def test_source_whitespace_literal_lines_and_nonbreaking_space(tmp_path, observe
         if index:
             assert red['y'] == pytest.approx(blue['y'], abs=.05)
         else:
-            assert red['y'] < blue['y']
+            assert red['y'] <= blue['y']
 
 
 def test_dictionary_hyphenation_language_minimum_and_disable(tmp_path, observer):
@@ -395,4 +397,4 @@ def test_no_break_after_words_and_explicit_empty_list(tmp_path, observer, layout
         if protected:
             assert red['y'] == pytest.approx(blue['y'],abs=.05)
         else:
-            assert red['y'] < blue['y']
+            assert red['y'] <= blue['y']

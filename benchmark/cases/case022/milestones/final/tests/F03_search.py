@@ -1,6 +1,7 @@
 # feature: F03
 """Acceptance checks for public dataset search and attached index lifecycle."""
 import importlib.util
+import json
 import socket
 
 import faiss
@@ -9,7 +10,7 @@ from velnora import Dataset, load_from_disk
 from velnora.arrow_dataset import DatasetTransformationNotAllowedError
 from velnora.search import MissingIndex
 
-from _helpers import observe
+from _helpers import observe, run_python
 from F01_helpers import assert_invalid
 from F03_helpers import assert_ranked_examples, assert_ranked_hits
 
@@ -90,6 +91,24 @@ def test_index_lifecycle_and_validation(tmp_path):
     restored.load_faiss_index('restored', str(path))
     assert restored.list_indexes() == ['restored']
     assert_ranked_examples(restored.get_nearest_examples('restored', query, k=4), list(restored), expected, 4)
+    # A fresh interpreter has no in-memory index from the saving process.
+    result = run_python(r'''
+import json
+import sys
+import numpy as np
+from velnora import Dataset
+dataset = Dataset.from_dict(json.loads(sys.argv[2]))
+dataset.load_faiss_index('disk', sys.argv[1])
+found = dataset.get_nearest_examples('disk', np.array([1, 0], dtype='float32'), k=4)
+print(json.dumps({'scores': [float(score) for score in found.scores],
+                  'examples': found.examples}))
+''', args=(str(path), json.dumps(columns)), timeout=60)
+    assert result.returncode == 0, result.stdout + result.stderr
+    persisted = json.loads(result.stdout)
+    keys = persisted['examples']['id']
+    assert_ranked_hits(persisted['scores'], keys, expected, 4)
+    assert persisted['examples'] == {
+        column: [values[key] for key in keys] for column, values in columns.items()}
     for size in (3, 5):
         incompatible = Dataset.from_dict({'id': list(range(size))})
         assert_invalid(lambda: incompatible.load_faiss_index('wrong', str(path)), (ValueError,))
@@ -99,6 +118,7 @@ def test_attached_indexes_restrict_operations(tmp_path):
     dataset = Dataset.from_dict({'id': [5, 1, 8, 3, 6, 2], 'vector': [[x, 0] for x in range(6)]})
     original = list(dataset)
     dataset.add_faiss_index('vector')
+    dataset.add_faiss_index('vector', index_name='remaining')
     operations = [
         lambda: dataset.select([4, 1]),
         lambda: dataset.filter(lambda row: row['id'] > 4),
@@ -107,10 +127,15 @@ def test_attached_indexes_restrict_operations(tmp_path):
         lambda: dataset.train_test_split(test_size=2, seed=31),
         lambda: dataset.shard(num_shards=2, index=1),
     ]
-    for operation in operations:
-        assert_invalid(operation, (DatasetTransformationNotAllowedError,))
-    assert_invalid(lambda: dataset.save_to_disk(str(tmp_path / 'blocked')), (ValueError,))
-    dataset.drop_index('vector')
+    # Restrictions depend on any attached index, including the last custom name.
+    for removed in ('vector', 'remaining'):
+        attached = set(dataset.list_indexes())
+        for operation in operations:
+            assert_invalid(operation, (DatasetTransformationNotAllowedError,))
+            assert list(dataset) == original
+            assert set(dataset.list_indexes()) == attached
+        assert_invalid(lambda: dataset.save_to_disk(str(tmp_path / 'blocked')), (ValueError,))
+        dataset.drop_index(removed)
     assert list(dataset.select([4, 1])) == [original[4], original[1]]
     assert list(dataset.filter(lambda row: row['id'] > 4)) == [row for row in original if row['id'] > 4]
     assert list(dataset.sort('id')) == sorted(original, key=lambda row: row['id'])
@@ -144,14 +169,9 @@ def test_unavailable_search_support():
             return dataset.get_nearest_examples('text', 'cedar', k=1)
 
         result = observe(text_search, timeout=30)
-    if result.error is not None:
-        assert isinstance(result.error, errors), repr(result.error)
-    else:
-        # An implementation with independent built-in support may still work.
-        assert result.value.examples['id'] == [0]
-        assert result.value.examples['text'] == ['cedar']
-        assert len(result.value.scores) == 1
-        assert np.isfinite(result.value.scores[0])
+    # An explicitly selected endpoint must not be ignored in favor of a local
+    # answer when that service is unavailable (FP-03.05).
+    assert isinstance(result.error, errors), repr(result.error)
 
 
 def test_elasticsearch_matching_and_reattachment():

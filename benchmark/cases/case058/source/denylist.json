@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "case_id": "case058",
+  "ecosystem": "cargo",
+  "install_ban": [
+    "jitexpr",
+    "ownedbytes",
+    "tantivy",
+    "tantivy-bitpacker",
+    "tantivy-cli",
+    "tantivy-columnar",
+    "tantivy-columnar-cli",
+    "tantivy-columnar-inspect",
+    "tantivy-common",
+    "tantivy-py",
+    "tantivy-sstable",
+    "tantivy-stacker",
+    "tantivy-tokenizer-api"
+  ],
+  "import_ban": [
+    "jitexpr::",
+    "ownedbytes::",
+    "tantivy::",
+    "tantivy_bitpacker::",
+    "tantivy_columnar::",
+    "tantivy_common::",
+    "tantivy_sstable::",
+    "tantivy_stacker::",
+    "tantivy_tokenizer_api::"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban Tantivy, its implementation workspace crates, companion CLIs and Python binding; allow Rust/Cargo, standard libraries, SQLite and provided dependencies including tantivy-fst and tantivy-query-grammar; original-image probes of both Python interpreters, Node, Perl and system packages/binaries found no bundled Tantivy-equivalent search engine."
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case044",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "python3 /env-assets/install.py",
+    "build_command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDEPS_FETCH_DIR=/opt/build-deps -DENABLE_OPENSSL=ON -DPORTABLE=1 -DNINJA_MAKE_JOBS=4 && cmake --build build --parallel 4"
+  }
+}

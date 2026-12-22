@@ -85,7 +85,8 @@ async def test_f15_t07(tmp_path):
         'protected': S3Mount(bucket='bucket', access_key_id='application-key',
             secret_access_key='application-secret',
             mount_strategy=InContainerMountStrategy(pattern=MountpointMountPattern())),
-        'other': S3Mount(bucket='public-bucket',
+        'other': S3Mount(bucket='other-bucket', access_key_id='other-key',
+            secret_access_key='other-secret',
             mount_strategy=InContainerMountStrategy(pattern=MountpointMountPattern())),
     })
     with pytest.raises(MountConfigError):
@@ -93,7 +94,12 @@ async def test_f15_t07(tmp_path):
     wrong_mount = scoped.with_in_container_mount_credential_exposure_acknowledged('other')
     with pytest.raises(MountConfigError):
         await bounded(client.create(manifest=wrong_mount))
-    acknowledged = scoped.with_in_container_mount_credential_exposure_acknowledged('protected')
+    # Both mounts carry their own credentials (a credential-less mount may run on ambient authority, which
+    # the documents leave open), so each needs its own acknowledgement and one never stands in for the other.
+    protected_only = scoped.with_in_container_mount_credential_exposure_acknowledged('protected')
+    with pytest.raises(MountConfigError):
+        await bounded(client.create(manifest=protected_only))
+    acknowledged = protected_only.with_in_container_mount_credential_exposure_acknowledged('other')
     session = await bounded(client.create(manifest=acknowledged))
     payload = client.serialize_session_state(session.state)
     stored = payload['manifest']['entries']['protected']
@@ -112,11 +118,11 @@ async def test_f15_t07(tmp_path):
             account_key='application-account-key',
             mount_strategy=InContainerMountStrategy(pattern=FuseMountPattern())),
     })
-    for incomplete in (both,
-            both.with_in_container_mount_credential_exposure_acknowledged('protected'),
-            both.with_in_container_mount_broad_credential_exposure_acknowledged('protected')):
-        with pytest.raises(MountConfigError):
-            await bounded(client.create(manifest=incomplete))
+    # Whether an account key counts as mount-scoped authority, broad authority or both is not fixed by the
+    # documents, so only the readings every interpretation shares are checked: no acknowledgement is refused,
+    # both acknowledgements are accepted.
+    with pytest.raises(MountConfigError):
+        await bounded(client.create(manifest=both))
     complete = both.with_in_container_mount_credential_exposure_acknowledged('protected')
     complete = complete.with_in_container_mount_broad_credential_exposure_acknowledged('protected')
     session = await bounded(client.create(manifest=complete))

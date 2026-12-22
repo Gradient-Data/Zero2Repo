@@ -116,6 +116,9 @@ def test_categorical_invalid_values_and_unknown_label():
     assert_invalid(lambda: typed_values(['missing'], label), (ValueError,))
     for index in (-1, -2, 2):
         assert_invalid(lambda: label.int2str(index), (ValueError,))
+        # Iterable conversion must validate every element, including later ones.
+        assert_invalid(lambda: label.int2str([0, index, 1]), (ValueError,))
+    assert_invalid(lambda: label.str2int(['left', 'missing', 'right']), (ValueError,))
 
 
 def test_translation_associations_and_allowed_languages():

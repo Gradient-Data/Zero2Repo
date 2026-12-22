@@ -57,6 +57,9 @@ def test_event_callbacks_expose_execution(tmp_path):
     assert final.solver.eval_one(final.memory.load(0x600000, 8, endness='Iend_LE')) == 18
     assert (0x600000, 11) in events['mem_read']
     assert (0x600000, 18) in events['mem_write']
+    assert (0x600010, 29) in events['mem_read']
+    assert (0x600010, 33) in events['mem_write']
+    assert final.solver.eval_one(final.memory.load(0x600010, 8, endness='Iend_LE', inspect=False)) == 33
     assert (project.arch.registers['rax'][0], 18) in events['reg_write']
     assert (project.arch.registers['rdi'][0], 0x600000) in events['reg_read']
     assert (symbol_address(project, 'write_site'),) in events['instruction']

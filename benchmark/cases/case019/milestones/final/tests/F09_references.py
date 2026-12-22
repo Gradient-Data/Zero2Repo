@@ -63,6 +63,12 @@ def test_bound_number_formats_and_cycles(tmp_path, observer):
         'uppercase roman': ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'],
         'symbol': ['*','†','‡','§','‖','¶','#','**','††','‡‡','§§','‖‖','¶¶','##','***'],
         None: ['','','']}
+    # Extend beyond the small Roman prefix with an independent tens/ones table.
+    roman = [('','X','XX','XXX','XL','L')[number//10] +
+             ('','I','II','III','IV','V','VI','VII','VIII','IX')[number%10]
+             for number in range(1, 55)]
+    vectors['lowercase roman'] = [label.lower() for label in roman]
+    vectors['uppercase roman'] = roman
     for index,(fmt,labels) in enumerate(vectors.items()):
         rows=[Paragraph(f'Formatrow{i:02d}',style=ParagraphStyle(number_format=fmt,
             label_prefix=SingleStyledText('Pre'),label_suffix=SingleStyledText('Post '))) for i in range(len(labels))]

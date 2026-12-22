@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "case_id": "case060",
+  "ecosystem": "cargo",
+  "install_ban": [
+    "salsa",
+    "salsa-macro-rules",
+    "salsa-macros"
+  ],
+  "import_ban": [
+    "salsa",
+    "salsa_macro_rules",
+    "salsa_macros"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban only the upstream Salsa crate and its two companion macro crates and Rust import roots; allow Rust/Cargo, standard libraries, and all provided dependencies; no runtime equivalents found in the locked base image or declared installation assets (original recipe image metadata is unavailable)."
+}

@@ -119,7 +119,7 @@ def _record_future_revision(repo, major):
         database.execute("UPDATE alembic_version SET version_num = ?",
                          ("f" + uuid.uuid4().hex[:11],))
         database.execute("INSERT INTO velnora_version (id, version, timestamp) "
-                         "VALUES (?, ?, '2099-01-01 00:00:00')", (str(uuid.uuid4()), major))
+                         "VALUES (?, ?, '2099-01-01 00:00:00')", (uuid.uuid4().int >> 66, major))
         database.commit()
     finally:
         database.close()

@@ -211,6 +211,9 @@ async def test_f13_t06(tmp_path):
             if kind == "shell" and mode.endswith("deny"):
                 assert output["output"][0]["outcome"] == {"type": "exit", "exit_code": 1}
                 assert output["output"][0]["stderr"]
+            elif kind == "shell":
+                # shell_call_output carries no status; an approved command reports its own exit.
+                assert output["output"][0]["outcome"] == {"type": "exit", "exit_code": 0}
             else:
                 assert output["status"] == ("failed" if mode.endswith("deny") else "completed")
             if mode.endswith("deny"):
@@ -231,6 +234,8 @@ async def test_f13_t06(tmp_path):
             if kind == "shell" and not approved:
                 assert local_output(result, output_kind)["output"][0]["outcome"] == {"type": "exit", "exit_code": 1}
                 assert local_output(result, output_kind)["output"][0]["stderr"]
+            elif kind == "shell":
+                assert local_output(result, output_kind)["output"][0]["outcome"] == {"type": "exit", "exit_code": 0}
             else:
                 assert local_output(result, output_kind)["status"] == ("completed" if approved else "failed")
             wrapper = result.context_wrapper
@@ -241,6 +246,8 @@ async def test_f13_t06(tmp_path):
             if kind == "shell" and not approved:
                 assert local_output(later, output_kind)["output"][0]["outcome"] == {"type": "exit", "exit_code": 1}
                 assert local_output(later, output_kind)["output"][0]["stderr"]
+            elif kind == "shell":
+                assert local_output(later, output_kind)["output"][0]["outcome"] == {"type": "exit", "exit_code": 0}
             else:
                 assert local_output(later, output_kind)["status"] == ("completed" if approved else "failed")
             if approved:

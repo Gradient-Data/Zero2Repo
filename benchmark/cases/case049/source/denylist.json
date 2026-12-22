@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "case_id": "case049",
+  "ecosystem": "cargo",
+  "install_ban": [
+    "cocogitto",
+    "cocogitto-dependency-resolver"
+  ],
+  "import_ban": [
+    "cocogitto",
+    "cocogitto_dependency_resolver"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban the upstream Cocogitto Cargo package and companion dependency resolver and their Rust import roots; allow Rust/Cargo, Git, conventional_commit_parser, cog_schemars, semver and other provided dependencies. Original recipe image probes of both Python installations, Node built-ins and global packages, Perl modules, vendored Rust crates and system packages/commands found no bundled product equivalent."
+}

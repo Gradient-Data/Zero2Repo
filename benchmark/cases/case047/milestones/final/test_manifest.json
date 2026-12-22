@@ -1,0 +1,115 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_database_files.py",
+    "tests/F01_helpers.py",
+    "tests/F02_alternative_storage.py",
+    "tests/F02_helpers.py",
+    "tests/F03_data_types.py",
+    "tests/F03_helpers.py",
+    "tests/F04_helpers.py",
+    "tests/F04_write_transactions.py",
+    "tests/F05_helpers.py",
+    "tests/F05_named_tables.py",
+    "tests/F06_durability.py",
+    "tests/F06_helpers.py",
+    "tests/F07_helpers.py",
+    "tests/F07_snapshot_reads.py",
+    "tests/F08_helpers.py",
+    "tests/F08_process_sharing.py",
+    "tests/F09_records.py",
+    "tests/F10_ordered_scans.py",
+    "tests/F10_traversal_errors.py",
+    "tests/F11_cursors.py",
+    "tests/F12_multimap.py",
+    "tests/F13_savepoints.py",
+    "tests/F14_integrity.py",
+    "tests/F15_helpers.py",
+    "tests/F15_storage_usage.py",
+    "tests/F16_compaction.py",
+    "tests/F17_records.py",
+    "tests/F18_compatibility.py",
+    "tests/F19_contexts.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "PYTHONPATH=crates/velnora-python python3 -m pytest -q -p no:cacheprovider tests/F01_database_files.py tests/F01_helpers.py tests/F02_alternative_storage.py tests/F02_helpers.py tests/F03_data_types.py tests/F03_helpers.py tests/F04_helpers.py tests/F04_write_transactions.py tests/F05_helpers.py tests/F05_named_tables.py tests/F06_durability.py tests/F06_helpers.py tests/F07_helpers.py tests/F07_snapshot_reads.py tests/F08_helpers.py tests/F08_process_sharing.py tests/F09_records.py tests/F10_ordered_scans.py tests/F10_traversal_errors.py tests/F11_cursors.py tests/F12_multimap.py tests/F13_savepoints.py tests/F14_integrity.py tests/F15_helpers.py tests/F15_storage_usage.py tests/F16_compaction.py tests/F17_records.py tests/F18_compatibility.py tests/F19_contexts.py tests/_helpers.py",
+  "test_command_template": "PYTHONPATH=crates/velnora-python python3 -m pytest -q -p no:cacheprovider {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_database_files.py",
+      "tests/F01_helpers.py"
+    ],
+    "F02": [
+      "tests/F02_alternative_storage.py",
+      "tests/F02_helpers.py"
+    ],
+    "F03": [
+      "tests/F03_data_types.py",
+      "tests/F03_helpers.py"
+    ],
+    "F04": [
+      "tests/F04_helpers.py",
+      "tests/F04_write_transactions.py"
+    ],
+    "F05": [
+      "tests/F05_helpers.py",
+      "tests/F05_named_tables.py"
+    ],
+    "F06": [
+      "tests/F06_durability.py",
+      "tests/F06_helpers.py"
+    ],
+    "F07": [
+      "tests/F07_helpers.py",
+      "tests/F07_snapshot_reads.py"
+    ],
+    "F08": [
+      "tests/F08_helpers.py",
+      "tests/F08_process_sharing.py"
+    ],
+    "F09": [
+      "tests/F09_records.py"
+    ],
+    "F10": [
+      "tests/F10_ordered_scans.py",
+      "tests/F10_traversal_errors.py"
+    ],
+    "F11": [
+      "tests/F11_cursors.py"
+    ],
+    "F12": [
+      "tests/F12_multimap.py"
+    ],
+    "F13": [
+      "tests/F13_savepoints.py"
+    ],
+    "F14": [
+      "tests/F14_integrity.py"
+    ],
+    "F15": [
+      "tests/F15_helpers.py",
+      "tests/F15_storage_usage.py"
+    ],
+    "F16": [
+      "tests/F16_compaction.py"
+    ],
+    "F17": [
+      "tests/F17_records.py"
+    ],
+    "F18": [
+      "tests/F18_compatibility.py"
+    ],
+    "F19": [
+      "tests/F19_contexts.py"
+    ]
+  },
+  "support_files": [
+    "tests/F18_fixtures",
+    "tests/F18_legacy_v1.velnora"
+  ]
+}

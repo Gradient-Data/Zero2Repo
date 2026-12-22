@@ -146,11 +146,15 @@ def test_f09_t04(tmp_path):
         return handle
 
     @task(namespace='f09.branches')
-    def workflow(left):
-        handle = initialize()
+    def fan_out(handle, left):
+        # fork is a Handle method (Contract); calling it on a deferred value is not a documented operation
         return finish(merge_handles([
             dependent(branch(handle.fork('left'), 'left', left), 'left'),
             dependent(branch(handle.fork('right'), 'right', 11), 'right')]))
+
+    @task(namespace='f09.branches')
+    def workflow(left):
+        return fan_out(initialize(), left)
 
     run_value_workflow(scheduler, workflow(5))
     state, effects = resource_snapshot(database)

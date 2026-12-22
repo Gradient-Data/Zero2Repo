@@ -1,0 +1,7 @@
+{
+  "name": "Chrome for Testing",
+  "version": "155.0.8059.79",
+  "version_source": "Locked puppeteer-core 25.14.0 lib/puppeteer/revisions.js",
+  "url": "https://storage.googleapis.com/chrome-for-testing-public/155.0.8059.79/linux64/chrome-linux64.zip",
+  "sha256": "bcd9a79130d7e44d70f93be87042e9bcee7fe0f0b3898e06b8c9bed5fb619dcd"
+}

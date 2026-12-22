@@ -2,7 +2,7 @@
 """Public parameter-domain workloads and learning observations."""
 import torch
 import velnora
-from torch.distributions import constraints
+from velnora.distributions import constraints
 from F01_helpers import assert_close
 
 

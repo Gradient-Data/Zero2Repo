@@ -97,7 +97,7 @@ func inspect(x any) int {
 }
 type Extra int
 func (e Extra) Get() int { return int(e)+7 }
-var recovered, reached bool
+var recovered, reached = false, false
 func unchecked(x any) (result int) {
     recovered, reached = false, false
     result = 61

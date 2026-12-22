@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from F00_oracle import host_numpy as np
-from F01_helpers import translate_and_observe
-from F02_helpers import python_namespace, require_scalar
-from F11_helpers import check_array_cases, require_array_result, uniform_sample, require_term_sum, composite_reference, require_composite_result
+from F00_source_support import translate_and_observe
+from F00_scalar_support import python_namespace, require_scalar
+from F00_array_support import check_array_cases, require_array_result, uniform_sample, require_term_sum, composite_reference, require_composite_result, require_pair_distribution
 
 
 def test_creation_from_shapes_and_sequences(tmp_path):
@@ -71,6 +71,7 @@ def create(a: 'float[:,:](order=F)'):
                 unchanged[changed] = False
                 np.testing.assert_array_equal(observed[unchanged], reference[unchanged])
             assert actual[6].shape == expected[6].shape and actual[6].dtype == expected[6].dtype
+            assert actual[6].flags.c_contiguous
             for i in (0, 1, 2, 4):
                 assert actual[i].shape == expected[i].shape and actual[i].dtype == expected[i].dtype
                 assert actual[i].flags.f_contiguous
@@ -275,11 +276,15 @@ def narrow_norm(a: 'float32[:,:]'):
                 expected = np.array([composite_reference(row, order=order) for row in rows])
                 if keepdims:
                     expected = expected.reshape((1, -1) if axis == 0 else (-1, 1))
-                require_composite_result(getattr(module, name)(values), expected, values.shape[axis], bits=bits)
+                actual = getattr(module, name)(values)
+                assert actual.dtype == np.dtype(np.float32 if bits == 32 else np.float64)
+                require_composite_result(actual, expected, values.shape[axis], bits=bits)
             for suffix, dtype, bits in (('wide', np.complex128, 64), ('narrow', np.complex64, 32)):
                 values = (a + 1j * (a[::-1] / 2 + .125)).astype(dtype)
                 expected = np.array([composite_reference(row, order=3.5) for row in values])
-                require_composite_result(getattr(module, 'complex_' + suffix)(values), expected, values.shape[1], bits=bits)
+                actual = getattr(module, 'complex_' + suffix)(values)
+                assert actual.dtype == np.dtype(np.float32 if bits == 32 else np.float64)
+                require_composite_result(actual, expected, values.shape[1], bits=bits)
                 # The largest real component is deliberately not the largest
                 # magnitude; neither discarding the imaginary part nor taking
                 # a componentwise maximum can satisfy this observation.
@@ -287,8 +292,9 @@ def narrow_norm(a: 'float32[:,:]'):
                                             [3+4j, -7+8j, 9+1j]], dtype=dtype)
                 expected = np.array([composite_reference(row, order=float('inf'))
                                      for row in infinite_values])
-                require_composite_result(getattr(module, 'largest_' + suffix)(infinite_values),
-                                         expected, infinite_values.shape[1], bits=bits)
+                actual = getattr(module, 'largest_' + suffix)(infinite_values)
+                assert actual.dtype == np.dtype(np.float32 if bits == 32 else np.float64)
+                require_composite_result(actual, expected, infinite_values.shape[1], bits=bits)
     for language in ('c', 'fortran'):
         selected_source = source + ("\ndef negative_norm(a: 'float[:,:]'):\n    from numpy.linalg import norm\n    return norm(a, ord=-2, axis=1)\n\n" if language == 'c' else '')
         translate_and_observe(selected_source, language, tmp_path/'norm'/language, exercise_norms)
@@ -463,6 +469,13 @@ def array(n: int):
             # A repeated request draws new values rather than replaying a sequence.
             if previous is not None and previous.shape == a.shape:
                 assert np.mean(previous == a) < .01
+                require_pair_distribution(np.column_stack((previous.ravel(), a.ravel())), 0, 1)
+                # Independently drawn continuous arrays almost surely have
+                # disjoint samples; a rotation/permutation replays the set.
+                # Even with only 32 random mantissa bits, 16384 samples on
+                # each side have expected overlap below .063, far below this
+                # deliberately generous one-percent threshold.
+                assert np.intersect1d(previous, a).size < .01 * a.size
             previous = a
     translate_and_observe(source,'fortran',tmp_path/'build',exercise)
 
@@ -494,6 +507,18 @@ def array(low: int, high: int, n: int):
             # Independent draws agree elementwise with probability 1/9 only.
             if previous is not None and previous.shape == a.shape:
                 assert np.mean(previous == a) < .2
+                require_pair_distribution(np.column_stack((previous.ravel(), a.ravel())),
+                                          low, high, discrete=True)
+                # Shuffling reuses every category count exactly. Conditional
+                # on a typical first histogram, matching the first seven
+                # bins requires seven binomial counts, each with >3000
+                # remaining trials and point mass <.025. Thus equality has
+                # probability <.025**7 (<7e-12); the atypical tail for fewer
+                # remaining trials is smaller still by a Chernoff bound.
+                changes = [abs(np.count_nonzero(previous == value) -
+                               np.count_nonzero(a == value))
+                           for value in range(low, high)]
+                assert max(changes) > 0, changes
             previous = a
     translate_and_observe(source,'fortran',tmp_path/'build',exercise)
 

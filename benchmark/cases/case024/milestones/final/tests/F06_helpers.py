@@ -194,6 +194,10 @@ def history_action(directory, action, value):
             answer = run_value_workflow(scheduler, pipeline(7))
         elif action == "run":
             answer = run_value_workflow(scheduler, pipeline(value))
+        elif action == "rerun":
+            # Reuse of the pipeline call disabled: its body runs, so its children are called (newly or by
+            # reuse) in this execution under every reading of the documents.
+            answer = run_value_workflow(scheduler, pipeline.options(cache_scope="NONE")(value))
         elif action == "fail":
             from _helpers import run_workflow
             result = run_workflow(scheduler, failing_parent(value))

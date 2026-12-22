@@ -219,6 +219,15 @@ def _load_manifest_runner(case_dir: Path) -> dict[str, Any]:
     return runner
 
 
+def pinned_base_source(public: str) -> str:
+    """Resolve the shared build input from the Dockerfile used by build.sh."""
+    lines = (BASE_IMAGE_DOCKERFILE_DIR / "Dockerfile").read_text().splitlines()
+    source, = [line.removeprefix("ARG FROM_IMAGE=") for line in lines if line.startswith("ARG FROM_IMAGE=")]
+    if source.partition("@")[0] != public or "@sha256:" not in source:
+        raise RecipeLockError(f"No pinned base image for {public}")
+    return source
+
+
 def _ensure_base_image(base_image: str) -> None:
     """Make *base_image* available locally.
 
@@ -241,6 +250,8 @@ def _pull_or_build_base_image(base_image: str) -> None:
         _build_base_image_from_supply(run, base_image)
         return
     from_image = public_base_pull_ref(base_image)
+    if from_image != base_image:
+        from_image = pinned_base_source(from_image)
     print(f"[cbrun] pulling {from_image}", flush=True)
     proc = subprocess.run(["docker", "pull", from_image], **build_output())
     if proc.returncode != 0:
@@ -267,6 +278,7 @@ def _pull_or_build_base_image(base_image: str) -> None:
             "build",
             "--build-arg",
             f"FROM_IMAGE={from_image}",
+            "--secret", "id=bootstrap_ca,src=/etc/ssl/certs/ca-certificates.crt",
             "-t",
             base_image,
             str(BASE_IMAGE_DOCKERFILE_DIR),
@@ -296,6 +308,7 @@ def _build_base_image_from_supply(run, base_image: str) -> None:
         proc = subprocess.run(
             [
                 "docker", "build", *session.build_args(),
+                "--secret", f"id=bootstrap_ca,src={session.hub.ca.bundle}",
                 "--build-arg", f"FROM_IMAGE={from_image}",
                 "-t", base_image, str(BASE_IMAGE_DOCKERFILE_DIR),
             ],
@@ -386,6 +399,17 @@ def _strip_env_image(
             raise RecipeLockError("; ".join(probe.errors))
 
 
+def environment_fingerprint(case_dir: Path) -> str:
+    """Include the mounted install inputs even when the install command is unchanged."""
+    source = case_dir / "source"
+    return digest({
+        "recipe": file_manifest(recipe_lock_path(case_dir)),
+        "runner": _load_manifest_runner(case_dir),
+        "assets": file_manifest(source / "env"),
+        "denylist": file_manifest(_denylist_file(case_dir)),
+    })
+
+
 def _build_env_image(
     case_dir: Path,
     lock: dict[str, Any],
@@ -398,7 +422,11 @@ def _build_env_image(
 
     case_id = case_dir.name
     tag = env_recipe_tag(case_id)
-    if not force and image_exists(tag):
+    fingerprint = environment_fingerprint(case_dir)
+    local_dir = os.environ.get("CBRUN_LOCAL_DOWNLOADS")
+    if local_dir:
+        force = True
+    if not force and image_exists(tag) and image_matches(tag, fingerprint):
         if _image_probe_clean(tag, case_dir):
             print(f"[cbrun] reusing env image {tag}", flush=True)
             return tag
@@ -415,7 +443,13 @@ def _build_env_image(
     run = supply.active()
     with contextlib.ExitStack() as stack:
         session = None
-        if run is not None:
+        if local_dir:
+            from .dependencies import local_downloads
+
+            if run is not None:
+                raise RecipeLockError("CBRUN_LOCAL_DOWNLOADS requires a single direct build without --supply")
+            session = stack.enter_context(local_downloads(case_dir, Path(local_dir)))
+        elif run is not None:
             lock = run.case_lock(case_dir)
             session = stack.enter_context(run.locked(case_id, lock.entries))
         argv = _env_install_argv(case_dir, base_image, runner, container_name, session)
@@ -456,6 +490,7 @@ def _build_env_image(
     # The install command (and with it the proxy settings) would otherwise
     # become the image's default command.
     commit_changes = ["-c", 'CMD ["/bin/bash"]'] if run is not None else []
+    commit_changes.extend(["-c", f"LABEL {FINGERPRINT_LABEL}={fingerprint}"])
     commit = subprocess.run(
         ["docker", "commit", *commit_changes, container_name, pre_tag],
         capture_output=True,
@@ -588,6 +623,15 @@ def _stage_deliverable(
     return tag
 
 
+def ensure_environment_image(case_dir: Path, *, force: bool = False) -> str:
+    """Prepare the recipe environment without embedding any hidden tests."""
+    case_dir = case_dir.resolve()
+    lock = load_lock(case_dir)
+    validate_lock_env_install(lock)
+    runner = resolve_lock_runner(lock, _load_manifest_runner(case_dir))
+    return _build_env_image(case_dir, lock, runner, force=force)
+
+
 def ensure_deliverable_image(
     case_dir: Path | str,
     *,
@@ -599,6 +643,7 @@ def ensure_deliverable_image(
     """
     case_dir = Path(case_dir).resolve()
     tag = deliverable_tag(case_dir.name)
+    force = force or bool(os.environ.get("CBRUN_LOCAL_DOWNLOADS"))
     rebuild_env = force
     if not force and image_exists(tag):
         if not image_matches(tag, deliverable_fingerprint(case_dir)):
@@ -615,10 +660,7 @@ def ensure_deliverable_image(
             )
             rebuild_env = True
 
-    lock = load_lock(case_dir)
-    validate_lock_env_install(lock)
-    runner = resolve_lock_runner(lock, _load_manifest_runner(case_dir))
-    env_tag = _build_env_image(case_dir, lock, runner, force=rebuild_env)
+    env_tag = ensure_environment_image(case_dir, force=rebuild_env)
     return _stage_deliverable(case_dir, env_tag, force=True)
 
 
@@ -631,6 +673,7 @@ def deliverable_fingerprint(case_dir: Path) -> str:
     return digest(
         {
             "staged": staged,
+            "environment": environment_fingerprint(case_dir),
             "staging": staging_shell_command(),
             "lock": lock.read_text(encoding="utf-8") if lock.is_file() else None,
         }

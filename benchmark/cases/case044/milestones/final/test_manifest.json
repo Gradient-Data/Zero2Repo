@@ -1,0 +1,133 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_helpers.py",
+    "tests/F01_service.py",
+    "tests/F02_helpers.py",
+    "tests/F02_namespaces.py",
+    "tests/F03_helpers.py",
+    "tests/F03_keyspace.py",
+    "tests/F04_helpers.py",
+    "tests/F04_strings.py",
+    "tests/F05_hashes.py",
+    "tests/F05_helpers.py",
+    "tests/F06_helpers.py",
+    "tests/F06_lists.py",
+    "tests/F07_helpers.py",
+    "tests/F07_sets.py",
+    "tests/F08_helpers.py",
+    "tests/F08_sorted_geo.py",
+    "tests/F09_helpers.py",
+    "tests/F09_streams.py",
+    "tests/F10_helpers.py",
+    "tests/F10_json.py",
+    "tests/F11_helpers.py",
+    "tests/F11_probabilistic.py",
+    "tests/F12_helpers.py",
+    "tests/F12_timeseries.py",
+    "tests/F13_helpers.py",
+    "tests/F13_search.py",
+    "tests/F14_transactions.py",
+    "tests/F15_helpers.py",
+    "tests/F15_scripting.py",
+    "tests/F16_helpers.py",
+    "tests/F16_pubsub.py",
+    "tests/F17_helpers.py",
+    "tests/F17_replication.py",
+    "tests/F18_cluster.py",
+    "tests/F18_helpers.py",
+    "tests/F19_helpers.py",
+    "tests/F19_portability.py",
+    "tests/F20_helpers.py",
+    "tests/F20_operations.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest -ra -p no:cacheprovider tests/F01_helpers.py tests/F01_service.py tests/F02_helpers.py tests/F02_namespaces.py tests/F03_helpers.py tests/F03_keyspace.py tests/F04_helpers.py tests/F04_strings.py tests/F05_hashes.py tests/F05_helpers.py tests/F06_helpers.py tests/F06_lists.py tests/F07_helpers.py tests/F07_sets.py tests/F08_helpers.py tests/F08_sorted_geo.py tests/F09_helpers.py tests/F09_streams.py tests/F10_helpers.py tests/F10_json.py tests/F11_helpers.py tests/F11_probabilistic.py tests/F12_helpers.py tests/F12_timeseries.py tests/F13_helpers.py tests/F13_search.py tests/F14_transactions.py tests/F15_helpers.py tests/F15_scripting.py tests/F16_helpers.py tests/F16_pubsub.py tests/F17_helpers.py tests/F17_replication.py tests/F18_cluster.py tests/F18_helpers.py tests/F19_helpers.py tests/F19_portability.py tests/F20_helpers.py tests/F20_operations.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest -ra -p no:cacheprovider {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_helpers.py",
+      "tests/F01_service.py"
+    ],
+    "F02": [
+      "tests/F02_helpers.py",
+      "tests/F02_namespaces.py"
+    ],
+    "F03": [
+      "tests/F03_helpers.py",
+      "tests/F03_keyspace.py"
+    ],
+    "F04": [
+      "tests/F04_helpers.py",
+      "tests/F04_strings.py"
+    ],
+    "F05": [
+      "tests/F05_hashes.py",
+      "tests/F05_helpers.py"
+    ],
+    "F06": [
+      "tests/F06_helpers.py",
+      "tests/F06_lists.py"
+    ],
+    "F07": [
+      "tests/F07_helpers.py",
+      "tests/F07_sets.py"
+    ],
+    "F08": [
+      "tests/F08_helpers.py",
+      "tests/F08_sorted_geo.py"
+    ],
+    "F09": [
+      "tests/F09_helpers.py",
+      "tests/F09_streams.py"
+    ],
+    "F10": [
+      "tests/F10_helpers.py",
+      "tests/F10_json.py"
+    ],
+    "F11": [
+      "tests/F11_helpers.py",
+      "tests/F11_probabilistic.py"
+    ],
+    "F12": [
+      "tests/F12_helpers.py",
+      "tests/F12_timeseries.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_search.py"
+    ],
+    "F14": [
+      "tests/F14_transactions.py"
+    ],
+    "F15": [
+      "tests/F15_helpers.py",
+      "tests/F15_scripting.py"
+    ],
+    "F16": [
+      "tests/F16_helpers.py",
+      "tests/F16_pubsub.py"
+    ],
+    "F17": [
+      "tests/F17_helpers.py",
+      "tests/F17_replication.py"
+    ],
+    "F18": [
+      "tests/F18_cluster.py",
+      "tests/F18_helpers.py"
+    ],
+    "F19": [
+      "tests/F19_helpers.py",
+      "tests/F19_portability.py"
+    ],
+    "F20": [
+      "tests/F20_helpers.py",
+      "tests/F20_operations.py"
+    ]
+  }
+}

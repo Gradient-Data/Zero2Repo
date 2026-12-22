@@ -1,0 +1,139 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_helpers.py",
+    "tests/F01_parsing.py",
+    "tests/F02_bundling.py",
+    "tests/F02_helpers.py",
+    "tests/F03_external.py",
+    "tests/F03_helpers.py",
+    "tests/F04_delivery.py",
+    "tests/F04_helpers.py",
+    "tests/F05_helpers.py",
+    "tests/F05_plugins.py",
+    "tests/F06_diagnostics.py",
+    "tests/F07_formats.py",
+    "tests/F07_helpers.py",
+    "tests/F08_helpers.py",
+    "tests/F08_rendering.py",
+    "tests/F09_helpers.py",
+    "tests/F09_treeshaking.py",
+    "tests/F10_helpers.py",
+    "tests/F10_splitting.py",
+    "tests/F11_layout.py",
+    "tests/F12_emission.py",
+    "tests/F12_helpers.py",
+    "tests/F13_helpers.py",
+    "tests/F13_sourcemaps.py",
+    "tests/F14_helpers.py",
+    "tests/F14_jsx.py",
+    "tests/F15_configuration.py",
+    "tests/F15_helpers.py",
+    "tests/F16_helpers.py",
+    "tests/F16_pipelines.py",
+    "tests/F17_helpers.py",
+    "tests/F17_watching.py",
+    "tests/F18_browser.py",
+    "tests/F18_helpers.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest -q -p no:cacheprovider tests/F01_helpers.py tests/F01_parsing.py tests/F02_bundling.py tests/F02_helpers.py tests/F03_external.py tests/F03_helpers.py tests/F04_delivery.py tests/F04_helpers.py tests/F05_helpers.py tests/F05_plugins.py tests/F06_diagnostics.py tests/F07_formats.py tests/F07_helpers.py tests/F08_helpers.py tests/F08_rendering.py tests/F09_helpers.py tests/F09_treeshaking.py tests/F10_helpers.py tests/F10_splitting.py tests/F11_layout.py tests/F12_emission.py tests/F12_helpers.py tests/F13_helpers.py tests/F13_sourcemaps.py tests/F14_helpers.py tests/F14_jsx.py tests/F15_configuration.py tests/F15_helpers.py tests/F16_helpers.py tests/F16_pipelines.py tests/F17_helpers.py tests/F17_watching.py tests/F18_browser.py tests/F18_helpers.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest -q -p no:cacheprovider {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_helpers.py",
+      "tests/F01_parsing.py"
+    ],
+    "F02": [
+      "tests/F02_bundling.py",
+      "tests/F02_helpers.py"
+    ],
+    "F03": [
+      "tests/F03_external.py",
+      "tests/F03_helpers.py"
+    ],
+    "F04": [
+      "tests/F04_delivery.py",
+      "tests/F04_helpers.py"
+    ],
+    "F05": [
+      "tests/F05_helpers.py",
+      "tests/F05_plugins.py"
+    ],
+    "F06": [
+      "tests/F06_diagnostics.py"
+    ],
+    "F07": [
+      "tests/F07_formats.py",
+      "tests/F07_helpers.py"
+    ],
+    "F08": [
+      "tests/F08_helpers.py",
+      "tests/F08_rendering.py"
+    ],
+    "F09": [
+      "tests/F09_helpers.py",
+      "tests/F09_treeshaking.py"
+    ],
+    "F10": [
+      "tests/F10_helpers.py",
+      "tests/F10_splitting.py"
+    ],
+    "F11": [
+      "tests/F11_layout.py"
+    ],
+    "F12": [
+      "tests/F12_emission.py",
+      "tests/F12_helpers.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_sourcemaps.py"
+    ],
+    "F14": [
+      "tests/F14_helpers.py",
+      "tests/F14_jsx.py"
+    ],
+    "F15": [
+      "tests/F15_configuration.py",
+      "tests/F15_helpers.py"
+    ],
+    "F16": [
+      "tests/F16_helpers.py",
+      "tests/F16_pipelines.py"
+    ],
+    "F17": [
+      "tests/F17_helpers.py",
+      "tests/F17_watching.py"
+    ],
+    "F18": [
+      "tests/F18_browser.py",
+      "tests/F18_helpers.py"
+    ]
+  },
+  "support_files": [
+    "tests/F01_acorn.cjs",
+    "tests/F01_acorn_jsx.cjs",
+    "tests/F01_oracle_LICENSE.txt",
+    "tests/F01_xhtml.cjs",
+    "tests/F03_babel_parser.cjs",
+    "tests/F03_oracle_LICENSE.txt",
+    "tests/F07_system_LICENSE.txt",
+    "tests/F07_system_node.cjs",
+    "tests/F13_oracle_LICENSE.txt",
+    "tests/F13_source_map.cjs",
+    "tests/F14_babel.cjs",
+    "tests/F14_oracle_LICENSE.txt"
+  ],
+  "suite_wall_seconds": 4172.64192943403,
+  "judge_timeout_sec": 14400,
+  "suite_wall_measured_on": {
+    "arch": "x86_64",
+    "os": "linux"
+  }
+}

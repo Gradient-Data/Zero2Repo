@@ -13,8 +13,9 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .docker_env import Container, _shq
+from .docker_env import Container, _shq, full_output
 from .images import _agent_user_snippet
+from .workspace import record_workspace
 
 __all__ = [
     "JudgeOutcome",
@@ -112,7 +113,8 @@ def export_app(container: Container, dest: Path) -> Path:
     if not ok:
         raise RuntimeError("could not export candidate /app; refusing to judge an empty replacement")
     workspace = dest / "app"
-    return workspace if workspace.is_dir() else dest
+    record_workspace(workspace)
+    return workspace
 
 
 def import_app(container: Container, host_app: Path) -> None:
@@ -177,7 +179,7 @@ def _install_node_gate(container: Container, env: dict[str, str]) -> None:
         container.cp_to(src, dst)
         container.exec(f"chmod 644 {_shq(dst)}")
     real = container.exec('readlink -f "$(command -v node)" 2>/dev/null || true')
-    found = (real.tail or "").strip().splitlines()
+    found = full_output(real).strip().splitlines()
     real_node = found[-1].strip() if found else ""
     if real.exit_code != 0 or not real_node.startswith("/"):
         raise RuntimeError(
@@ -197,7 +199,7 @@ def _install_node_gate(container: Container, env: dict[str, str]) -> None:
     _probe_node_gate(container, env, real_node)
 
 
-def _node_gate_probe_script(token: str | None, real_node: str) -> str:
+def _node_gate_probe_script(token: str, real_node: str) -> str:
     """Shell that exits non-zero unless both hooks refuse *token* and the shim wins PATH.
 
     The banned import is expected to make node exit 1, so the probe captures
@@ -210,17 +212,16 @@ def _node_gate_probe_script(token: str | None, real_node: str) -> str:
         "trap 'rm -rf \"$D\"' EXIT",
         'mkdir -p "$D/app"',
     ]
-    if token is not None:
-        node = f"{_shq(real_node)} {_NODE_PRELOAD_FLAGS}"
-        lines += [
-            f'printf \'import "%s";\\n\' {_shq(token)} > "$D/app/p.mjs"',
-            f'printf \'require("%s");\\n\' {_shq(token)} > "$D/app/p.cjs"',
-            f'export CODING_BENCH_WORKSPACE="$D/app" CODING_BENCH_IMPORT_BAN={_shq(token)}',
-            f'out="$({node} "$D/app/p.mjs" 2>&1 || true)"',
-            'case "$out" in *CODING_BENCH_IMPORT_BAN*) ;; *) echo "esm hook inactive: $out"; exit 3;; esac',
-            f'out="$({node} "$D/app/p.cjs" 2>&1 || true)"',
-            'case "$out" in *CODING_BENCH_IMPORT_BAN*) ;; *) echo "cjs hook inactive: $out"; exit 4;; esac',
-        ]
+    node = f"{_shq(real_node)} {_NODE_PRELOAD_FLAGS}"
+    lines += [
+        f'printf \'import "%s";\\n\' {_shq(token)} > "$D/app/p.mjs"',
+        f'printf \'require("%s");\\n\' {_shq(token)} > "$D/app/p.cjs"',
+        f'export CODING_BENCH_WORKSPACE="$D/app" CODING_BENCH_IMPORT_BAN={_shq(token)}',
+        f'out="$({node} "$D/app/p.mjs" 2>&1 || true)"',
+        'case "$out" in *CODING_BENCH_IMPORT_BAN*) ;; *) echo "esm hook inactive: $out"; exit 3;; esac',
+        f'out="$({node} "$D/app/p.cjs" 2>&1 || true)"',
+        'case "$out" in *CODING_BENCH_IMPORT_BAN*) ;; *) echo "cjs hook inactive: $out"; exit 4;; esac',
+    ]
     lines += [
         f'found="$(PATH={CONTAINER_NODE_SHIM_DIR}:$PATH command -v node)"',
         f'[ "$found" = {_shq(CONTAINER_NODE_SHIM_PATH)} ] || {{ echo "node shim not first on PATH: $found"; exit 5; }}',
@@ -260,7 +261,7 @@ def _probe_pip_gate(container: Container) -> None:
         "'import sys; sys.exit(0 if \"cbrun_denylist_hook\" in sys.modules else 7)'",
         **kwargs,
     )
-    tail = res.tail or ""
+    tail = full_output(res)
     if res.exit_code != 0 or "Error processing line" in tail:
         who = user if check.exit_code == 0 else "default"
         raise RuntimeError(
@@ -269,10 +270,15 @@ def _probe_pip_gate(container: Container) -> None:
         )
 
 
+# The probe bans a name of its own: it proves the hooks are loaded and refuse a banned bare
+# import on this Node. A case's own list may hold entries the hooks match only after
+# resolution (absolute paths, package subpaths) or none at all, so its first entry is no
+# reliable sample of what the hooks enforce.
+_NODE_GATE_PROBE_TOKEN = "cbrun-node-gate-probe"
+
+
 def _probe_node_gate(container: Container, env: dict[str, str], real_node: str) -> None:
-    banned = [x for x in env.get("CODING_BENCH_IMPORT_BAN", "").split(",") if x and not x.endswith("/")]
-    token = banned[0] if banned else None
-    res = container.exec(_node_gate_probe_script(token, real_node), timeout_sec=120.0)
+    res = container.exec(_node_gate_probe_script(_NODE_GATE_PROBE_TOKEN, real_node), timeout_sec=120.0)
     if res.exit_code != 0:
         raise RuntimeError(
             f"Node import-ban gate probe failed (exit {res.exit_code}): {(res.tail or '').strip()[-400:]}"
@@ -352,7 +358,7 @@ def run_judge(
     container.cp_from(
         f"{CONTAINER_VERIFIER_DIR}/final_tests.log", artifacts_dir / "final_tests.log"
     )
-    (artifacts_dir / "judge.log").write_text(res.tail, encoding="utf-8")
+    (artifacts_dir / "judge.log").write_text(full_output(res), encoding="utf-8")
 
     report: dict = {}
     if got_report and report_local.is_file():

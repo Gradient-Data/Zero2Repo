@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import make_environment, read_json, write_json, write_text
-from F03_helpers import (ConfigurationSession, configuration_advisories, require_advisory_subjects, native_probe_config,
+from F00_configuration_support import (ConfigurationSession, configuration_advisories, require_advisory_subjects, native_probe_config,
                          require_config_error, require_success)
 
 

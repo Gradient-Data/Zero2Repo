@@ -8,13 +8,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import make_environment, run_python, run_command, write_text
 from F00_candidate import materialize_candidate
-from F03_helpers import require_success
+from F00_configuration_support import require_success
 
 # The default team size differs from every team size the submitted programs
-# request, so a num_threads clause or omp_set_num_threads call that is ignored
+# use for the clause-specific checks, so an ignored num_threads clause
 # changes the observed participants.
 OMP_ENV = {'OMP_DYNAMIC': 'FALSE', 'OMP_THREAD_LIMIT': '64',
-           'OMP_NUM_THREADS': '3', 'OMP_MAX_ACTIVE_LEVELS': '2'}
+           'OMP_NUM_THREADS': '4', 'OMP_MAX_ACTIVE_LEVELS': '2'}
 
 
 def openmp_observation(directory, source, check):
@@ -26,23 +26,22 @@ def openmp_observation(directory, source, check):
 int main(void) {
     int count = 0;
     omp_set_dynamic(0);
-    #pragma omp parallel num_threads(2) reduction(+:count)
+    #pragma omp parallel num_threads(3) reduction(+:count)
     count += 1;
-    return count == 2 ? 0 : 1;
+    return count == 3 ? 0 : 1;
 }
 ''')
     built = run_command(['gcc', '-fopenmp', str(probe), '-o', str(directory / 'capacity')],
                         cwd=directory, env=env)
     require_success(built)
     capacity = run_command([directory / 'capacity'], cwd=directory, env=env)
-    assert capacity.returncode == 0, ('Host cannot satisfy two participants', capacity)
+    assert capacity.returncode == 0, ('Host cannot satisfy three participants', capacity)
     candidate = materialize_candidate(directory)
 
     driver = ("import sys\nimport numpy as np\n"
               + f"sys.path.insert(0, {str(candidate)!r})\n"
               + "from zelvori import ezelvori\n"
               + f"sys.path.insert(0, {str(Path(__file__).resolve().parent)!r})\n"
-              + "from F00_candidate import _checked\nezelvori = _checked(ezelvori)\n"
               + textwrap.dedent(inspect.getsource(check))
               + f"\nsource = {source!r}\n"
               + "for language in ('c', 'fortran'):\n"
@@ -122,9 +121,9 @@ SYNCHRONIZATION = '''def sync(a: 'int[:]', seen: 'int[:]', n: int, seed: int):
 
 CONTEXT = '''from numpy import int32
 
-def context(out: 'int[:,:]', a: 'int[:]', n: int, seed: int):
+def context(out: 'int[:,:]', a: 'int[:]', n: int, seed: int, team: 'int32'):
     from zelvori.stdlib.internal.openmp import omp_set_num_threads, omp_get_num_threads, omp_get_max_threads, omp_get_thread_num, omp_in_parallel, omp_get_level, omp_get_ancestor_thread_num, omp_get_team_size
-    omp_set_num_threads(int32(2))
+    omp_set_num_threads(team)
     outside = int(omp_in_parallel())
     maximum = omp_get_max_threads()
     #$ omp parallel private(t, personal)
@@ -135,6 +134,7 @@ def context(out: 'int[:,:]', a: 'int[:]', n: int, seed: int):
     out[t, 1] = omp_get_num_threads()
     out[t, 2] = int(omp_in_parallel())
     out[t, 3] = omp_get_level()
+    out[t, 7] = outside
     #$ omp parallel num_threads(1)
     out[t, 4] = omp_get_ancestor_thread_num(int32(1))
     out[t, 5] = omp_get_team_size(int32(1))

@@ -20,28 +20,34 @@ def observer(tmp_path):
 
 def test_occurrences_merge_with_all_pages_and_nested_terms(tmp_path, observer):
     snap = index_snapshot(tmp_path / 'occurrences', [
-        IndexTarget([IndexTerm('Orchard'), IndexTerm('Orchard', 'Citrus'),
-                     IndexTerm('Orchard', 'Citrus', 'Lemon')]),
+        IndexTarget([IndexTerm('Orchard'), IndexTerm('Orchard', 'citrus'),
+                     IndexTerm('Orchard', 'citrus', 'Lemon')]),
         Paragraph('Firstlocation'), PageBreak(), Paragraph('Unindexedfirst'), PageBreak(),
         Paragraph(MixedStyledText(['Secondlocation', InlineIndexTarget([
-            IndexTerm('Orchard'), IndexTerm('Orchard', 'Citrus')])])),
+            IndexTerm('Orchard'), IndexTerm('Orchard', 'citrus')])])),
         PageBreak(), Paragraph('Unindexedsecond'), PageBreak(),
         IndexTarget([IndexTerm('Orchard'), IndexTerm('Orchard', 'Pear')]),
         Paragraph('Thirdlocation'), PageBreak(), Index()], observer)
     pages = [line_containing(snap, marker)['page'] + 1
              for marker in ('Firstlocation', 'Secondlocation', 'Thirdlocation')]
     assert len(set(pages)) == 3
-    for term, locations in [('Orchard', pages), ('Citrus', pages[:2]),
+    for term, locations in [('Orchard', pages), ('citrus', pages[:2]),
                             ('Lemon', pages[:1]), ('Pear', pages[2:])]:
         words = index_words(index_line(snap, term)['text'])
         assert words[0] == term
         assert sorted(words[1:]) == sorted(map(str, locations))
     entries = [line for line in index_pdf_lines(snap)
-               if index_words(line['text'])[0] in ('Orchard', 'Citrus', 'Lemon', 'Pear')]
-    assert [index_words(line['text'])[0] for line in entries] == ['Orchard', 'Citrus', 'Lemon', 'Pear']
+               if index_words(line['text'])[0] in ('Orchard', 'citrus', 'Lemon', 'Pear')]
+    assert [index_words(line['text'])[0] for line in entries] == ['Orchard', 'citrus', 'Lemon', 'Pear']
     parent, child, grandchild, sibling = entries
     assert parent['bbox'][0] < child['bbox'][0] < grandchild['bbox'][0]
     assert sibling['bbox'][0] == pytest.approx(child['bbox'][0], abs=0.1)
+
+
+def heading_label(text):
+    """An initial heading as a label: its text without surrounding punctuation or space."""
+    stripped = text.strip().strip('.:;,)(][-').strip()
+    return (stripped or text.strip()).casefold()
 
 
 def test_alphabetical_order_default_initials_and_disabled_grouping(tmp_path, observer):
@@ -59,7 +65,7 @@ def test_alphabetical_order_default_initials_and_disabled_grouping(tmp_path, obs
         entry_rows = [index_line(snap, term) for term in expected_terms]
         alphabetic = entry_rows[2:]
         assert [line for line in rows if line in alphabetic] == alphabetic
-        labels = [line['text'].casefold() for line in rows if line not in entry_rows]
+        labels = [heading_label(line['text']) for line in rows if line not in entry_rows]
         if grouping is False:
             assert labels == []
         else:
@@ -72,7 +78,7 @@ def test_alphabetical_order_default_initials_and_disabled_grouping(tmp_path, obs
             current = None
             for line in rows:
                 if line not in entry_rows:
-                    current = line['text'].casefold()
+                    current = heading_label(line['text'])
                     assert current not in groups
                     groups[current] = []
                 else:

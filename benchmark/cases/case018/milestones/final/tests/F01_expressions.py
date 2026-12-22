@@ -167,6 +167,16 @@ def test_temporary_constraints_and_branches():
     assert set(s.eval(x, 10)) == {5, 6}
     assert set(child.eval(x, 10)) == {2, 3}
 
+    # The state-bound solver has a separate public query surface. Enumerating
+    # the whole finite domain prevents a lucky unrestricted model from passing.
+    bound_state = fresh_state()
+    bound = bound_state.solver
+    bound.add(x >= 2, x <= 6)
+    assert set(bound.eval_upto(x, 10, extra_constraints=[x >= 5])) == {5, 6}
+    assert bound.eval(x, extra_constraints=[x == 3]) == 3
+    assert bound.eval_one(x, extra_constraints=[x == 4]) == 4
+    assert set(bound.eval_upto(x, 10)) == {2, 3, 4, 5, 6}
+
 
 def test_string_relations_and_substrings():
     _, c = expression_api()

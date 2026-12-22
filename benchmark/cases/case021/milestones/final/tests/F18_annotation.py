@@ -103,6 +103,6 @@ def test_f18_t03():
                     number = int(item.attrib['number'])
                     expected = 'run' if int(item.attrib['hits']) else 'mis'
                     assert rows[number]['source'] == SOURCE.splitlines()[number - 1]
-                    assert rows[number]['coverage'] == {expected}
+                    assert rows[number]['coverage'] & {'run', 'mis'} == {expected}
                     assert rows[number]['body'] is not None
                     assert expected in annotation_classes(rows[number]['body'])

@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from F01_helpers import compile_source, require_source_error
+from F00_source_support import compile_source, require_source_error
 from F08_helpers import translate_containers
-from F02_helpers import python_namespace
+from F00_scalar_support import python_namespace
 
 
 def test_tuple_operations_and_boundaries(tmp_path):
@@ -287,9 +287,11 @@ def sequence(a: Final[list[int]]):
 '''
     reference = python_namespace(source)
     def exercise(module):
-        for n in (1, 5):
+        # Empty ranges and empty supplied sequences take separate construction
+        # paths. Their comprehensions are empty and generator sums are zero.
+        for n in (0, 1, 5):
             assert module.constructed(n) == reference['constructed'](n)
-        for a in ([7, -3, 2, 7], [-2, 9]):
+        for a in ([], [7, -3, 2, 7], [-2, 9]):
             assert module.sequence(a) == reference['sequence'](a)
     for language in ('c', 'fortran'):
         translate_containers(source, language, tmp_path / language, exercise)

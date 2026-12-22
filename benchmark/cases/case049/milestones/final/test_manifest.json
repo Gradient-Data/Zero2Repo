@@ -1,0 +1,105 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_helpers.py",
+    "tests/F01_policy.py",
+    "tests/F02_helpers.py",
+    "tests/F02_verification.py",
+    "tests/F03_helpers.py",
+    "tests/F03_initialization.py",
+    "tests/F04_helpers.py",
+    "tests/F04_installation.py",
+    "tests/F05_commits.py",
+    "tests/F05_helpers.py",
+    "tests/F06_attribution.py",
+    "tests/F06_helpers.py",
+    "tests/F07_discovery.py",
+    "tests/F07_helpers.py",
+    "tests/F08_helpers.py",
+    "tests/F08_history.py",
+    "tests/F09_helpers.py",
+    "tests/F09_search.py",
+    "tests/F10_correction.py",
+    "tests/F10_helpers.py",
+    "tests/F11_changelog.py",
+    "tests/F11_helpers.py",
+    "tests/F12_helpers.py",
+    "tests/F12_planning.py",
+    "tests/F13_helpers.py",
+    "tests/F13_workflows.py",
+    "tests/F14_execution.py",
+    "tests/F14_helpers.py",
+    "tests/F15_coordinated.py",
+    "tests/F15_helpers.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest -q tests/F01_helpers.py tests/F01_policy.py tests/F02_helpers.py tests/F02_verification.py tests/F03_helpers.py tests/F03_initialization.py tests/F04_helpers.py tests/F04_installation.py tests/F05_commits.py tests/F05_helpers.py tests/F06_attribution.py tests/F06_helpers.py tests/F07_discovery.py tests/F07_helpers.py tests/F08_helpers.py tests/F08_history.py tests/F09_helpers.py tests/F09_search.py tests/F10_correction.py tests/F10_helpers.py tests/F11_changelog.py tests/F11_helpers.py tests/F12_helpers.py tests/F12_planning.py tests/F13_helpers.py tests/F13_workflows.py tests/F14_execution.py tests/F14_helpers.py tests/F15_coordinated.py tests/F15_helpers.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest -q {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_helpers.py",
+      "tests/F01_policy.py"
+    ],
+    "F02": [
+      "tests/F02_helpers.py",
+      "tests/F02_verification.py"
+    ],
+    "F03": [
+      "tests/F03_helpers.py",
+      "tests/F03_initialization.py"
+    ],
+    "F04": [
+      "tests/F04_helpers.py",
+      "tests/F04_installation.py"
+    ],
+    "F05": [
+      "tests/F05_commits.py",
+      "tests/F05_helpers.py"
+    ],
+    "F06": [
+      "tests/F06_attribution.py",
+      "tests/F06_helpers.py"
+    ],
+    "F07": [
+      "tests/F07_discovery.py",
+      "tests/F07_helpers.py"
+    ],
+    "F08": [
+      "tests/F08_helpers.py",
+      "tests/F08_history.py"
+    ],
+    "F09": [
+      "tests/F09_helpers.py",
+      "tests/F09_search.py"
+    ],
+    "F10": [
+      "tests/F10_correction.py",
+      "tests/F10_helpers.py"
+    ],
+    "F11": [
+      "tests/F11_changelog.py",
+      "tests/F11_helpers.py"
+    ],
+    "F12": [
+      "tests/F12_helpers.py",
+      "tests/F12_planning.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_workflows.py"
+    ],
+    "F14": [
+      "tests/F14_execution.py",
+      "tests/F14_helpers.py"
+    ],
+    "F15": [
+      "tests/F15_coordinated.py",
+      "tests/F15_helpers.py"
+    ]
+  }
+}

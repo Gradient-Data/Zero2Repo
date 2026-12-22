@@ -204,31 +204,41 @@ def test_workspace_combined_install_exposes_only_external_usable_integration(tmp
     client = recipe_client(tmp_path)
     library = working_library(tmp_path / 'stored')
     cli_success(client, 'create', library, '-nr')
+    addon = recipe_file(tmp_path / 'addon', '''    package_type = "header-library"
+    def package(self):
+        import os
+        from velmora.tools.files import save
+        save(self, os.path.join(self.package_folder, "include", "addon.h"), "#define ADDON_VALUE 97\\n")
+''', name='addon', version='1.0')
+    cli_success(client, 'create', addon.parent, '-nr')
     ws = workspace_client(client, tmp_path / 'workspace')
     cli_success(ws, 'workspace', 'init')
     a = recipe_file(Path(ws.cwd) / 'alpha', '    requires = "worklib/1.0"\n', name='alpha', version='1.0').parent
-    b = recipe_file(Path(ws.cwd) / 'beta', '    requires = "alpha/1.0", "worklib/1.0"\n', name='beta', version='1.0').parent
+    b = recipe_file(Path(ws.cwd) / 'beta', '    requires = "alpha/1.0", "worklib/1.0", "addon/1.0"\n', name='beta', version='1.0').parent
     workspace_add_members(ws, b, a)
     out = Path(ws.cwd) / 'combined'
     report = cli_success(ws, 'workspace', 'super-install', '-nr', '-g', 'CMakeDeps',
                          '-of', out, '--format=json', *CMAKE_SETTINGS).json('stdout')
-    assert {n['name'] for n in report['graph']['nodes'].values() if n['name'] is not None} == {'worklib'}
-    assert named_node(report, 'worklib')['binary'] == 'Cache'
+    assert {n['name'] for n in report['graph']['nodes'].values() if n['name'] is not None} == {'worklib', 'addon'}
+    for name in ('worklib', 'addon'):
+        assert named_node(report, name)['binary'] == 'Cache'
     write_file(out / 'main.c', '''#include <stdio.h>
 #include <work.h>
 #include <built.h>
-int main(void) { printf("%d %d %d\\n", SOURCE_VALUE, BUILD_VALUE, api()); return 0; }
+#include <addon.h>
+int main(void) { printf("%d %d %d %d\\n", SOURCE_VALUE, BUILD_VALUE, api(), ADDON_VALUE); return 0; }
 ''')
     write_file(out / 'CMakeLists.txt', '''cmake_minimum_required(VERSION 3.23)
 project(CombinedConsumer C)
 find_package(worklib REQUIRED)
+find_package(addon REQUIRED)
 add_executable(app main.c)
-target_link_libraries(app PRIVATE worklib::api)
+target_link_libraries(app PRIVATE worklib::api addon::addon)
 ''')
     cmake_command(ws, out, '-S', str(out), '-B', str(out / 'native'),
                   '-DCMAKE_PREFIX_PATH=' + str(out), '-DCMAKE_BUILD_TYPE=Release')
     cmake_command(ws, out, '--build', str(out / 'native'))
-    assert native_command(ws, out, str(out / 'native/app')).text('stdout') == '7 11 28\n'
+    assert native_command(ws, out, str(out / 'native/app')).text('stdout') == '7 11 28 97\n'
 
 
 def test_workspace_open_and_complete_produce_editable_source_chain(tmp_path):

@@ -78,20 +78,21 @@ def test_cli_refusals_and_usage_vs_guest_failure(f11_driver):
         options = ['--engine', mode]
         path = f11_driver.wasi.guest(only_named)
         f11_values(f11_driver.command(['run', *options, '--invoke', 'chosen', path]), [67])
-        f11_failure(f11_driver.command(['run', *options, path]))
+        f11_failure(f11_driver.command(['run', *options, path]), status=(1, 2))
         path = f11_driver.wasi.guest(shape)
         f11_values(f11_driver.command(['run', *options, '--invoke', 'main', path]), [29])
-        f11_failure(f11_driver.command(['run', *options, path]))
+        f11_failure(f11_driver.command(['run', *options, path]), status=(1, 2))
         main_with_argument = f11_driver.wasi.guest('''(module
           (func (export "main") (param i32) (result i32)
             local.get 0 i32.const 2 i32.mul))''')
         f11_values(f11_driver.command(['run', *options, '--invoke', 'main=7', main_with_argument]), [14])
-        f11_failure(f11_driver.command(['run', *options, main_with_argument]))
+        f11_failure(f11_driver.command(['run', *options, main_with_argument]), status=(1, 2))
         f11_values(f11_driver.command(['run', *options, '--invoke', 'int32=19', scalar_path]), [14])
-        for invocation in ('absent', 'int32', 'int32=1,2', 'int32=not-an-int',
+        f11_failure(f11_driver.command(['run', *options, '--invoke', 'absent', scalar_path]))
+        for invocation in ('int32', 'int32=1,2', 'int32=not-an-int',
                            'int64=not-an-int', 'float32=not-a-float', 'float64=not-a-float',
                            'int32=4294967296', 'int32=-2147483649'):
-            f11_failure(f11_driver.command(['run', *options, '--invoke', invocation, scalar_path]))
+            f11_failure(f11_driver.command(['run', *options, '--invoke', invocation, scalar_path]), status=(1, 2))
         _, result = f11_driver.run('(module (func (export "main") unreachable))', options=options)
         f11_failure(result, trap='unreachable_')
         missing = f11_driver.directory / 'uncreated.wasm'

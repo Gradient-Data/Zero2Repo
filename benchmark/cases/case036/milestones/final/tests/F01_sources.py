@@ -269,7 +269,7 @@ Forbidden test
     assert {line for line, messages in errors} >= {3, 4, 5}
     assert all(messages and all(messages) for _, messages in errors)
     for line, construct in [(3, 'Test Template'), (4, 'Default Tags'), (5, 'Test Cases')]:
-        assert any(construct in message for n, messages in errors if n == line
+        assert any(construct.lower() in message.lower() for n, messages in errors if n == line
                    for message in messages)
     write_file(root / "child.velun", native_case("Legal"))
     built = call_public(Builder().build, root)
@@ -317,7 +317,7 @@ def test_located_diagnostics_preserve_valid_content(tmp_path):
         assert str(model.source) == str(path)
         assert all(messages and all(messages) for _, messages in errors)
         construct = ["Unknown Section", "Unknown Setting", "IF"][index]
-        assert any(construct in message for n, messages in errors if n == line
+        assert any(construct.lower() in message.lower() for n, messages in errors if n == line
                    for message in messages)
         observed = call_public(Suite.from_model, model)
         assert "Kept" in [t.name for t in observed.value.tests]

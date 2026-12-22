@@ -69,6 +69,13 @@ def test_protocol_methods_on_one_connection(tmp_path):
                     got = sorted((r["type"], r["file"], r["line"], r["content"]) for r in rows)
                     assert got == [("match", "a.txt", 2, f"{tok} first"),
                                    ("match", "sub/b.txt", 1, f"{other} {tok}")]
+                    # Omitted detail/positions switches include both categories.
+                    for row in rows:
+                        start = 0 if row["file"] == "a.txt" else len(other.encode()) + 1
+                        assert row["spans"] == [[start, start + len(tok.encode())]], row
+                        assert row["columns"] == [start + 1], row
+                        assert row["offset"] == (5 if row["file"] == "a.txt" else 0), row
+                        assert row["term"] == 1, row
                 elif method == "files":
                     assert sorted(doc["result"]["files"]) == ["a.txt", "c.txt", "sub/b.txt"]
                 else:
@@ -78,6 +85,27 @@ def test_protocol_methods_on_one_connection(tmp_path):
                     assert st["indexing"] is False and st["hidden_complete"] is True
             # A string id is echoed too.
             assert rpc_ok(conn, "status", id="s-1")["num_files"] == 3
+            # An omitted pattern defaults to empty, selecting all source lines.
+            all_rows = rpc_ok(conn, "search")["matches"]
+            assert sorted((r["file"], r["line"], r["content"]) for r in all_rows) == [
+                ("a.txt", 1, "zero"), ("a.txt", 2, f"{tok} first"),
+                ("c.txt", 1, other), ("sub/b.txt", 1, f"{other} {tok}")]
+            for detail, positions in ((False, True), (True, False)):
+                rows = rpc_search(conn, tok, detail=detail, positions=positions)
+                assert sorted((r["file"], r["line"], r["content"]) for r in rows) == [
+                    ("a.txt", 2, f"{tok} first"), ("sub/b.txt", 1, f"{other} {tok}")]
+                for row in rows:
+                    start = 0 if row["file"] == "a.txt" else len(other.encode()) + 1
+                    if detail:
+                        assert row["spans"] == [[start, start + len(tok.encode())]]
+                        assert row["columns"] == [start + 1]
+                    else:
+                        assert row.get("spans") is None and row.get("columns") is None, row
+                    if positions:
+                        assert row["offset"] == (5 if row["file"] == "a.txt" else 0)
+                        assert row["term"] == 1
+                    else:
+                        assert row.get("offset") is None and row.get("term") is None, row
             # Reload: the new file is absent before, present right after the response.
             new = unique_token()
             (root / "late.txt").write_text(f"{new} {tok}\n")
@@ -87,6 +115,7 @@ def test_protocol_methods_on_one_connection(tmp_path):
             assert row_files(rpc_search(conn, new)) == {"late.txt"}
             assert row_files(rpc_search(conn, other)) == {"sub/b.txt"}
             assert sorted(rpc_files(conn)) == ["a.txt", "late.txt", "sub/b.txt"]
+
 
 
 # F09.T07

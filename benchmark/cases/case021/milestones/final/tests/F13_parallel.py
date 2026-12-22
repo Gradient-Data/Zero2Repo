@@ -312,7 +312,7 @@ def {name}(const int[:] values, long long[:] output, bint condition=True):
                 'def invalid():\n    cdef int i\n'
                 f'    for i in prange(10, nogil=True, {settings}):\n        pass\n')
             rejected = translate_source(project, path)
-            assert rejected.returncode != 0
+            assert rejected.returncode == 1
             assert source_diagnostics(rejected, path), rejected.text('stderr')
 
 
@@ -375,5 +375,5 @@ def test_f13_t04():
                     events.append(1)
         '''))
         rejected = translate_source(project, path)
-        assert rejected.returncode != 0
+        assert rejected.returncode == 1
         assert source_diagnostics(rejected, path), rejected.text('stderr')

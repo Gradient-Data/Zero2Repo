@@ -117,24 +117,26 @@ def test_book_parts_navigation_and_numbering(tmp_path, observer):
 
 def test_programmatic_inheritance_variables_and_overrides(tmp_path, observer):
     from talvo.stylesheets import sphinx_article
-    sheet = caller_sheet([('body override', Paragraph, dict(font_size=17*PT))], base=sphinx_article)
+    sheet = caller_sheet([('body override', Paragraph, dict(font_size=17*PT, text_align='justify'))], base=sphinx_article)
     strings = Strings()
     strings['@chapter'] = 'Chapterreplacement'
     base = Book.Configuration('base', parts=['contents'], language=Language.from_string('fr'), strings=strings, stylesheet=sheet)
     base('contents_page', page_size=Paper('inherited', 480*PT, 620*PT), left_margin=60*PT,
-         header_text=Var('decoration'), footer_text=Var('decoration'))
+         header_text=Var('decoration'), footer_text=Var('chapter_decoration'))
     for name in ('contents_right_page', 'contents_left_page'):
-        base(name, base='contents_page', header_text=Var('decoration'), footer_text=Var('decoration'), chapter_header_text=Var('decoration'), chapter_footer_text=Var('decoration'))
+        base(name, base='contents_page', header_text=Var('decoration'), footer_text=Var('chapter_decoration'), chapter_header_text=Var('decoration'), chapter_footer_text=Var('chapter_decoration'))
     cfg = Book.Configuration('derived', base=base)
     cfg.variables['decoration'] = SingleStyledText('Shareddecoration')
+    cfg.variables['chapter_decoration'] = SingleStyledText('Openingdecoration')
     cfg('contents_page', right_margin=90*PT)
     snap = template_snapshot(tmp_path / 'inherit', Book, cfg,
         [Section([Heading('Chapterheading'), Paragraph('Styledmarker'), Paragraph(StringField('chapter')), Paragraph(' '.join(['boundaryword'] * 20)), PageBreak(), Paragraph('Nextmarker')])], observer)
     assert all(page['rect'][2:] == pytest.approx([480, 620], abs=.01) for page in snap['pages'])
     assert_token_style(snap, 'Styledmarker', size=17)
     assert 'Chapterreplacement' in snap['pages'][0]['text']
-    for page in snap['pages'][:2]:
-        assert page['text'].count('Shareddecoration') == 2
+    for index, page in enumerate(snap['pages'][:2]):
+        assert page['text'].count('Shareddecoration') == 1
+        assert page['text'].count('Openingdecoration') == 1
     assert token_box(snap, 'Styledmarker')['x0'] == pytest.approx(60, abs=.1)
     boundary = [line for line in visible_lines(snap) if 'boundaryword' in line['text']]
     assert max(line['bbox'][2] for line in boundary) == pytest.approx(390, abs=.1)

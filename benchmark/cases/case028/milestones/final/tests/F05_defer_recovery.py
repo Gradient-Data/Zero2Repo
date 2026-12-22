@@ -8,7 +8,7 @@ from F03_helpers import f03_package_compare, f03_reads
 def test_deferred_capture_order_and_named_results(f03_package_compare, f01_driver):
     # F05.T01: native Go independently supplies all return and state values.
     declarations = r'''
-var trace string
+var trace = ""
 var evaluations int
 func argument(n int) int { evaluations++; trace += "E"; return n }
 func record(n int) { trace += string(rune('a'+n)) }
@@ -69,7 +69,7 @@ func outputOnReturn() int {
     word := "first"
     defer print(word)
     word = "second"
-    defer print(word, ":")
+    defer print(word + ":")
     print("body:")
     word = "unused"
     return 23
@@ -85,7 +85,7 @@ outputOnReturn()
 def test_panic_unwinding_direct_and_ineffective_recovery(f03_package_compare):
     # F05.T02: no cleanup replaces an active panic with another panic.
     declarations = r'''
-var trace string
+var trace = ""
 var caught any
 var indirectWasNil, secondWasNil bool
 func indirectRecover() any { return recover() }
@@ -144,7 +144,7 @@ def test_runtime_panics_recover_and_continue_with_valid_controls(f03_package_com
     # Runtime error wording and implementation-specific concrete types are not read.
     # Negative capacity uses channels; the ledger records the unsupported slice case.
     declarations = r'''
-var trace string
+var trace = ""
 var panicked bool
 var continued int
 func operation(kind int, bad bool) int {

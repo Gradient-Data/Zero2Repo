@@ -9,42 +9,71 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import make_environment, read_json, run_command, write_text
 from F00_candidate import materialize_candidate
-from F03_helpers import require_success
+from F00_configuration_support import require_success
 
 
-def collective_observation(directory, root_source, other_source, check, *, root_only=False):
+def collective_observation(directory, root_source, other_source, check, *,
+                           root_only=False, partitioned=False):
     directory.mkdir(parents=True)
     candidate = materialize_candidate(directory)
-    # Supply the real upstream dependency offline, including its license and
-    # metadata. Importing this pure-Python wheel needs no runtime installation.
+    # Supply the real upstream dependency offline, including license/metadata.
     dependency = directory / 'tblib-3.2.2-py3-none-any.whl'
     dependency.write_bytes(base64.b64decode(_TBLIB_WHEEL_BASE64, validate=True))
-    write_text(directory, 'root_input.py', root_source)
-    write_text(directory, 'other_input.py', other_source)
+    process_count = 4 if partitioned else 3
+    if partitioned:
+        # Two independent groups must compile their own root's computation.
+        # Neither source names nor values can stand in for communicator scope.
+        for group, offset in ((0, 0), (1, 97)):
+            work = directory / f'group_{group}'
+            work.mkdir()
+            varied = root_source.replace('x * x - 3 * y + 7',
+                                         f'x * x - 3 * y + {7 + offset}')
+            write_text(work, 'root_input.py', f'OFFSET = {offset}\n' + varied)
+            write_text(work, 'other_input.py', other_source)
+        setup = (
+            'group = world.rank % 2\n'
+            'work = Path(f"group_{group}").resolve()\n'
+            'sys.path.insert(0, str(work))\n'
+            'import root_input\nimport other_input\n'
+            'os.chdir(work)\n'
+            'comm = world.Split(color=group, key=-world.rank)\n'
+            'assert comm.size == 2\n')
+    else:
+        write_text(directory, 'root_input.py', root_source)
+        write_text(directory, 'other_input.py', other_source)
+        # Reordered full membership preserves the original three-recipient
+        # check while exposing substitution of COMM_WORLD and its ranks.
+        setup = (
+            'import root_input\nimport other_input\n'
+            'comm = world.Split(color=0, key=-world.rank)\n'
+            'assert comm.size == 3\n')
     driver = write_text(directory, 'collective_driver.py',
-        'import sys\nimport json\nfrom pathlib import Path\n'
+        'import sys\nimport os\nimport json\nfrom pathlib import Path\n'
         + f'sys.path.insert(0, {str(candidate)!r})\n'
         + f'sys.path.insert(0, {str(dependency)!r})\n'
         + 'from mpi4py import MPI\nfrom zelvori import ezelvori\n'
         + f'sys.path.insert(0, {str(Path(__file__).resolve().parent)!r})\n'
-        + 'from F00_candidate import _checked\nezelvori = _checked(ezelvori)\n'
-        + 'import root_input\nimport other_input\n'
         + textwrap.dedent(inspect.getsource(check))
-        + '\ncomm = MPI.COMM_WORLD\nassert comm.size == 3\n'
+        + '\nworld = MPI.COMM_WORLD\n' + setup
         + "for language in ('c', 'fortran'):\n"
         + f'    check(comm, ezelvori, root_input, other_input, language, {root_only!r})\n'
         + 'comm.Barrier()\n'
-        + 'Path(f"completed_{comm.rank}.json").write_text(json.dumps(comm.rank))\n')
+        + f'Path({str(directory)!r}, f"completed_{{world.rank}}.json").write_text(json.dumps(world.rank))\n')
     result = run_command(
-        # mpi4py's runner aborts the job on an unhandled assertion instead of
-        # leaving surviving ranks blocked in another collective or finalizing.
-        ['mpiexec', '--oversubscribe', '-n', '3', sys.executable, '-m', 'mpi4py', driver],
-        cwd=directory, env=make_environment(), timeout=480,
+        # mpi4py aborts on an assertion, rather than leaving another group
+        # blocked in a collective. The whole owned job also has a deadline.
+        ['mpiexec', '--oversubscribe', '-n', str(process_count), sys.executable,
+         '-m', 'mpi4py', driver],
+        # Avoid the image's reproduced PMIx/vader shared-memory crashes.
+        cwd=directory, env=make_environment({
+            'PMIX_MCA_gds': 'hash', 'OMPI_MCA_btl': 'self,tcp',
+            'OMPI_MCA_pml': 'ob1', 'OMPI_MCA_btl_tcp_if_include': 'lo',
+            'OMPI_MCA_oob_tcp_if_include': 'lo',
+        }), timeout=480,
     )
     require_success(result)
-    # The driver writes these only after consuming every product result. A
-    # premature successful interpreter exit must not masquerade as a pass.
-    for rank in range(3):
+    # Receipts follow actual consumption, including positive None delivery.
+    for rank in range(process_count):
         assert read_json(directory / f'completed_{rank}.json') == rank
     return result
 

@@ -5,10 +5,11 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 TAG="${1:-codingbench-base/ubuntu:24.04}"
-FROM_IMAGE="${FROM_IMAGE:-ubuntu:24.04}"
+FROM_IMAGE=$(sed -n 's/^ARG FROM_IMAGE=//p' "$ROOT/Dockerfile")
 
 docker pull "${FROM_IMAGE}"
-docker build \
+docker build --no-cache \
+    --secret id=bootstrap_ca,src=/etc/ssl/certs/ca-certificates.crt \
     --build-arg "FROM_IMAGE=${FROM_IMAGE}" \
     -t "${TAG}" \
     "${ROOT}"

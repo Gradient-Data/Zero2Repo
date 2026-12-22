@@ -1,0 +1,58 @@
+[
+  {
+    "Package": "cmake",
+    "Version": "3.28.3-1build7",
+    "Architecture": "amd64",
+    "SHA256": "4b0a7f8c0daf27b26b46997d994ae5d1ee7a3d11dfcda9f7627bb1462c162295",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261113T000000Z/pool/main/c/cmake/cmake_3.28.3-1build7_amd64.deb"
+  },
+  {
+    "Package": "cmake-data",
+    "Version": "3.28.3-1build7",
+    "Architecture": "all",
+    "SHA256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261113T000000Z/pool/main/c/cmake/cmake-data_3.28.3-1build7_all.deb"
+  },
+  {
+    "Package": "libarchive13t64",
+    "Version": "3.7.2-2",
+    "Architecture": "amd64",
+    "SHA256": "90f7f4692ac6b2ce1755c0f2e67f9655e288d764ef9d70dba7c3f7ae8b8a5b4b",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261113T000000Z/pool/main/liba/libarchive/libarchive13t64_3.7.2-2_amd64.deb"
+  },
+  {
+    "Package": "libicu74",
+    "Version": "74.2-1ubuntu3",
+    "Architecture": "amd64",
+    "SHA256": "d29c97a21a3e3254731cfac186e4d4e611e5e67d2c9a0430f6acfbd9acaefa2e",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261113T000000Z/pool/main/i/icu/libicu74_74.2-1ubuntu3_amd64.deb"
+  },
+  {
+    "Package": "libjsoncpp25",
+    "Version": "1.9.5-6build1",
+    "Architecture": "amd64",
+    "SHA256": "8efea5b75952f3ad1c40e6b5b31de687c297ea29f87f8b63efebb55e13467211",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261113T000000Z/pool/main/libj/libjsoncpp/libjsoncpp25_1.9.5-6build1_amd64.deb"
+  },
+  {
+    "Package": "librhash0",
+    "Version": "1.4.3-3build1",
+    "Architecture": "amd64",
+    "SHA256": "e9ee69963ff1a56378b9c5ffdd21ea0feaec9647c522349b7612b25103490528",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261113T000000Z/pool/main/r/rhash/librhash0_1.4.3-3build1_amd64.deb"
+  },
+  {
+    "Package": "libuv1t64",
+    "Version": "1.48.0-1.1build1",
+    "Architecture": "amd64",
+    "SHA256": "72a1856b30af1e533494ab90742a2446f4491b15ddebcade6661a6e8d61b4359",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261113T000000Z/pool/main/libu/libuv1/libuv1t64_1.48.0-1.1build1_amd64.deb"
+  },
+  {
+    "Package": "libxml2",
+    "Version": "2.9.14+dfsg-1.3ubuntu3",
+    "Architecture": "amd64",
+    "SHA256": "8c4efd7abe155df3cf0f9b64d659f2d866215785f8e8c44234fbb341d58cc967",
+    "url": "http://snapshot.ubuntu.com/ubuntu/20261113T000000Z/pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3ubuntu3_amd64.deb"
+  }
+]

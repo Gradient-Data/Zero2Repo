@@ -5,6 +5,7 @@ import io
 from pathlib import Path
 import tarfile
 import zipfile
+from urllib.parse import unquote, urlsplit
 
 from _helpers import read_json, write_file
 from F01_helpers import cli_success, cli_rejection, named_node
@@ -32,7 +33,8 @@ def source_recipe(root, body):
 def archive_input(root):
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
-    members = {'value.txt': b'copper\n', 'nested/keep.txt': b'unchanged\n'}
+    members = {'value.txt': b'copper\nstable-1\nstable-2\nstable-3\nbronze\n',
+               'nested/changed.txt': b'oak\n', 'nested/keep.txt': b'unchanged\n'}
     with zipfile.ZipFile(root / 'sources.zip', 'w') as archive:
         for name, data in members.items():
             archive.writestr(name, data)
@@ -137,3 +139,13 @@ def consumer_test_recipe(root, receipt, *, failure=None):
         self.requires(self.tested_reference_str)
     def build(self):
 ''' + build_body + '    def test(self):\n' + test_body).parent
+
+
+def canonical_local_coordinates(path):
+    """Compare local repository identity for filesystem and file-URL coordinates."""
+    result = read_json(path)
+    location = urlsplit(result['url'])
+    value = (unquote(location.path) if location.scheme == 'file' and
+             location.netloc in ('', 'localhost') else result['url'])
+    result['url'] = str(Path(value).resolve())
+    return result

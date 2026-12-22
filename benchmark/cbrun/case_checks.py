@@ -14,7 +14,7 @@ import sys
 import tokenize
 from pathlib import Path
 
-from coding_bench_harbor._leakage import scan_leakage
+from coding_bench_harbor._leakage import read_allowances, scan_leakage
 from coding_bench_harbor.test_assets import TestAssetError
 from coding_bench_harbor.test_assets import load as load_test_assets
 
@@ -98,7 +98,12 @@ def check_case_assets(case_dir: Path | str) -> list[str]:
     if contract_path.is_file():
         public_text += "\n" + contract_path.read_text(encoding="utf-8")
     public_text += "\n" + str(runner.get("build_command") or "")
-    for hit in scan_leakage(public_text, terms):
+    try:
+        allowances = read_allowances(manifest)
+    except ValueError as exc:
+        errors.append(f"{cid}: {exc}")
+        allowances = {}
+    for hit in scan_leakage(public_text, terms, allowances):
         errors.append(f"{cid}: public leakage of {hit.term!r} ({hit.occurrences})")
 
     denylist_path = case_dir / "source" / "denylist.json"

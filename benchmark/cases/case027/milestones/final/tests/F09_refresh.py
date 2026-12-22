@@ -234,6 +234,8 @@ def test_tiny_watch_budget_falls_back_to_polling(tmp_path):
         assert st["watch_mode_requested"] == "auto"
         assert isinstance(st["watch_fallback_reason"], str) and st["watch_fallback_reason"].strip()
         assert st["watcher_active"] is False
+        from F00_observations import native_subscription_count
+        assert native_subscription_count(srv.pid) == 0, "fallback retained native subscriptions"
         _settle_poll(srv)
         bound = "poll"
         tok = unique_token()
@@ -319,6 +321,13 @@ def test_default_poll_interval(tmp_path):
     with ServerProcess(root, ["--watch-mode", "poll"]) as srv:
         wait_ready(srv)
         assert rpc_status(srv.port)["poll_interval_secs"] == 120
+        # Poll mode consumes no native subscription resources (FP-09.05).
+        # Establish a positive OS-observer control without requiring any
+        # particular implementation of native-mode watching in the product.
+        from F00_observations import ReadEvents, native_subscription_count
+        with ReadEvents([root / "file.txt"]):
+            assert native_subscription_count(os.getpid()) >= 1
+            assert native_subscription_count(srv.pid) == 0
         import re
         cap = re.search(rb"Watcher queue cap: ([0-9]+)\.", srv.proc.read_stderr())
         assert cap and int(cap[1]) == 16384, srv.proc.read_stderr()

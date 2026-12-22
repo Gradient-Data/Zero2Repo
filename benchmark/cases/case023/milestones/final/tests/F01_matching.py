@@ -83,6 +83,16 @@ def test_leftmost_longest_nonoverlapping_selection(matching):
             actions.extend([operation("is_match", data), operation("find_all", data)])
             expected.extend([bool(spans), spans])
         cases.append((pattern_request(pattern, actions), expected))
+    # Collection is not capped at the small counts used by the examples.
+    # Construct the oracle from literal pieces and separators, independently
+    # of the matcher; the longer alternative must win for each "ab" piece.
+    pieces = [b"ab", b"bcdef", b"a", b"ab", b"a"] * 7
+    data, spans = b"!", []
+    for piece in pieces:
+        spans.append([len(data), len(data) + len(piece)])
+        data += piece + b"--"
+    cases.append((pattern_request("a|ab|bcdef", [operation("find_all", data)]),
+                  [spans]))
     cases.append((pattern_request("aba", [operation("is_match", b"ababa aba"),
                                           operation("find_all", b"ababa aba")]),
                   [True, [[0, 3], [6, 9]]]))
@@ -276,6 +286,12 @@ def test_bounded_output_delivers_complete_prefix_and_total(bounded_matching):
         # The explicit byte length governs; zero bytes do not end the input.
         ("A", b"\x00A\x00\xffA", [[1, 2], [4, 5]]),
     ]
+    pieces = [b"ab", b"bcdef", b"a"] * 9
+    data, spans = b"!", []
+    for piece in pieces:
+        spans.append([len(data), len(data) + len(piece)])
+        data += piece + b"--"
+    scenarios.append(("a|ab|bcdef", data, spans))
     observations = bounded_matching.json([
         {"pattern": pattern, "input": list(data), "capacities": capacities,
          "initial": initial} for pattern, data, spans in scenarios

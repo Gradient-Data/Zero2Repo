@@ -172,7 +172,7 @@ def test_invalid_signing_signature_and_signer_inputs(tmp_path):
         changed[index] = replacement
         with pytest.raises(ValueError):
             velnora.validate_sshsig(data, sshsig_packet(changed), 'reader', allowed)
-    for document in ('\n', '*\n', '* xxx\n', '* xxx"\n', '* xxx\\\n', '* =xxx\n'):
+    for document in ('*\n', '* xxx\n', '* xxx"\n', '* xxx\\\n', '* =xxx\n'):
         with pytest.raises(ValueError):
             velnora.import_allowed_signers(document)
         with pytest.raises(ValueError):

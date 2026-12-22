@@ -5,8 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from F00_oracle import host_numpy as np
-from F01_helpers import translate_and_observe
-from F02_helpers import execute_script, python_namespace, require_scalar
+from F00_source_support import translate_and_observe
+from F00_scalar_support import execute_script, python_namespace, require_scalar
 
 
 def test_scalar_operators(tmp_path):

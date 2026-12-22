@@ -2,7 +2,7 @@
 
 Small, dependency-free Python library to **normalize LLM `usage` payloads** from different providers into four canonical token buckets, then **compute USD cost** from a **pinned per-model price table** (USD per 1M tokens for input, cache read, cache write, and output).
 
-The logic is extracted from an earlier routing benchmark and used in **MiniSWERouterBench**, where it was validated to track the provider’s own `usage.cost` within about **1%** on real traces when the JSON price snapshot matches the provider.
+The logic is extracted from [SWERouterBench](https://github.com/CommonstackAI/SWERouterBench) and used in **MiniSWERouterBench**, where it was validated to track OpenRouter’s own `usage.cost` within about **1%** on real traces when the JSON price snapshot matches the provider.
 
 ## Install
 

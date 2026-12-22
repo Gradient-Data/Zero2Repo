@@ -1,13 +1,14 @@
 # feature: F12
 """Real native-library inputs and public wrapping/translation observations."""
 import json
+from random import SystemRandom
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import run_command, run_python, write_text
-from F03_helpers import ConfigurationSession, require_success
-from F04_helpers import require_native_failure
+from F00_configuration_support import ConfigurationSession, require_success
+from F00_delivery_support import require_native_failure
 from F00_candidate import require_native_program
 
 NATIVE = '''module native_api
@@ -152,7 +153,11 @@ end program
 
 def prepare_native(root):
     session = ConfigurationSession(root)
-    source = write_text(root, 'native_api.f90', NATIVE)
+    # The supplied library implementation varies independently of its public
+    # declaration. The independent native caller reads the same library.
+    offset = SystemRandom().randrange(1000, 2000)
+    source = write_text(root, 'native_api.f90',
+                        NATIVE.replace('3*x - 2*y + 11', f'3*x - 2*y + {offset}'))
     write_text(root, 'native_api.pyi', STUB)
     require_success(run_command(['gfortran', '-fPIC', '-c', source, '-o', 'native.o'], cwd=root))
     require_success(run_command(['ar', 'rcs', 'libnative_api.a', 'native.o'], cwd=root))
@@ -264,7 +269,9 @@ def prepare_c_native(root):
     """Build a supplied C library and measure it with an independent C caller."""
     session = ConfigurationSession(root)
     write_text(root, 'c_api.h', C_HEADER)
-    source = write_text(root, 'c_api.c', C_NATIVE)
+    offset = SystemRandom().randrange(1000, 2000)
+    source = write_text(root, 'c_api.c',
+                        C_NATIVE.replace('3*x - 2*y + 11', f'3*x - 2*y + {offset}'))
     write_text(root, 'c_api.pyi', C_STUB)
     require_success(run_command(['gcc', '-fPIC', '-c', source, '-o', 'native.o'], cwd=root))
     require_success(run_command(['ar', 'rcs', 'libc_api.a', 'native.o'], cwd=root))

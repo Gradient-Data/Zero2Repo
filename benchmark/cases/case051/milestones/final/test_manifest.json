@@ -1,0 +1,132 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F01_configuration.py",
+    "tests/F01_helpers.py",
+    "tests/F01_sessions.py",
+    "tests/F02_helpers.py",
+    "tests/F02_scalars.py",
+    "tests/F03_helpers.py",
+    "tests/F03_nested_spatial.py",
+    "tests/F04_catalog.py",
+    "tests/F05_helpers.py",
+    "tests/F05_relations.py",
+    "tests/F06_aggregates.py",
+    "tests/F06_helpers.py",
+    "tests/F07_windows.py",
+    "tests/F08_reshaping.py",
+    "tests/F09_helpers.py",
+    "tests/F09_patterns.py",
+    "tests/F10_reusable_sql.py",
+    "tests/F11_modification.py",
+    "tests/F12_helpers.py",
+    "tests/F12_transactions.py",
+    "tests/F13_durability.py",
+    "tests/F13_helpers.py",
+    "tests/F14_attached_databases.py",
+    "tests/F15_csv_transfer.py",
+    "tests/F15_helpers.py",
+    "tests/F16_helpers.py",
+    "tests/F16_parquet_exchange.py",
+    "tests/F17_helpers.py",
+    "tests/F17_json_processing.py",
+    "tests/F18_application_integration.py",
+    "tests/F18_helpers.py",
+    "tests/F19_computations.py",
+    "tests/F19_extensions.py",
+    "tests/F19_helpers.py",
+    "tests/F20_diagnostics.py",
+    "tests/F20_helpers.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest tests/F01_configuration.py tests/F01_helpers.py tests/F01_sessions.py tests/F02_helpers.py tests/F02_scalars.py tests/F03_helpers.py tests/F03_nested_spatial.py tests/F04_catalog.py tests/F05_helpers.py tests/F05_relations.py tests/F06_aggregates.py tests/F06_helpers.py tests/F07_windows.py tests/F08_reshaping.py tests/F09_helpers.py tests/F09_patterns.py tests/F10_reusable_sql.py tests/F11_modification.py tests/F12_helpers.py tests/F12_transactions.py tests/F13_durability.py tests/F13_helpers.py tests/F14_attached_databases.py tests/F15_csv_transfer.py tests/F15_helpers.py tests/F16_helpers.py tests/F16_parquet_exchange.py tests/F17_helpers.py tests/F17_json_processing.py tests/F18_application_integration.py tests/F18_helpers.py tests/F19_computations.py tests/F19_extensions.py tests/F19_helpers.py tests/F20_diagnostics.py tests/F20_helpers.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_configuration.py",
+      "tests/F01_helpers.py",
+      "tests/F01_sessions.py"
+    ],
+    "F02": [
+      "tests/F02_helpers.py",
+      "tests/F02_scalars.py"
+    ],
+    "F03": [
+      "tests/F03_helpers.py",
+      "tests/F03_nested_spatial.py"
+    ],
+    "F04": [
+      "tests/F04_catalog.py"
+    ],
+    "F05": [
+      "tests/F05_helpers.py",
+      "tests/F05_relations.py"
+    ],
+    "F06": [
+      "tests/F06_aggregates.py",
+      "tests/F06_helpers.py"
+    ],
+    "F07": [
+      "tests/F07_windows.py"
+    ],
+    "F08": [
+      "tests/F08_reshaping.py"
+    ],
+    "F09": [
+      "tests/F09_helpers.py",
+      "tests/F09_patterns.py"
+    ],
+    "F10": [
+      "tests/F10_reusable_sql.py"
+    ],
+    "F11": [
+      "tests/F11_modification.py"
+    ],
+    "F12": [
+      "tests/F12_helpers.py",
+      "tests/F12_transactions.py"
+    ],
+    "F13": [
+      "tests/F13_durability.py",
+      "tests/F13_helpers.py"
+    ],
+    "F14": [
+      "tests/F14_attached_databases.py"
+    ],
+    "F15": [
+      "tests/F15_csv_transfer.py",
+      "tests/F15_helpers.py"
+    ],
+    "F16": [
+      "tests/F16_helpers.py",
+      "tests/F16_parquet_exchange.py"
+    ],
+    "F17": [
+      "tests/F17_helpers.py",
+      "tests/F17_json_processing.py"
+    ],
+    "F18": [
+      "tests/F18_application_integration.py",
+      "tests/F18_helpers.py"
+    ],
+    "F19": [
+      "tests/F19_computations.py",
+      "tests/F19_extensions.py",
+      "tests/F19_helpers.py"
+    ],
+    "F20": [
+      "tests/F20_diagnostics.py",
+      "tests/F20_helpers.py"
+    ]
+  },
+  "support_files": [
+    "tests/F02_timezone_oracle.md",
+    "tests/F02_zoneinfo_2026e.zip",
+    "tests/F16_pyarrow.whl"
+  ]
+}

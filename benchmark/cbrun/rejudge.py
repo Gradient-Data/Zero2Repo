@@ -23,6 +23,7 @@ from .judge import import_app, run_judge
 from .recipe_image import test_asset_fetcher
 from .limits import DEFAULT_TEST_TIMEOUT_SEC, case_test_timeout_sec, resolve_limits
 from .steps import discover_steps
+from .workspace import MANIFEST, verify_workspace
 
 __all__ = [
     "check_must_fail_tests",
@@ -112,8 +113,10 @@ def iter_controls(cases_root: Path | str):
 
 
 def _workspace_dir(control_or_app: Path) -> Path:
+    if control_or_app.name == "app" and (control_or_app.parent / MANIFEST).exists():
+        return control_or_app
     app = control_or_app / "app"
-    return app if app.is_dir() else control_or_app
+    return app if app.is_dir() or (control_or_app / MANIFEST).exists() else control_or_app
 
 
 def static_scan_violation(workspace: Path, denylist, out_dir: Path) -> str | None:
@@ -169,7 +172,10 @@ def rejudge_workspace(
     image: str | None = None,
     tests_dir: Path | None = None,
     test_seed: str | None = None,
+    require_workspace_manifest: bool = False,
 ) -> float:
+    app = _workspace_dir(workspace)
+    verify_workspace(app, required=require_workspace_manifest)
     case = load_case(case_dir)
     # Same import ban as a real trial; otherwise a control that delegates to
     # a banned module would be judged more leniently than an agent run.
@@ -194,7 +200,7 @@ def rejudge_workspace(
     test_timeout_sec = limits.max_test_timeout_sec
     task_toml = synthesize_task_toml(case, step)
     out_dir.mkdir(parents=True, exist_ok=True)
-    violation = static_scan_violation(_workspace_dir(workspace), denylist, out_dir)
+    violation = static_scan_violation(app, denylist, out_dir)
     if violation is not None:
         (out_dir / "rejudge.json").write_text(
             json.dumps(
@@ -225,7 +231,7 @@ def rejudge_workspace(
                 mounts=[(str(item.host), item.container) for item in mounts],
             )
             try:
-                import_app(container, _workspace_dir(workspace))
+                import_app(container, app)
                 outcome = run_judge(
                     container,
                     tests_final_dir=tests_final_dir,
@@ -268,6 +274,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Rejudge a workspace against hidden tests.")
     parser.add_argument("--case", required=True, help="Case id under --cases-root.")
     parser.add_argument("--workspace", type=Path, required=True, help="Host /app tree or control dir.")
+    parser.add_argument("--require-workspace-manifest", action="store_true",
+                        help="Reject archives without the original workspace inventory.")
     parser.add_argument("--cases-root", type=Path, default=None)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cache-root", type=Path, default=None)
@@ -326,6 +334,7 @@ def main(argv: list[str] | None = None) -> int:
             image=args.image,
             tests_dir=args.tests_dir,
             test_seed=args.test_seed,
+            require_workspace_manifest=args.require_workspace_manifest,
         )
     except Exception as exc:  # noqa: BLE001
         print(f"error: {exc}", flush=True)

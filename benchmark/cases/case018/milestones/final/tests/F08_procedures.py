@@ -123,13 +123,14 @@ def test_region_replacement_continuation(tmp_path):
 
     def replace(state):
         state.regs.rax = state.regs.rax * 3
-    p.hook(begin, replace, length=end-begin)
-    s = p.factory.call_state(begin, prototype='long f(void)', ret_addr=0x720000)
-    s.regs.rax = 13
-    continuation = reach_address(p, s, end)
-    assert continuation.solver.eval_one(continuation.regs.rax) == 39
-    out = reach_address(p, continuation, 0x720000)
-    assert out.solver.eval_one(out.regs.rax) == 32
+    for boundary, expected in ((end, 32), (symbol_address(p, 'stop1'), (39 ^ 0x55) - 7)):
+        p.hook(begin, replace, length=boundary-begin, replace=True)
+        s = p.factory.call_state(begin, prototype='long f(void)', ret_addr=0x720000)
+        s.regs.rax = 13
+        continuation = reach_address(p, s, boundary)
+        assert continuation.solver.eval_one(continuation.regs.rax) == 39
+        out = reach_address(p, continuation, 0x720000)
+        assert out.solver.eval_one(out.regs.rax) == expected
 
 
 def test_byte_copy_move_and_fill():

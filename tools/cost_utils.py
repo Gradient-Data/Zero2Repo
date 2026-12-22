@@ -69,9 +69,9 @@ def normalize_pricing_model_id(model: str | None, backend: str = "") -> str:
     if not model or not str(model).strip():
         return "anthropic/claude-sonnet-4.6"
     slug = str(model).strip()
-    if "/" in slug and not slug.startswith("gateway/"):
+    if "/" in slug and not slug.startswith("commonstack/"):
         normalized = slug
-    elif slug.startswith("gateway/"):
+    elif slug.startswith("commonstack/"):
         slug = slug.split("/", 1)[1]
         slug = slug.replace("claude-opus-4-6", "claude-opus-4.6")
         slug = slug.replace("claude-opus-4-8", "claude-opus-4.6")

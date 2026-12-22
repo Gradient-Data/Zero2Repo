@@ -176,7 +176,7 @@ def workflow(value, offset=0, info=JobInfo()):
     caller_ids = {row['id'] for row in records_of(caller, 'Execution')}
     assert result['caller_execution'] in caller_ids
     assert result['remote']['execution'] not in caller_ids
-    assert result['remote']['job'] not in {row['id'] for row in records_of(caller, 'Job')}
+    assert all(row['execution_id'] != result['remote']['execution'] for row in records_of(caller, 'Job'))
 
 
 def test_f15_t04(tmp_path):

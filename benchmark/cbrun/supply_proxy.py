@@ -270,6 +270,34 @@ class ProxyHub:
         self._contexts: dict[str, ssl.SSLContext] = {}
         self._contexts_lock = threading.Lock()
 
+    def release_asset(self, url: str, response: http.client.HTTPResponse):
+        """Resolve GitHub's expiring release redirect under the stable, pinned URL.
+
+        Call only for declared downloads or a locked GET expecting a complete
+        file. Never forward client headers or expose the signed URL in a lock.
+        """
+        if response.status not in (301, 302, 303, 307, 308):
+            return None
+        origin = urlsplit(url)
+        if origin.scheme != "https" or origin.netloc != "github.com" or "/releases/download/" not in origin.path:
+            return None
+        target = urlsplit(response.getheader("Location") or "")
+        if target.scheme != "https" or target.netloc != "release-assets.githubusercontent.com":
+            return None
+        conn = http.client.HTTPConnection(target.hostname, 443, timeout=_UPSTREAM_TIMEOUT_SEC)
+        try:
+            conn.sock = self.connect(conn.host, conn.port, True)
+            conn.sock.settimeout(conn.timeout)
+            conn.request("GET", target._replace(scheme="", netloc="", fragment="").geturl(),
+                         headers={"Accept-Encoding": "identity"})
+            asset = conn.getresponse()
+            if asset.status != 200:
+                raise StoreError(f"{url}: release asset returned HTTP {asset.status}")
+            return conn, asset
+        except BaseException:
+            conn.close()
+            raise
+
     def session(
         self,
         mode: Mode,
@@ -324,6 +352,7 @@ class ProxySession:
         # the lock then pins their bytes. A solve never gets this.
         self.record_code_hosts = record_code_hosts and mode == "record"
         self.block_hosts = frozenset(host.lower() for host in block_hosts)
+        self.local_downloads: dict[str, Entry] = {}
         self.recorded: dict[str, Entry] = {}
         self.violations: list[str] = []
         self.events: list[str] = []
@@ -647,6 +676,15 @@ class _Connection:
         key = request_key(request.method, url, accept, body_sha256)
         if session.mode == "locked":
             entry = session.entries.get(key)
+            if entry is None and request.method == "HEAD" and accept.strip() in ("", "*/*"):
+                # A metadata probe accepts any representation. Only negotiate
+                # successful GETs for this exact URL, never a body or redirect.
+                candidates = (
+                    item for item in session.entries.values()
+                    if item.method == "GET" and item.url == url
+                    and not item.body_sha256 and item.status == 200
+                )
+                entry = min(candidates, key=lambda item: item.accept, default=None)
             if entry is None:
                 session.violation(_missing_message(session, request.method, url, accept))
                 self._reply_text(403, f"cbrun supply: {url} is not in the lock for {session.owner}", keep)
@@ -660,6 +698,13 @@ class _Connection:
             session.violation(f"{url} is on a code host and no manifest or resource file declares it")
             self._reply_text(403, f"cbrun supply: {url} is on a code host", keep)
             return keep
+        if url in session.local_downloads and request.method in ("GET", "HEAD"):
+            from dataclasses import replace
+
+            entry = replace(session.local_downloads[url], accept=accept)
+            if request.method == "GET":
+                session.record(entry)
+            return self._serve_entry(entry, request.method == "HEAD", keep, request.header("range"))
         entry = session.recorded.get(key)
         if git_fetch:
             if entry is None:
@@ -808,6 +853,20 @@ class _Connection:
                     conn.putheader(k, v)
                 conn.endheaders()
                 resp = conn.getresponse()
+                if session.mode == "record" and url in session.declared_urls:
+                    try:
+                        asset = self.hub.release_asset(url, resp)
+                    except StoreError as exc:
+                        conn.close()
+                        session.violation(str(exc))
+                        self._reply_text(502, str(exc), request.keep_alive)
+                        return None
+                    if asset is not None:
+                        resp.close()
+                        conn.close()
+                        conn, resp = asset
+                        with session._lock:
+                            session.upstream_requests += 1
                 break
             except OSError as exc:
                 conn.close()

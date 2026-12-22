@@ -236,7 +236,7 @@ cdef extern from "native.hpp":
 cdef Number* value = new Number()
 ''')
     result = translate_source(cpp_project, path)
-    assert result.returncode != 0
+    assert result.returncode == 1
     assert source_diagnostics(result, path), result.text('stderr')
 
 

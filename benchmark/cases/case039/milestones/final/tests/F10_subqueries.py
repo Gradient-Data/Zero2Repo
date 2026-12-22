@@ -126,7 +126,7 @@ def test_recursive_relations_and_invalid_definitions(subqueries_client):
         'depth': ('Q', 'WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM seq WHERE n<10000) SELECT COUNT(*),MAX(n) FROM seq'),
         'numbers': ('Q', 'WITH RECURSIVE seq(n,total) AS (SELECT 1,2 UNION ALL SELECT n+1,total*2 FROM seq WHERE n<5) SELECT n,total FROM seq'),
         'tree': ('Q', 'WITH RECURSIVE paths(node,depth) AS (SELECT 1,0 UNION ALL SELECT e.child,p.depth+1 FROM paths p JOIN edges e ON e.parent=p.node) SELECT node,depth FROM paths'),
-        'no_member': ('X', 'WITH RECURSIVE seq(n) AS (SELECT 1) SELECT n FROM seq'),
+        'no_member': ('X', 'WITH RECURSIVE seq(n) AS (SELECT n+1 FROM seq WHERE n<3) SELECT n FROM seq'),
         'distinct': ('X', 'WITH RECURSIVE seq(n) AS (SELECT 1 UNION SELECT n+1 FROM seq WHERE n<3) SELECT n FROM seq'),
     })
     assert scalar_rows(result['depth']) == [[10000,10000]]

@@ -25,7 +25,7 @@ def test_declarations_and_reuse():
             unsigned short codes[5]; double weight; struct F03Node *next;
         } F03Node;
         union F03Choice { int number; float fraction; };
-        enum F03Mode { FIRST=3, SECOND, THIRD=11 };
+        enum F03Mode { ORIGIN, SUCCESSOR, FIRST=3, SECOND, THIRD=11, FOURTH, RESET=0, AFTER_RESET };
         F03Node *head;
         double transform(F03Node *node, unsigned int count, float scale);
     ''')
@@ -45,7 +45,8 @@ def test_declarations_and_reuse():
     assert isinstance(choice.members["fraction"], SimTypeFloat)
     mode = types["enum F03Mode"]
     assert isinstance(mode, SimTypeEnum)
-    assert mode.members == {"FIRST": 3, "SECOND": 4, "THIRD": 11}
+    assert mode.members == {"ORIGIN": 0, "SUCCESSOR": 1, "FIRST": 3, "SECOND": 4,
+                            "THIRD": 11, "FOURTH": 12, "RESET": 0, "AFTER_RESET": 1}
     assert isinstance(declarations["head"], SimTypePointer)
     assert declarations["head"].pts_to.fields == node.fields
     function = declarations["transform"]

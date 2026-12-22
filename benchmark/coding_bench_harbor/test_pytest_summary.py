@@ -23,7 +23,7 @@ from test_counts import parse_test_counts
      (7, 2, 1, 7)),
     ("2 errors in 0.12s", (0, 0, 2, 0)),
     ("1 passed, 1 xfailed, 1 xpassed, 1 rerun, 1 warning in 3601.25s (1:00:01)",
-     (1, 0, 0, 0)),
+     (1, 0, 0, 3)),
 ])
 def test_pytest_summary_formats(body, expected, bordered, colored):
     summary = f"===== {body} =====" if bordered else body

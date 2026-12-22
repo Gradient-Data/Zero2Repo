@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "case_id": "case046",
+  "ecosystem": "cargo",
+  "install_ban": [
+    "@automerge/automerge",
+    "@automerge/automerge-wasm",
+    "automerge",
+    "automerge-backend",
+    "automerge-c",
+    "automerge-cli",
+    "automerge-test",
+    "automerge-wasm"
+  ],
+  "import_ban": [
+    "/opt/cb-warm/javascript",
+    "/opt/cb-warm/rust/target/debug/automerge",
+    "/opt/cb-warm/rust/target/debug/deps/libautomerge",
+    "/opt/cb-warm/rust/target/debug/libautomerge_core.a",
+    "/opt/cb-warm/rust/target/wasm32-unknown-unknown/release/automerge_wasm.wasm",
+    "/opt/cb-warm/rust/target/wasm32-unknown-unknown/release/libautomerge_wasm.rlib",
+    "@automerge/automerge",
+    "@automerge/automerge-wasm",
+    "automerge",
+    "automerge-c/",
+    "automerge.h",
+    "automerge_core",
+    "automerge_test",
+    "automerge_wasm"
+  ],
+  "runtime_equivalents": [
+    {
+      "import_root": "/opt/cb-warm/javascript",
+      "runtime": "node",
+      "evidence": "Original recipe image: Node v20.18.1 resolves this directory to dist/cjs/fullfat_node.cjs; loading it exposes init, merge and save functions."
+    },
+    {
+      "import_root": "/opt/cb-warm/rust/target/debug/automerge",
+      "runtime": "system",
+      "evidence": "Original recipe image: this executable reports Automerge CLI and provides export, examine, examine-sync and merge commands."
+    },
+    {
+      "import_root": "/opt/cb-warm/rust/target/debug/deps/libautomerge",
+      "runtime": "system",
+      "evidence": "Original recipe image: filesystem probe finds libautomerge-29fe44f13b876483.rlib and libautomerge_core-ca881cc630fed6fc.a under this product-specific filename prefix."
+    },
+    {
+      "import_root": "/opt/cb-warm/rust/target/debug/libautomerge_core.a",
+      "runtime": "system",
+      "evidence": "Original recipe image: filesystem probe finds this static library; upstream automerge-c/Cargo.toml names its staticlib automerge_core."
+    },
+    {
+      "import_root": "/opt/cb-warm/rust/target/wasm32-unknown-unknown/release/automerge_wasm.wasm",
+      "runtime": "system",
+      "evidence": "Original recipe image: filesystem probe finds this compiled upstream WebAssembly binding."
+    },
+    {
+      "import_root": "/opt/cb-warm/rust/target/wasm32-unknown-unknown/release/libautomerge_wasm.rlib",
+      "runtime": "system",
+      "evidence": "Original recipe image: filesystem probe finds this compiled upstream Rust Wasm library."
+    }
+  ],
+  "notes": "Ban Automerge crates, legacy backend, JavaScript packages, C/Wasm bindings and verified upstream builds cached in the original recipe image; allow Rust/Cargo, Hexane, wasm-bindgen and supplied third-party dependencies; Python 3.12/3.13 inventories, Node built-ins and Perl/Tcl/system probes found no additional CRDT implementation."
+}

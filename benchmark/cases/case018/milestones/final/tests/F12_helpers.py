@@ -144,7 +144,7 @@ __attribute__((naked)) void _start(void) {
 """
 
 
-def comparison_project(directory, total=None):
+def comparison_project(directory, total=None, *, order=(0, 1, 2, 3, 4)):
     # Build the requested workload from its observed recovered-function count.
     # Synthetic syscall entries need not have a fixed count across products.
     padding_count = 0
@@ -154,7 +154,13 @@ def comparison_project(directory, total=None):
         assert padding_count >= 0, "Requested count is smaller than the base program"
     extra = "\n".join(
         f"int pad{i}(int x) {{return x+{i+100};}}" for i in range(padding_count))
-    path = recognition_compile(directory, COMPARISON_SOURCE + extra,
+    # Keep each function's behavior, but allow physical function order to vary.
+    starts = [COMPARISON_SOURCE.index(f"int f{i}(") for i in range(5)]
+    end = COMPARISON_SOURCE.index('__attribute__((naked))')
+    stops = starts[1:] + [end]
+    bodies = [COMPARISON_SOURCE[first:last] for first, last in zip(starts, stops)]
+    source = COMPARISON_SOURCE[:starts[0]] + ''.join(bodies[i] for i in order) + COMPARISON_SOURCE[end:]
+    path = recognition_compile(directory, source + extra,
                                suffix="comparisons", c=True)
     p = import_product().Project(str(path), auto_load_libs=False)
     addresses = {name: symbol_address(p, name) for name in

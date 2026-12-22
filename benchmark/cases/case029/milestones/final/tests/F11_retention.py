@@ -377,12 +377,14 @@ async def test_encrypted_read_budget_requires_complete_result(tmp_path):
     try:
         wrapper = EncryptedSession(session_id="budget", underlying_session=store, encryption_key="read-budget-secret")
         await wrapper.add_items(items)
+        bounded = EncryptedSession(session_id="budget", underlying_session=store, encryption_key="read-budget-secret", max_scan_items=3)
+        assert await bounded.get_items(2) == items
+        assert await bounded.get_items() == items
         await store.add_items([session_user_item("unreadable newer")] * 12)
         assert await wrapper.get_items(2) == items
         generous = EncryptedSession(session_id="budget", underlying_session=store, encryption_key="read-budget-secret", max_scan_items=100)
         assert await generous.get_items(2) == items
         assert await generous.get_items() == items
-        bounded = EncryptedSession(session_id="budget", underlying_session=store, encryption_key="read-budget-secret", max_scan_items=3)
         with pytest.raises(RuntimeError):
             await bounded.get_items(2)
         with pytest.raises(RuntimeError):

@@ -89,7 +89,12 @@ fn persistence_run(spec: &Value) -> Value {
         Ok(bytes) => json!({"ok": true, "value": bytes}),
         Err(e) => persistence_error(e),
     };
-    json!({"ok": true, "results": results, "saved": saved})
+    // A successful save must leave the source usable on subsequent input.
+    let after_results = if saved["ok"] == true {
+        persistence_actions(&re, spec.get("after_actions").unwrap_or(&spec["actions"]))
+    } else { Vec::new() };
+    json!({"ok": true, "results": results, "saved": saved,
+           "after_results": after_results})
 }
 fn main() {
     let mut input = String::new();
@@ -112,11 +117,17 @@ def persistence_api(tmp_path_factory):
     )
 
 
-def save_observed(driver, request, expected):
+def save_observed(driver, request, expected, *, after_actions=None, after_expected=None):
     """Observe the live pattern and return its unmodified save result."""
-    observation = driver.json([dict(request, op="save")]).value
+    spec = dict(request, op="save")
+    if after_actions is not None:
+        spec["after_actions"] = after_actions
+    observation = driver.json([spec]).value
     assert len(observation) == 1, observation
     assert successful_values(observation[0]) == expected, observation
+    if observation[0]["saved"]["ok"] is True:
+        after = {"ok": True, "results": observation[0]["after_results"]}
+        assert successful_values(after) == (expected if after_expected is None else after_expected), observation
     return observation[0]["saved"]
 
 

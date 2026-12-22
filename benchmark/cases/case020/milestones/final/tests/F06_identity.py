@@ -38,7 +38,7 @@ def test_recipe_removed_and_normalized_dimensions(tmp_path):
         built = create_binary(client, path, name=label)
         chosen = binary_node(client, None, '--requires=' + label + '/1.0', '-s', 'os=FreeBSD', name=label, install=True)
         assert chosen['package_id'] == built['package_id']
-        assert binary_payload(chosen)['os'] == 'Linux'
+        assert binary_payload(chosen) == dict(os='Linux', flavor='plain', material='original')
         for retained in (('-o', label + '/*:flavor=rich'), ('-s', 'build_type=Debug')):
             other = binary_node(client, None, '--requires=' + label + '/1.0', *retained, name=label)
             assert other['package_id'] != built['package_id']

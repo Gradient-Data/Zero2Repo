@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "case050",
+  "ecosystem": "go",
+  "install_ban": [
+    "cuelang.org/go",
+    "cuelang.org/go/cmd/cue",
+    "github.com/cue-lang/cue"
+  ],
+  "import_ban": [
+    "cue",
+    "cuelang.org",
+    "github.com/cue-lang/cue"
+  ],
+  "runtime_equivalents": [
+    {
+      "import_root": "cue",
+      "runtime": "system",
+      "evidence": "/usr/local/bin/cue reports CUE language version v0.18.0 in the original recipe image."
+    }
+  ],
+  "notes": "Ban the upstream CUE module, CLI, and repository alias; allow Go, Python, Node, and recipe-provided dependencies."
+}

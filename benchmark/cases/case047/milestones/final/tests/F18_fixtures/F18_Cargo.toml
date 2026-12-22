@@ -1,0 +1,9 @@
+[package]
+name = "historical-fixtures"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+velnora2_6 = { package = "redb", version = "=2.6.0" }
+[[bin]]
+name = "generate"
+path = "F18_generate.rs"

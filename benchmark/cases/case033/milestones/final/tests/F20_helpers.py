@@ -137,6 +137,35 @@ def fixed_evaluation(model, train, test):
     return result, expected
 
 
+def evidence_draw(model, dataset):
+    """One independent draw of the summed local evidence: each sequence scored on its own guide draw."""
+    from velnora.contrib.mue.models import FactorMuE
+    total = 0.
+    for data, length in dataset:
+        guide = sequence_trace(model, data.unsqueeze(0), guide=True)
+        draws = sequence_draws(guide)
+        score = np.log(alignment_probability(*profile_components(model, draws), data.numpy()))
+        if isinstance(model, FactorMuE):
+            law = guide.nodes['latent']['fn'].base_dist
+            z = draws['latent'].numpy()
+            family = stats.norm if model.z_prior_distribution == 'Normal' else stats.laplace
+            score += family.logpdf(z).sum() - family.logpdf(z, law.loc.detach().numpy(), law.scale.detach().numpy()).sum()
+        total += score
+    return total
+
+
+def monte_carlo_evaluation(model, train, test, calls=300, draws=300):
+    """Evaluation is a variational estimate with the model's own sampling: compare the mean of repeated public
+    evaluate calls with an independent Monte Carlo oracle of the same expectation, within five standard errors."""
+    results = np.asarray([[float(v) for v in invoke(model.evaluate, train, test).value] for _ in range(calls)])
+    for column, dataset in ((0, train), (1, test)):
+        oracle = np.asarray([evidence_draw(model, dataset) for _ in range(draws)])
+        observed = results[:, column]
+        error = np.sqrt(observed.var(ddof=1)/calls + oracle.var(ddof=1)/draws)
+        assert abs(observed.mean() - oracle.mean()) <= 5*error + 1e-9, (column, observed.mean(), oracle.mean(), error)
+    return results
+
+
 def predictive_sequence_score(model, dataset):
     """Observe fitted emission evidence through public guide/model calls."""
     guide = sequence_trace(model, dataset.seq_data, guide=True)

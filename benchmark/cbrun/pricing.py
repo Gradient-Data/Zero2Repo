@@ -1,7 +1,7 @@
 """Cost of a trial's token usage from the bundled list-price table.
 
 ``model_pricing.json`` holds per-1M-token prices for the evaluated models.
-A model string such as ``gateway/claude-opus-5-5-20260921`` or
+A model string such as ``commonstack/claude-opus-5-5-20260921`` or
 ``grok-4.7-high`` is matched by its last path segment, with any date suffix
 and reasoning-effort suffix removed, against each entry's aliases. The
 unstripped leaf is also tried, so a model whose name itself ends in ``-max``

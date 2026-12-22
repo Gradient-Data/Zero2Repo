@@ -145,6 +145,7 @@ class ServerProcess:
     ``index_dir/serve.json`` names this child's pid and its port accepts a
     TCP connection.  Leaving the block sends SIGINT and waits for exit.
     ``drop_dac`` runs the server under :func:`dac_drop_prefix`.
+    ``default_root`` omits the root argument; callers set cwd to the root.
     """
 
     def __init__(
@@ -155,6 +156,7 @@ class ServerProcess:
         index_dir=None,
         cwd=None,
         drop_dac: bool = False,
+        default_root: bool = False,
         start_timeout: float = 60.0,
         env: Optional[Mapping[str, str]] = None,
     ):
@@ -164,7 +166,9 @@ class ServerProcess:
         self.cwd = Path(cwd) if cwd is not None else self.root.parent
         self.start_timeout = start_timeout
         prefix = dac_drop_prefix() if drop_dac else []
-        argv = ["serve", *self.args, str(self.root)]
+        argv = ["serve", *self.args]
+        if not default_root:
+            argv.append(str(self.root))
         if prefix:
             self.proc = BackgroundProcess(
                 prefix[1:] + [trisift_binary(), *argv], cwd=self.cwd, env=env, binary=prefix[0],
@@ -177,6 +181,10 @@ class ServerProcess:
 
     def start(self) -> "ServerProcess":
         self.proc.start()
+        return self.wait_started()
+
+    def wait_started(self) -> "ServerProcess":
+        """Discover an already spawned process (also usable after a source gate)."""
         record_path = self.index_dir / DISCOVERY_FILE
 
         def own_record():

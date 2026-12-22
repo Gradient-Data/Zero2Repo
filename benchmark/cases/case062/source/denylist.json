@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "case_id": "case062",
+  "ecosystem": "source",
+  "install_ban": [
+    "toprakdeviren/msf"
+  ],
+  "import_ban": [
+    "MSFModule",
+    "MSFProject",
+    "MSFResult",
+    "MSFVocab",
+    "MSF_",
+    "MiniSwiftFrontend",
+    "msf-project",
+    "msf-vocab",
+    "msf.h",
+    "msf/",
+    "msf_",
+    "msfvocab",
+    "toprakdeviren/msf"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban only toprakdeviren/msf source delivery and its distinctive C API, header, library, CLI and vocabulary identifiers; allow C11/Make toolchains, standard libraries, Python/Node/Perl, Swift tooling and unrelated dependencies; probes of codingbench-base/ubuntu:24.04 found no bundled Swift frontend equivalent in either Python installation, Node, Perl or system tools."
+}

@@ -250,7 +250,8 @@ def test_f17_t04(tmp_path):
             await pilot.pause()
             filtered = screen_text(app)
             assert "Jobs (" in filtered
-            job_panel = filtered.split("Jobs (", 1)[1]
+            # The execution view also shows the active filter flags (Contract); judge the job rows only.
+            job_panel = re.sub(r"--(task|status)\s+\S+", "", filtered.split("Jobs (", 1)[1])
             assert "f17.alpha.adjust" in job_panel
             assert "f17.beta.adjust" not in job_panel
             await pilot.press("enter")
@@ -284,7 +285,7 @@ def test_f17_t04(tmp_path):
                 await pilot.press("/")
                 await pilot.press(*list("--task f17.beta.adjust --status " + status), "enter")
                 await pilot.pause()
-                panel = screen_text(app).split("Jobs (", 1)[1]
+                panel = re.sub(r"--(task|status)\s+\S+", "", screen_text(app).split("Jobs (", 1)[1])
                 assert "f17.alpha.adjust" not in panel
                 if status == "DONE":
                     assert "f17.beta.adjust" in panel

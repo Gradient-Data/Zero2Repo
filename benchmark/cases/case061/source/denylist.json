@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "case_id": "case061",
+  "ecosystem": "cargo",
+  "install_ban": [
+    "tackler",
+    "tackler-api",
+    "tackler-cli",
+    "tackler-core",
+    "tackler-rs"
+  ],
+  "import_ban": [
+    "tackler_api",
+    "tackler_core",
+    "tackler_rs"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban Tackler packages and library roots; allow the Rust toolchain and general dependencies. Recipe image runtime inspection was unavailable because image metadata was missing."
+}

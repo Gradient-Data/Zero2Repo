@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case055",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "python3 /env-assets/install.py",
+    "build_command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_CLI=ON -DBUILD_TESTS=OFF -DBUILD_EXAMPLES=ON -DUSE_HTTPS=OpenSSL -DUSE_SSH=libssh2 -DUSE_AUTH_NEGOTIATE=GSSAPI -DUSE_REGEX=builtin -DUSE_HTTP_PARSER=builtin -DUSE_COMPRESSION=zlib && cmake --build build --parallel 4 && chmod -R a+rX build"
+  }
+}

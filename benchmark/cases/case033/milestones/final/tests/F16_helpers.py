@@ -35,12 +35,18 @@ class MeasuredEpidemic(CompartmentalModel):
                     obs=self.data[t] if observed else None)
 
 
+def fixed_tensors(fixed):
+    """generate(fixed) takes a string-to-tensor mapping (Contract): numbers become default-dtype tensors."""
+    return {name: value if torch.is_tensor(value) else torch.as_tensor(value, dtype=torch.get_default_dtype())
+            for name, value in (fixed or {}).items()}
+
+
 def epidemic_record(model, fixed=None, events=None):
     """Trace a public generate call, preserving real event distributions."""
     events = {} if events is None else {k: torch.as_tensor(v, dtype=torch.float64)
                                        for k, v in events.items()}
     call = poutine.trace(poutine.condition(model.generate, data=events)).get_trace
-    trace = invoke(call, {} if fixed is None else fixed).value
+    trace = invoke(call, fixed_tensors(fixed)).value
     return trace.nodes['_RETURN']['value'], trace
 
 
@@ -146,7 +152,7 @@ def epidemic_fit(model, method, draws=40, steps=2):
 def epidemic_batched(model, fixed, events=None):
     events = {} if events is None else {k: torch.as_tensor(v) for k, v in events.items()}
     with velnora.plate('epidemic_draws', SAMPLE_COUNT, dim=-1-model.max_plate_nesting):
-        return invoke(poutine.condition(model.generate, data=events), fixed).value
+        return invoke(poutine.condition(model.generate, data=events), fixed_tensors(fixed)).value
 
 
 @pytest.fixture(autouse=True)
@@ -162,7 +168,7 @@ def epidemic_cpu_threads():
 
 def epidemic_repetitions(model, fixed=None):
     """Independent public simulations; no batched deterministic-site assumptions."""
-    return invoke(lambda: [model.generate({} if fixed is None else fixed)
+    return invoke(lambda: [model.generate(fixed_tensors(fixed))
                            for _ in range(2048)], timeout=120).value
 
 

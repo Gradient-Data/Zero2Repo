@@ -125,6 +125,9 @@ def test_structure_geometry_labels_metadata_and_encoded_content(tmp_path):
             assert [list(atom.coord) for atom in atoms] == [[1, 2, 3], [2, 4, 6], [7, 8, 9]]
         raw = data.cast_column('structure', BioStructure(format=format, decode=False))
         assert sorted(collection_bytes(row['structure']) for row in raw) == sorted(encoded_sources.values())
+        assert {collection_bytes(row['structure']): data.features['label'].int2str(row['label'])
+                for row in raw} == {encoded_sources['one']: 'enzyme',
+                                   encoded_sources['two']: 'receptor'}
         collection_metadata(root, 'jsonl', [
             {'file_name': 'receptor/two' + path.suffix, 'resolution': 1.75},
             {'file_name': 'enzyme/one' + path.suffix, 'resolution': 2.5}])

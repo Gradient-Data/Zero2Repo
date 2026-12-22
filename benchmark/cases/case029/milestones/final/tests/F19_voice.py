@@ -223,12 +223,12 @@ async def test_f19_t07():
             error=primary if stage in ('transcription', 'turn-and-cleanup') else None,
             close_error=cleanup if stage in ('cleanup', 'turn-and-cleanup') else None)
         workflow = SpeechWorkflow(error=primary if stage == 'workflow' else None)
-        delivered = asyncio.Event()
-        tts = ApplicationTTS(error=primary if stage == 'synthesis' else None, delivery_gate=delivered)
+        # Whether audio synthesized before a failure is still dispatched, and in what buffer unit, is not fixed:
+        # the synthesizer fails right after its first chunk, and the failure must reach the consumer.
+        tts = ApplicationTTS(error=primary if stage == 'synthesis' else None)
 
         def on_event(event):
-            if event.type == 'voice_stream_event_audio':
-                delivered.set()
+            pass
         audio = StreamedAudioInput()
         await audio.add_audio(None)
         observed = Observation()
@@ -239,8 +239,6 @@ async def test_f19_t07():
                     tts_settings=TTSModelSettings(buffer_size=1))), audio, observation=observed, on_event=on_event)
         assert raised.value is expected
         assert session.closed
-        if stage == 'synthesis':
-            np.testing.assert_array_equal(speech_samples(observed.items), [1001, -7002])
     # Complete recordings use a separate public input mode and producer path.
     for stage in ('transcription', 'workflow', 'synthesis'):
         error = LookupError('Complete input stage failed')

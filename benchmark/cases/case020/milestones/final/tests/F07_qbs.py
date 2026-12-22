@@ -27,10 +27,11 @@ def test_qbs_dependency_and_toolchain_usage(tmp_path):
             '(int)(uintptr_t)&usage_link_value+TOOLCHAIN_COMPILE+(int)(uintptr_t)&caller_link_value')
             .replace('extern char usage_link_value;',
                      'extern char usage_link_value, caller_link_value;'))
+        write_file(root / 'probe.cpp', '#if TOOLCHAIN_CXX != 5\n#error Caller C++ flags were not applied\n#endif\n')
         write_file(root / 'app.qbs', '''import qbs
 CppApplication {
     name: "app"
-    files: ["main.c"]
+    files: ["main.c", "probe.cpp"]
     consoleApplication: true
     destinationDirectory: project.buildDirectory + "/output"
     Depends { name: "nativeusage" }
@@ -45,6 +46,7 @@ CppApplication {
         cli_success(client, 'install', root, '-nr', '-s', 'compiler='+compiler, '-s', 'compiler.version='+version,
                     '-s', 'compiler.libcxx=libstdc++11', '-s', 'build_type='+configuration,
                     '-c', 'tools.build:cflags=["-DTOOLCHAIN_COMPILE=13"]',
+                    '-c', 'tools.build:cxxflags=["-DTOOLCHAIN_CXX=5"]',
                     '-c', 'tools.build:exelinkflags=["-Wl,--defsym,caller_link_value=17"]')
         settings = str(root / 'qbs-settings')
         native_command(client, root, 'qbs', 'config', '--settings-dir', settings,

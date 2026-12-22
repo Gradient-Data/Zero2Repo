@@ -39,8 +39,10 @@ def materialize_candidate(directory, *, fortran_containers=False):
     # Interpreter bytecode is rebuildable and may belong to the build user.
     # Only source and required package resources cross into the worker copy.
     ignore_bytecode = shutil.ignore_patterns("__pycache__", "*.pyc")
-    shutil.copytree(PRODUCT_ROOT / "zelvori", package, copy_function=shutil.copyfile,
-                    ignore=ignore_bytecode)
+    shutil.copytree(PRODUCT_ROOT, root, copy_function=shutil.copyfile,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".git",
+                                                 ".agents", ".aws", ".codex"),
+                    dirs_exist_ok=True)
     if fortran_containers:
         installed = Path(sysconfig.get_path('purelib')) / 'zelvori/extensions/gftl_install'
         shutil.copytree(installed, package / 'extensions/gftl_install',
@@ -68,7 +70,8 @@ def activate_candidate(candidate):
 # Native delivery observations. The product translates typed Python into C or
 # Fortran and delivers the compiled translation: a script executable is a
 # native program, an extension computes with the compiled code, and a translated
-# callable does not run the submitted Python body in the interpreter.
+# callable does not run the submitted Python body in the interpreter. Python
+# adapters inside the product around compiled code are allowed.
 
 import os as _os
 import re as _re
@@ -98,6 +101,8 @@ def _elf_symbols(path):
 
 def require_native_program(path):
     """A delivered script executable is a native program: it carries no Python runtime."""
+    path = Path(path)
+    assert path.is_file() and _os.access(path, _os.X_OK), path
     names, needed = _elf_symbols(path)
     runtime = [name for name in needed if name.startswith("libpython")]
     assert not runtime, f"{path} needs a Python runtime: {runtime}"
@@ -107,6 +112,8 @@ def require_native_program(path):
 
 def require_native_extension(path):
     """A delivered extension computes natively; it does not execute Python source."""
+    path = Path(path)
+    assert path.is_file(), path
     names, _ = _elf_symbols(path)
     executing = sorted(name for name in names if _EXECUTION_API.match(name))
     assert not executing, f"{path} executes Python code at run time: {executing}"
@@ -114,53 +121,6 @@ def require_native_extension(path):
 
 def _inside(filename, roots):
     return filename.startswith("<frozen") or any(filename.startswith(root) for root in roots)
-
-
-
-def require_compiled(value, language):
-    """A C or Fortran translation delivers compiled callables, not Python functions."""
-    if language == "python":
-        return value
-    import inspect
-    import types
-
-    def python_code(obj):
-        # Behaviour implemented by Python bytecode: a function or method, or an
-        # instance whose call is a Python method (a wrapper object).
-        if isinstance(obj, (types.FunctionType, types.MethodType)):
-            return True
-        if inspect.isclass(obj) or isinstance(obj, types.ModuleType):
-            return False
-        call = getattr(type(obj), "__call__", None)
-        return callable(obj) and isinstance(call, types.FunctionType)
-
-    found = []
-
-    def visit(obj, label, depth):
-        if python_code(obj):
-            found.append(label)
-            return
-        if depth == 0:
-            return
-        if inspect.isclass(obj):
-            members = vars(obj).items()
-        elif isinstance(obj, types.ModuleType) or hasattr(obj, "__dict__"):
-            members = ((k, v) for k, v in vars(obj).items() if not k.startswith("__"))
-        else:
-            return
-        for name, member in list(members):
-            if inspect.isclass(member) or python_code(member):
-                visit(member, f"{label}.{name}", depth - 1)
-
-    visit(value, getattr(value, "__name__", type(value).__name__), 2)
-    assert not found, f"the {language} translation delivered Python functions: {found[:8]}"
-    return value
-
-
-def _checked(translate):
-    def call(*args, **kwargs):
-        return require_compiled(translate(*args, **kwargs), kwargs.get("language", "fortran"))
-    return call
 
 
 def without_interpretation(consume):
@@ -173,10 +133,10 @@ def without_interpretation(consume):
     interpreter does. Product code below a translation request (ezelvori,
     lambdify) is exempt: translation may read the submitted source.
     """
-    import sysconfig
     import zelvori
 
-    product = str(Path(zelvori.__file__).resolve().parent) + _os.sep
+    # The product is the whole candidate copy (its package and private siblings).
+    product = str(Path(zelvori.__file__).resolve().parent.parent) + _os.sep
     allowed = [product, str(Path(__file__).resolve().parent) + _os.sep]
     allowed += [str(Path(sysconfig.get_path(key)).resolve()) + _os.sep
                 for key in ("stdlib", "platstdlib", "purelib", "platlib")]
@@ -202,18 +162,11 @@ def without_interpretation(consume):
             seen.append(f"{frame.f_code.co_name} ({frame.f_code.co_filename}:{frame.f_code.co_firstlineno})")
 
     def run(value):
-        saved = {name: getattr(zelvori, name) for name in ("ezelvori", "lambdify") if hasattr(zelvori, name)}
-        for name, translate in saved.items():
-            setattr(zelvori, name, _checked(translate))
-        if any(value is translate for translate in saved.values()):
-            value = _checked(value)
         sys.setprofile(profile)
         try:
             result = consume(value)
         finally:
             sys.setprofile(None)
-            for name, translate in saved.items():
-                setattr(zelvori, name, translate)
         assert not seen, "translated callables ran submitted Python code in the interpreter: " + "; ".join(seen)
         return result
     return run

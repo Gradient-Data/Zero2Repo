@@ -177,13 +177,17 @@ async def test_f04_t05():
 
 
 @pytest.mark.asyncio
-async def test_f04_t06():
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_f04_t06(asynchronous):
     effects, seen = [], []
     tool = execution_tool(effects)
-    async def transform(data):
+    def build(data):
         seen.append(copy.deepcopy(data.model_data.input))
         return ModelInputData(input=data.model_data.input + [{"role": "user", "content": f"Request {len(seen)}"}],
                               instructions=f"Filtered {len(seen)}")
+    async def async_build(data):
+        return build(data)
+    transform = async_build if asynchronous else build
     model = RecordingModel([function_call(tool.name, {"value": "filtered"}, "f")], "Filtered answer.")
     result = await execution_run(Agent(name="Filtered", instructions="Original instructions", model=model, tools=[tool]),
         "Original input", config=RunConfig(tracing_disabled=True, call_model_input_filter=transform))

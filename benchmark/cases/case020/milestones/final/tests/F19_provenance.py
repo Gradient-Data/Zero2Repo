@@ -14,8 +14,10 @@ def test_cyclonedx_identity_metadata_and_relationships(tmp_path):
     leaf = dependency_recipe(client, tmp_path / 'leaf', 'leaf', '2.4',
                             '    license = ("MIT", "Apache-2.0")\n'
                             '    description = "Numerical leaf library"\n', create=True)
+    sibling = dependency_recipe(client, tmp_path / 'sibling', 'sibling', '3.7',
+                                '    license = "ISC"\n    description = "Independent sibling"\n', create=True)
     parent = dependency_recipe(client, tmp_path / 'parent', 'parent', '5.1',
-                              '    requires = "leaf/2.4"\n'
+                              '    requires = "leaf/2.4", "sibling/3.7"\n'
                               '    license = "BSD-3-Clause"\n'
                               '    description = "Parent library"\n', create=True)
     variants = [('bill14.json', '1.4', {}), ('bill16.json', '1.6', {})]
@@ -26,10 +28,11 @@ def test_cyclonedx_identity_metadata_and_relationships(tmp_path):
         assert document['bomFormat'] == 'CycloneDX'
         assert document['specVersion'] == version
         components = sbom_components(document)
-        assert set(components) == {'leaf', 'parent'}
+        assert set(components) == {'leaf', 'parent', 'sibling'}
         for name, reference, description, licenses in (
             ('leaf', leaf, 'Numerical leaf library', {'MIT', 'Apache-2.0'}),
             ('parent', parent, 'Parent library', {'BSD-3-Clause'}),
+            ('sibling', sibling, 'Independent sibling', {'ISC'}),
         ):
             row = components[name]
             assert row['version'] == reference.split('#')[0].split('/')[1]
@@ -37,7 +40,8 @@ def test_cyclonedx_identity_metadata_and_relationships(tmp_path):
             assert sbom_revision(row) == reference.split('#')[1]
             assert row['description'] == description
             assert {item['license']['id'] for item in row['licenses']} == licenses
-        assert sbom_edges(document) == {'$root': {'parent'}, 'parent': {'leaf'}, 'leaf': set()}
+        assert sbom_edges(document) == {'$root': {'parent'}, 'parent': {'leaf', 'sibling'},
+                                        'leaf': set(), 'sibling': set()}
 
 
 def test_build_and_test_dependency_selection(tmp_path):

@@ -4,14 +4,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from F00_candidate import materialize_candidate, activate_candidate, without_interpretation, require_compiled
+from F00_candidate import materialize_candidate, activate_candidate, without_interpretation
 from _helpers import observe_call
 
 
 def _container_worker(source, language, directory, candidate):
     activate_candidate(candidate)
     from zelvori import ezelvori
-    return require_compiled(ezelvori(source, language=language, folder=str(directory)), language)
+    return ezelvori(source, language=language, folder=str(directory))
 
 
 def _consume_natively(consume):

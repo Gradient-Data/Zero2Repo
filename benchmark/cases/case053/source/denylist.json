@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "case_id": "case053",
+  "ecosystem": "go",
+  "install_ban": [
+    "github.com/formancehq/numscript",
+    "github.com/formancehq/numscript/cmd/numscript",
+    "github.com/formancehq/numscript/internal/difftest",
+    "github.com/formancehq/numscript/internal/oracle"
+  ],
+  "import_ban": [
+    "github.com/formancehq/numscript",
+    "numscript"
+  ],
+  "runtime_equivalents": [
+    {
+      "import_root": "numscript",
+      "runtime": "system",
+      "evidence": "Recipe original image probed via casebox: /usr/local/bin/numscript is bundled; go version -m identifies github.com/formancehq/numscript/cmd/numscript from module github.com/formancehq/numscript. Python 3.12 and 3.13 module inventories, Node built-ins and global packages, Perl library paths, Tcl/Tk packages, Go module cache, and OS binary/package inventories revealed no additional product equivalents."
+    }
+  ],
+  "notes": "Ban upstream Numscript Go module roots, CLI install path, and bundled CLI; allow Go, Python, Node, Perl, Tcl/Tk, ANTLR, Formance go-libs, ledger, and other provided dependencies."
+}

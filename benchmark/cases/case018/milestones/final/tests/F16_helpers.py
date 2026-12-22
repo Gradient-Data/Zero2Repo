@@ -62,7 +62,21 @@ def strip_c_comments(text):
 
 
 def parse_c(text):
-    return c_parser.CParser().parse(strip_c_comments(text))
+    tree = c_parser.CParser().parse(strip_c_comments(text))
+    # Compare scalar types by meaning, including scoped typedef aliases.
+    def resolve(node, aliases):
+        if isinstance(node, (c_ast.FileAST, c_ast.FuncDef, c_ast.Compound)):
+            aliases = dict(aliases)
+        if isinstance(node, c_ast.IdentifierType) and len(node.names) == 1:
+            if node.names[0] in aliases:
+                node.names = list(aliases[node.names[0]])
+        for _, child in node.children():
+            resolve(child, aliases)
+        if isinstance(node, c_ast.Typedef) and isinstance(node.type, c_ast.TypeDecl):
+            if isinstance(node.type.type, c_ast.IdentifierType):
+                aliases[node.name] = tuple(node.type.type.names)
+    resolve(tree, {})
+    return tree
 
 
 def c_integer_type(words):

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "case_id": "case048",
+  "ecosystem": "go",
+  "install_ban": [
+    "github.com/cockroachdb/pebble"
+  ],
+  "import_ban": [
+    "github.com/cockroachdb/pebble"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban the upstream Pebble Go module and its packages; allow the Go toolchain and unrelated dependencies. The recipe image was unavailable for runtime inspection."
+}

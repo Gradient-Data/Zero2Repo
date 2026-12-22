@@ -1,0 +1,92 @@
+[
+  {
+    "file": "F00_coloraide-5.1-py3-none-any.whl",
+    "source": "PyPI distribution coloraide-5.1-py3-none-any.whl",
+    "sha256": "455f410d20a0bdd6d9db74b28ec1c29bb27dc75e340ebf492e550c127fd0c333",
+    "bytes": 268831
+  },
+  {
+    "file": "F00_cssselect2-0.8.0-py3-none-any.whl",
+    "source": "PyPI distribution cssselect2-0.8.0-py3-none-any.whl",
+    "sha256": "46fc70ebc41ced7a32cd42d58b1884d72ade23d21e5a4eaaf022401c13f0e76e",
+    "bytes": 15454
+  },
+  {
+    "file": "F00_html5lib-1.1-py2.py3-none-any.whl",
+    "source": "PyPI distribution html5lib-1.1-py2.py3-none-any.whl",
+    "sha256": "0d78f8fde1c230e99fe37986a60526d7049ed4bf8a9fadbad5f00e22e58e041d",
+    "bytes": 112173
+  },
+  {
+    "file": "F00_six-1.17.0-py2.py3-none-any.whl",
+    "source": "PyPI distribution six-1.17.0-py2.py3-none-any.whl",
+    "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "bytes": 11050
+  },
+  {
+    "file": "F00_tinycss2-1.4.0-py3-none-any.whl",
+    "source": "PyPI distribution tinycss2-1.4.0-py3-none-any.whl",
+    "sha256": "3a49cf47b7675da0b15d0c6e1df8df4ebd96e9394bb905a5775adb0d884c5289",
+    "bytes": 26610
+  },
+  {
+    "file": "F00_webencodings-0.6.1-py3-none-any.whl",
+    "source": "PyPI distribution webencodings-0.6.1-py3-none-any.whl",
+    "sha256": "7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b",
+    "bytes": 8745
+  },
+  {
+    "file": "F00_weasyprint-62.3-py3-none-any.whl",
+    "source": "PyPI distribution weasyprint-62.3-py3-none-any.whl",
+    "sha256": "d31048646ce15084e135b33e334a61f526aa68d2f679fcc109ed0e0f5edaed21",
+    "bytes": 289333
+  },
+  {
+    "file": "F00_zopfli-0.4.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "source": "PyPI distribution zopfli-0.4.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "769875152d0625c46707bcca57d4b2233fe653482067acd55fbf6ec525cb9bdc",
+    "bytes": 829354
+  },
+  {
+    "file": "F00_pyphen-0.18.1-py3-none-any.whl",
+    "source": "PyPI distribution pyphen-0.18.1-py3-none-any.whl",
+    "sha256": "0aa9051e15928cecadd4c632cea0258ba57215b2a197a39baa46abcdb0f47e84",
+    "bytes": 2116143
+  },
+  {
+    "file": "F00_pydyf-0.13.0-py3-none-any.whl",
+    "source": "PyPI distribution pydyf-0.13.0-py3-none-any.whl",
+    "sha256": "85b28a3af8c35e6fe1415f2b3f1d6851cb3b52f53592c2cda4db9a00a8979677",
+    "bytes": 8140
+  },
+  {
+    "file": "F00_pycparser-3.12-py3-none-any.whl",
+    "source": "PyPI distribution pycparser-3.12-py3-none-any.whl",
+    "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+    "bytes": 62600
+  },
+  {
+    "file": "F00_pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "source": "PyPI distribution pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+    "bytes": 7142544
+  },
+  {
+    "file": "F00_cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "source": "PyPI distribution cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2",
+    "bytes": 221824
+  },
+  {
+    "file": "F00_brotli-1.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "source": "PyPI distribution brotli-1.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "264fd5b200f6f6170cb551a4b9fcaabf8aa846ddaefe72db4d5f49f9d3743df9",
+    "bytes": 1420480
+  },
+  {
+    "file": "F00_fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "source": "PyPI distribution fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "845682da756e7d04f194778a9bdde667f34ab12da9d51068fbc752043d125150",
+    "bytes": 6700953
+  }
+]

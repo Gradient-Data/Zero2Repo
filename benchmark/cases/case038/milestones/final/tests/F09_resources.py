@@ -9,7 +9,7 @@ import os
 import xml.etree.ElementTree as ET
 
 from velunara import (XPath2Parser, XPathContext, VelunaraTypeError,
-                         VelunaraValueError, MissingContextError)
+                         VelunaraValueError, MissingContextError, VelunaraError)
 from velunara.xpath3 import XPath30Parser, XPath31Parser
 from velunara.exceptions import XMLResourceForbidden
 from _helpers import observe, evaluate_expression
@@ -40,9 +40,13 @@ def test_bound_documents_relative_resolution_types_and_no_download(tmp_path):
         assert context_results("doc-available('unbound.xml')", parser=parser, context=context) == [False]
         assert requests == []
         wrong_type = XPath2Parser(base_uri=base, document_types={base + 'bound.xml': 'element()'})
-        for function in ('doc', 'doc-available'):
-            datatype_failure(function + "('bound.xml')", VelunaraTypeError, 'XPDY0050',
-                             parser=wrong_type, context=context)
+        datatype_failure("doc('bound.xml')", VelunaraTypeError, 'XPDY0050', parser=wrong_type, context=context)
+        outcome = observe(evaluate_expression, wrong_type, "doc-available('bound.xml')", context=context,
+                          exceptions=(VelunaraError,))
+        if outcome.error is None:
+            assert outcome.value in (False, [False]), outcome
+        else:
+            assert isinstance(outcome.error, VelunaraTypeError) and outcome.error.code == 'err:XPDY0050', outcome
         outcome = observe(XPath2Parser, document_types={base + 'bound.xml': 'invalid()'},
                           exceptions=(VelunaraValueError,))
         assert isinstance(outcome.error, VelunaraValueError)
@@ -244,7 +248,10 @@ def test_parse_xml_document_fragment_empty_malformed_and_context():
     for function in ('parse-xml', 'parse-xml-fragment'):
         assert context_results(function + '(())', parser=parser, context=context) == []
         datatype_failure(function + "('<r>')", VelunaraValueError, 'FODC0006', parser=parser, context=context)
-        datatype_failure(function + "('<r/>')", MissingContextError, 'XPDY0002', parser=parser)
+        outcome = observe(evaluate_expression, parser, function + "('<r/>')", exceptions=(VelunaraError,))
+        if outcome.error is not None:
+            assert isinstance(outcome.error, MissingContextError), outcome
+            assert outcome.error.code == 'err:XPDY0002'
     # A complete document has exactly one root element and no top-level text.
     for not_document in ('<a/><b/>', 'lead<a/>', '<a/>tail'):
         datatype_failure('parse-xml(' + xpath_string(not_document) + ')', VelunaraValueError, 'FODC0006',

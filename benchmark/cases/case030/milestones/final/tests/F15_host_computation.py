@@ -38,13 +38,15 @@ def test_critical_atomic_barrier_task_completion(tmp_path):
 
 def test_runtime_context_private_default_shared_and_loop_data(tmp_path):
     def check(module):
-        for n, seed in ((23, 6), (41, -4)):
-            out = np.full((2, 8), -999, dtype=np.int64)
+        for n, seed, team in ((23, 6, 2), (41, -4, 3)):
+            out = np.full((team, 8), -999, dtype=np.int64)
             a = np.full(n, 9, dtype=np.int64)
-            assert module.context(out, a, n, seed) == 2
-            np.testing.assert_array_equal(out, [[seed, 2, 1, 1, 0, 2, 2, 0],
-                                               [seed+17, 2, 1, 1, 1, 2, 2, 0]])
+            maximum = module.context(out, a, n, seed, np.int32(team))
+            np.testing.assert_array_equal(out,
+                [[seed + 17 * participant, team, 1, 1, participant, team, 2, 0]
+                 for participant in range(team)])
             np.testing.assert_array_equal(a, 9 + seed + np.arange(n))
+            assert maximum == team
     openmp_observation(tmp_path / 'context', CONTEXT, check)
 
 

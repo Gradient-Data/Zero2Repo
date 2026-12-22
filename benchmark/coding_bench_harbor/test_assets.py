@@ -163,6 +163,8 @@ def materialize(final_dir: Path | str, dest_final_dir: Path | str, fetch: Fetche
                 "remove the committed copy, the manifest is its source"
             )
         fetch(asset, target)
+        # The verifier may run as a different user from the staging process.
+        target.chmod(0o644)
         print(f"[test-assets] {asset.path} ({asset.size} bytes) verified", flush=True)
     return len(assets)
 

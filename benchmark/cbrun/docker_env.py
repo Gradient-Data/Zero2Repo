@@ -120,7 +120,10 @@ class ExecResult:
     stall_killed: bool = False
     aborted: bool = False
     seconds: float = 0.0
+    # The last characters, for messages only. Anything parsed or saved reads ``output``.
     tail: str = ""
+    # The command's whole stdout+stderr: probes and logs must never see a cut copy.
+    output: str = ""
 
 
 class Container:
@@ -222,12 +225,13 @@ class Container:
                 timeout=timeout_sec + 5 if timeout_sec is not None else 60,
             )
         except subprocess.TimeoutExpired as exc:
-            tail = _as_text(exc.stdout) + _as_text(exc.stderr)
+            output = _as_text(exc.stdout) + _as_text(exc.stderr)
             return ExecResult(
                 exit_code=124,
                 timed_out=True,
                 seconds=time.monotonic() - start,
-                tail=_tail(tail),
+                tail=_tail(output),
+                output=output,
             )
         seconds = time.monotonic() - start
         return ExecResult(
@@ -235,6 +239,7 @@ class Container:
             timed_out=_exec_hit_wall(timeout_sec, proc.returncode, seconds),
             seconds=seconds,
             tail=_tail(proc.stdout + proc.stderr),
+            output=proc.stdout + proc.stderr,
         )
 
     def exec_solve(
@@ -344,14 +349,15 @@ class Container:
         )
         # Defensive sweep so no lingering agent process mutates /app during judge.
         self._stop_agent(stall_marker)
-        tail = _tail(log_path.read_text(encoding="utf-8", errors="replace")) if log_path.is_file() else ""
+        output = log_path.read_text(encoding="utf-8", errors="replace") if log_path.is_file() else ""
         return ExecResult(
             exit_code=exit_code,
             timed_out=timed_out,
             stall_killed=stall_killed[0],
             aborted=aborted,
             seconds=seconds,
-            tail=tail,
+            tail=_tail(output),
+            output=output,
         )
 
     def _latest_mtime(self, path: str) -> float | None:
@@ -363,7 +369,7 @@ class Container:
             res = self.exec(cmd, timeout_sec=15.0)
         except (OSError, RuntimeError):
             return None
-        text = (res.tail or "").strip().splitlines()
+        text = full_output(res).strip().splitlines()
         if not text:
             return None
         try:
@@ -478,6 +484,11 @@ def _shq(text: str) -> str:
 
 def _as_text(value: str | bytes | None) -> str:
     return value.decode("utf-8", errors="replace") if isinstance(value, bytes) else value or ""
+
+
+def full_output(res) -> str:
+    """A result's whole output (``tail`` only for results that carry no other, as test doubles do)."""
+    return getattr(res, "output", "") or getattr(res, "tail", "") or ""
 
 
 def _tail(text: str, limit: int = 4000) -> str:

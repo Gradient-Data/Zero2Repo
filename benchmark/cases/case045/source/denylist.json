@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "case_id": "case045",
+  "ecosystem": "npm",
+  "install_ban": [
+    "@apollo/composition",
+    "@apollo/federation",
+    "@apollo/federation-internals",
+    "@apollo/gateway",
+    "@apollo/query-graphs",
+    "@apollo/query-planner",
+    "@apollo/subgraph",
+    "@apollographql/fed-core",
+    "apollographql/federation",
+    "git+https://github.com/apollographql/federation.git",
+    "github:apollographql/federation",
+    "https://github.com/apollographql/federation",
+    "https://github.com/apollographql/federation.git"
+  ],
+  "import_ban": [
+    "@apollo/composition",
+    "@apollo/federation",
+    "@apollo/federation-internals",
+    "@apollo/gateway",
+    "@apollo/query-graphs",
+    "@apollo/query-planner",
+    "@apollo/subgraph",
+    "@apollographql/fed-core"
+  ],
+  "runtime_equivalents": [],
+  "notes": "Ban Apollo Federation implementation packages, legacy federation/fed-core packages and upstream GitHub install aliases; allow GraphQL, TypeScript, Apollo Server/Client and provided utility/interface dependencies. Recipe-image probes of Node 24 built-ins, both Python installations, Perl, Tcl and system libraries found no runtime equivalent."
+}

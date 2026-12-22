@@ -15,18 +15,21 @@ from F14_helpers import (artifact_package, deployment_install, deployed_tree,
 def test_full_and_direct_artifact_selection(tmp_path):
     client = recipe_client(tmp_path / 'client')
     artifacts = {
+        'toolbase': {'bin/toolbase': 'transitive build executable', 'share/toolbase.dat': 'build prerequisite data'},
         'leaf': {'include/leaf.h': 'leaf header', 'share/leaf.dat': 'leaf data'},
         'top': {'include/top.h': 'top header', 'share/top.dat': 'top data'},
         'tool': {'bin/tool': '#!/bin/sh\necho build-tool\n', 'share/tool.dat': 'tool data'}}
     artifact_package(client, tmp_path / 'leaf', 'leaf', artifacts['leaf'])
-    artifact_package(client, tmp_path / 'tool', 'tool', artifacts['tool'],
+    artifact_package(client, tmp_path / 'toolbase', 'toolbase', artifacts['toolbase'],
                      body='    package_type = "application"\n')
+    artifact_package(client, tmp_path / 'tool', 'tool', artifacts['tool'],
+                     body='    package_type = "application"\n    requires = "toolbase/1.0"\n')
     artifact_package(client, tmp_path / 'top', 'top', artifacts['top'],
                      body='    requires = "leaf/1.0"\n')
     consumer = recipe_file(tmp_path / 'consumer', '''    requires = "top/1.0"
     tool_requires = "tool/1.0"
 ''').parent
-    for mode, names in [('full_deploy', ('leaf', 'top', 'tool')),
+    for mode, names in [('full_deploy', ('leaf', 'top', 'tool', 'toolbase')),
                         ('direct_deploy', ('top', 'tool'))]:
         destination = tmp_path / mode
         deployment_install(client, consumer, destination, '--deployer=' + mode,

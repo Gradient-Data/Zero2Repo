@@ -49,8 +49,9 @@ runner.
 
 ## Free development, time-limited
 
-There is **no** limit on steps, turns, edits or cost. The only hard ceilings are
-wall-clock budgets:
+There is **no** limit on steps, turns, edits or cost. Each solve and judge container
+has a **16 GiB memory limit**. See [hardware and scheduling](../README.md#hardware-and-scheduling)
+for case requirements, resource checks and replay guidance. The wall-clock budgets are
 
 * `max_agent_timeout_sec` — solve phase. Final-stage cases use a uniform **2h**
   (`7200s`).
@@ -247,9 +248,12 @@ whole prompt into one argv slot and fails once it exceeds 128KiB.
   upstream product). It is tracked with the case. The file never enters the
   solve container: the `:agent` image carries only name hashes plus the
   install shims, and the plaintext is read on the host for the post-submit
-  scan and in the judge container after the agent has exited. pip/conda
-  install shims in the `:agent` image reject those packages inline (warning
-  only, no scoring).
+  scan and in the judge container after the agent has exited. Install shims
+  in the `:agent` image wrap pip, pip3, uv, uvx, conda, mamba, npm, npx, pnpm
+  and yarn: each runs the tool it was called as, after rejecting a banned
+  package the command line names for installing or running (warning only,
+  no scoring). Commands that install nothing (`uv venv`, `uv run` without `--with`) pass
+  through untouched.
 * Building an image removes the upstream product from it by what the package
   managers say it owns, never by matching names against files. Each hash the
   image carries says whether it names a distribution (a package a manager can
@@ -389,6 +393,26 @@ whole prompt into one argv slot and fails once it exceeds 128KiB.
   fail before any container starts. `--no-enforce-denylist` skips the scan
   and `summary.json` records `denylist_enforced=false` so a skipped scan is
   not mistaken for a clean scan.
+
+## Recover a fixed download from a local file
+
+From the benchmark directory, export the current inventory. Omit the case
+option to include all cases.
+
+```bash
+python -m cbrun.dependencies --case case021 > downloads.json
+CBRUN_LOCAL_DOWNLOADS=/absolute/path/to/inputs cbrun --case case021 --build-images
+```
+
+Use a dedicated directory containing only the replacement files. Name each
+file by its listed filename or SHA-256. The installer checks the original
+digest before serving the bytes at the original URL. A different build of
+the same version is rejected. The option forces a fresh recipe build and
+requires Docker host networking and a proxy-aware installer. Other requests
+still need network access. Use this for one case without --supply.
+The inventory covers declared fixed downloads and resources. Version fields
+are included when supplied by the recipe. Package-manager resolution,
+base images and hidden test downloads are separate.
 
 ## Full-suite supply: local store and proxy
 
@@ -532,6 +556,28 @@ of `agent.log` shows a terminating infra signal (`invalid_api_key` /
 `content_filter` is counted but a recovered submit stays valid. Invalid
 trials appear as `INFRA(<signal>)` in the matrix; `aggregate.invalid_runs`
 and `reward_mean_valid` ignore them as model skill.
+
+### Replaying a saved submission
+
+Archive the entire `judge_workspace/` directory, including `app/` and its sibling
+`workspace-manifest.json`. Preserve links, empty directories and executable bits.
+Keep dependencies and build outputs even if Git ignores them. Keep an independent
+copy of the manifest with the original results.
+
+```bash
+python -m cbrun.rejudge --case case012 --workspace /path/to/judge_workspace \
+  --require-workspace-manifest --out /path/to/new-result
+```
+
+Rejudge checks the inventory before starting Docker. A mismatch stops replay
+without a reward. Restore the original archive before retrying. Older exports
+and standalone controls without an inventory produce a warning unless strict
+verification is requested, in which case replay stops. A manifest created after
+files went missing cannot verify the original submission.
+
+Recipe environment and deliverable images track install inputs. A changed
+installer or environment asset invalidates cached images on the next normal
+build. An explicit `--image` uses that image as supplied.
 
 Asset and control checks:
 

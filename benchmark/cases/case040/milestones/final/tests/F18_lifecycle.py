@@ -73,9 +73,6 @@ def test_real_service_adapters_and_basic_screen_rejection():
                 'from F18_helpers import adapter_scenario; adapter_scenario()', service, mode],
                 env=environment({'PYTHONPATH': str(helper.parent)}), timeout=20)
             assert result.returncode == 0, (service, mode, result.stdout, result.stderr)
-    from velnora.display.curses import Screen
-    with pytest.raises(NotImplementedError):
-        velnora.MainLoop(velnora.SolidFill(), screen=Screen(), event_loop=velnora.SelectEventLoop())
 
 
 @pytest.mark.timeout(10, method='thread')

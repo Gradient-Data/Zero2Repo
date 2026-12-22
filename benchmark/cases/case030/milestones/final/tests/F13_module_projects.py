@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _helpers import run_command, write_text
-from F03_helpers import ConfigurationSession, require_success
+from F00_configuration_support import ConfigurationSession, require_success
 from F13_helpers import (module_project, selected_project, integer_program,
                          extension_values, check_selected_delivery, directory_project)
 

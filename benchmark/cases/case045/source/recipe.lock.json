@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case045",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "bash /env-assets/install.sh",
+    "build_command": "npm ci --offline --cache /opt/npm-cache --registry https://offline.invalid/ --no-audit --no-fund && npm run compile && chmod -R a+rX node_modules */dist"
+  }
+}

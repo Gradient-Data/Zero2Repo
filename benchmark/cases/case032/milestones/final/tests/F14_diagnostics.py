@@ -151,13 +151,16 @@ def test_componentwise_calibration_ranks_and_symmetry():
     result = calibration(model, guide, num_simulations=6, num_samples=32)
     assert set(result.param_names) == {'z'}
     expected = np.broadcast_to(np.array([[0, 32], [0, 0]]), (6, 2, 2))
-    np.testing.assert_array_equal(result.ranks['z'], expected)
-    close(result.probabilities['z'], expected/32)
-    for index in np.ndindex(2, 2):
-        p = result.probabilities['z'][(slice(None),)+index]
+    # A simulation axis and component axes: the components may be kept as (2, 2) or flattened to 4.
+    assert np.shape(result.ranks['z'])[0] == 6
+    np.testing.assert_array_equal(np.reshape(np.asarray(result.ranks['z']), (6, -1)), expected.reshape(6, -1))
+    probabilities = np.reshape(np.asarray(result.probabilities['z']), (6, -1))
+    close(probabilities, expected.reshape(6, -1)/32)
+    for k, index in enumerate(np.ndindex(2, 2)):
+        p = probabilities[:, k]
         ks = stats.ks_2samp(p, 1-p, method='asymp')
-        close(result.ks_stats['z'][index], ks.statistic)
-        close(result.ks_pvalues['z'][index], ks.pvalue)
+        close(np.reshape(np.asarray(result.ks_stats['z']), -1)[k], ks.statistic)
+        close(np.reshape(np.asarray(result.ks_pvalues['z']), -1)[k], ks.pvalue)
     def centered_guide(obs=None):
         velnora.sample('z', dist.Normal(obs, .3).to_event(1))
     result = calibration(routed_model, centered_guide)

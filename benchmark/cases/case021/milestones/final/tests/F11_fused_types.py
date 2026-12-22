@@ -210,5 +210,5 @@ cdef class Unsupported:
     cdef Value member
 ''')
         result = translate_source(project, source)
-        assert result.returncode != 0
+        assert result.returncode == 1
         assert source_diagnostics(result, source), result.text('stderr')

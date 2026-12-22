@@ -136,6 +136,7 @@ def value(int x):
         generated = source.with_suffix('.c')
         result = fresh_project_translation(project, [str(source)])
         assert result.returncode == 0, result.text('stderr')
+        assert result.stdout == b'', 'Quiet translation emitted progress: ' + result.text()
         expression = '[subject.value(x) for x in (-3, 0, 8)]'
         assert rebuild_current_native(project, source.stem, generated, expression) == [-7, 2, 26]
         changes = [
@@ -150,6 +151,7 @@ def value(int x):
             os.utime(changed, (newer, newer))
             result = fresh_project_translation(project, [str(source)])
             assert result.returncode == 0, result.text('stderr')
+            assert result.stdout == b'', 'Quiet translation emitted progress: ' + result.text()
             assert rebuild_current_native(project, source.stem, generated, expression) == expected
             # A later update must be the only input newer than the output.
             # Future input times avoid sleeps; normalize the generated file so
@@ -171,6 +173,7 @@ def value(int x):
         assert rebuild_current_native(project, source.stem, generated, expression) == [-15, -9, 7]
         result = fresh_project_translation(project, [str(source)], force=True)
         assert result.returncode == 0, result.text('stderr')
+        assert result.stdout == b'', 'Quiet translation emitted progress: ' + result.text()
         assert snapshot == [(path.read_bytes(), path.stat().st_mtime_ns) for path in inputs]
         assert rebuild_current_native(project, source.stem, generated, expression) == [-12, 9, 65]
 

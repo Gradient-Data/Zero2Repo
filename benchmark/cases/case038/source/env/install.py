@@ -154,9 +154,19 @@ with tempfile.TemporaryDirectory(prefix='schema-registry-') as temporary:
     adapter = TARGET / 'xmlschema'
     if adapter.exists():
         shutil.rmtree(adapter)
-    shutil.copytree(ASSETS / 'xmlschema', adapter)
+    # Install only locked modules. A private checkout may have modes 0700/0600.
+    adapter.mkdir()
+    adapter.chmod(0o755)
+    for relative in LOCK['asset_sha256']:
+        source = Path(relative)
+        if source.parts[0] == adapter.name:
+            target = TARGET / source
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ASSETS / source, target)
+            target.chmod(0o644)
 (STORE / 'provenance.json').write_text(json.dumps(provenance, indent=2) + '\n')
-shutil.copy2(ASSETS / 'build.py', STORE / 'build.py')
+shutil.copyfile(ASSETS / 'build.py', STORE / 'build.py')
+(STORE / 'build.py').chmod(0o644)
 subprocess.run([sys.executable, '-I', '-c',
                 'from _schema_fixture import processor; '
                 'print("Isolated schema processor: " + processor.__version__)'], check=True)

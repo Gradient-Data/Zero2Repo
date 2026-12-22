@@ -26,6 +26,10 @@ func main() {
         "Pair": native.Pair, "Sum": native.Sum, "Rename": native.Rename, "Echo": native.Echo,
     }
     if len(bindings) != len(originals) { panic("wrong export membership") }
+    // An untyped constant beyond int64 is representable as uint or uint64 on this host.
+    if v, ok := bindings["Large"]; ok && v.IsValid() && v.Type() == reflect.TypeOf(uint(0)) {
+        originals["Large"] = uint(native.Large)
+    }
     for name, original := range originals {
         v, ok := bindings[name]
         if !ok || !v.IsValid() || v.Type() != reflect.TypeOf(original) {
@@ -62,10 +66,12 @@ func main() {
     emit(values)
 }
 ''')
+    large_type = (observed[3].get('Type') if len(observed) > 3 and isinstance(observed[3], dict)
+                  and observed[3].get('Type') in ('uint', 'uint64') else 'uint64')
     assert observed == [
         {'Type': kind, 'Value': value} for kind, value in [
             ('string', 'initial'), ('string', 'cedar'), ('native.Measure', 37),
-            ('uint64', 14514072000185962306),
+            (large_type, 14514072000185962306),
             ('native.Parcel', {'Count': 9, 'Label': 'local'}),
             ('int', 21), ('string', 'gogo'), ('int', 7),
             ('string', 'host-update'), ('string', 'host-side'), ('int', 12), ('int', 5),
@@ -150,6 +156,14 @@ def test_export_filtering_targets_and_empty_bindings(f20_projects):
     if (target['GOOS'], target['GOARCH']) == ('linux', 'arm64'):
         expected.add('Constrained')
     assert observed == {'binding.test/check/native': sorted(expected)}
+    # Cross-builds above establish usable references for each selected target.
+    # Explicit host selection also lets us execute the generated artifact and
+    # reject a compilable empty or incomplete map in target-option mode.
+    project.generate(['-goos', target['GOOS'], '-goarch', target['GOARCH'],
+                      'binding.test/check/native'], 'explicithost/bindings.go')
+    assert project.observe('explicithost', F20_MAP_OBSERVER) == {
+        'binding.test/check/native': sorted(expected),
+    }
     assert project.inventory(['empty']) == set()
     project.generate(['binding.test/check/empty'], 'emptyconsumer/bindings.go')
     assert project.observe('emptyconsumer', F20_MAP_OBSERVER) == {'binding.test/check/empty': []}

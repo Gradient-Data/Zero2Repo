@@ -1,0 +1,546 @@
+{
+  "schema_version": 3,
+  "case_id": "case064",
+  "runner": {
+    "language_label": "JavaScript, npm",
+    "docker_image": "ubuntu:24.04",
+    "install_command": "sh /env-assets/install.sh",
+    "build_command": "npm ci --offline --cache /opt/npm-cache --no-audit --no-fund && npm run dist",
+    "test_command_template": "python3 -m pytest {test_files}",
+    "workdir": "."
+  },
+  "sensitive_terms": [
+    "yjs",
+    "Yjs",
+    "YJS",
+    "YJs",
+    "Y.js",
+    "non-yjs",
+    "YJS14",
+    "@y/y",
+    "YNode",
+    "ynode",
+    "YEvent",
+    "yevent",
+    "YArray",
+    "yarray",
+    "YText",
+    "ytext",
+    "YMap",
+    "ymap",
+    "YXml",
+    "yxml",
+    "YDoc",
+    "ydoc",
+    "YEncoder",
+    "yencoder",
+    "YDecoder",
+    "ydecoder",
+    "YValue",
+    "yvalue",
+    "y-array",
+    "y-text",
+    "y-map",
+    "y-xml",
+    "yEvent",
+    "Yarray",
+    "yArray",
+    "Ytext",
+    "yText",
+    "Ymap",
+    "yMap",
+    "Yxml",
+    "Ydoc",
+    "yDoc",
+    "yEncoder",
+    "yDecoder",
+    "yValue",
+    "YArrayEvent",
+    "YArrayRefID",
+    "YMapEvent",
+    "YMapRefID",
+    "YTextEvent",
+    "YTextRefID",
+    "YXmlElement",
+    "YXmlElementRefID",
+    "YXmlEvent",
+    "YXmlFragment",
+    "YXmlFragmentRefID",
+    "YXmlHookRefID",
+    "YXmlTextRefID",
+    "yArray2",
+    "yDoc1",
+    "yDoc2",
+    "yDoc3",
+    "yDoc4",
+    "yDoc5",
+    "yMap2",
+    "yText5",
+    "ydoc1",
+    "ydoc2",
+    "ydocBase",
+    "ydocClone",
+    "ydocFork",
+    "ydocNext",
+    "ydocPrev",
+    "ydocStart",
+    "ydocUpdated",
+    "ydocV1",
+    "ydocVersion0",
+    "ydocs",
+    "ymapNested",
+    "ymapkeys",
+    "ynode2",
+    "ynodeItem",
+    "ynodeToJSON",
+    "ynodeV1",
+    "ynodes",
+    "ytext2",
+    "yxmlel",
+    "cleanupYTextFormatting",
+    "Yjs-compatible",
+    "Yjs-powered",
+    "Yjs-related",
+    "yjs-side",
+    "yjs-demos",
+    "yjs-crdt-algorithm",
+    "yjs-opencollective",
+    "yjs-120x120",
+    "yjs-512x512",
+    "yjs.dev",
+    "docs.yjs.dev",
+    "discuss.yjs.dev",
+    "demos.yjs.dev",
+    "inspector.yjs.dev",
+    "github.com/yjs/yjs",
+    "https://github.com/yjs/yjs.git",
+    "https://github.com/yjs/yjs",
+    "https://gitter.im/Yjs/community",
+    "Kevin Jahns",
+    "kevin.jahns@protonmail.com",
+    "dmonad",
+    "blog.kevinjahns.de"
+  ],
+  "sensitive_term_allowances": {
+    "@y/y": [
+      "ln -s /app /node_modules/@y/y",
+      "^\\s*\"@y/y\",?\\s*$"
+    ],
+    "blog.kevinjahns.de": [
+      "^\\s*\"blog\\.kevinjahns\\.de\",?\\s*$"
+    ],
+    "cleanupytextformatting": [
+      "^\\s*\"cleanupYTextFormatting\",?\\s*$"
+    ],
+    "demos.yjs.dev": [
+      "^\\s*\"demos\\.yjs\\.dev\",?\\s*$"
+    ],
+    "discuss.yjs.dev": [
+      "^\\s*\"discuss\\.yjs\\.dev\",?\\s*$"
+    ],
+    "dmonad": [
+      "https://github\\.com/dmonad/crdt\\-benchmarks\\]\\(https://github\\.com/dmonad/crdt\\-benchmarks",
+      "https://github\\.com/dmonad/lib0",
+      "https://github\\.com/dmonad/crdt\\-benchmarks",
+      "https://github[.]com/sponsors/dmonad",
+      "^\\s*\"dmonad\",?\\s*$"
+    ],
+    "docs.yjs.dev": [
+      "^\\s*\"docs\\.yjs\\.dev\",?\\s*$"
+    ],
+    "github.com/yjs/yjs": [
+      "\"repository_url\":\\s*\"https://github[.]com/yjs/yjs[.]git\"",
+      "^\\s*\"github\\.com/yjs/yjs\",?\\s*$",
+      "^\\s*\"https://github\\.com/yjs/yjs\\.git\",?\\s*$",
+      "^\\s*\"https://github\\.com/yjs/yjs\",?\\s*$"
+    ],
+    "https://github.com/yjs/yjs": [
+      "\"repository_url\":\\s*\"https://github[.]com/yjs/yjs[.]git\"",
+      "^\\s*\"https://github\\.com/yjs/yjs\\.git\",?\\s*$",
+      "^\\s*\"https://github\\.com/yjs/yjs\",?\\s*$"
+    ],
+    "https://github.com/yjs/yjs.git": [
+      "\"repository_url\":\\s*\"https://github[.]com/yjs/yjs[.]git\"",
+      "^\\s*\"https://github\\.com/yjs/yjs\\.git\",?\\s*$"
+    ],
+    "https://gitter.im/yjs/community": [
+      "^\\s*\"https://gitter\\.im/Yjs/community\",?\\s*$"
+    ],
+    "inspector.yjs.dev": [
+      "^\\s*\"inspector\\.yjs\\.dev\",?\\s*$"
+    ],
+    "kevin jahns": [
+      "^\\s*\"Kevin\\ Jahns\",?\\s*$"
+    ],
+    "kevin.jahns@protonmail.com": [
+      "^\\s*\"kevin\\.jahns@protonmail\\.com\",?\\s*$"
+    ],
+    "non-yjs": [
+      "^\\s*\"non\\-yjs\",?\\s*$"
+    ],
+    "y-array": [
+      "my-array",
+      "^\\s*\"y\\-array\",?\\s*$"
+    ],
+    "y-map": [
+      "^\\s*\"y\\-map\",?\\s*$"
+    ],
+    "y-text": [
+      "^\\s*\"y\\-text\",?\\s*$"
+    ],
+    "y-xml": [
+      "^\\s*\"y\\-xml\",?\\s*$"
+    ],
+    "y.js": [
+      "\\./node_modules/lib0/src/(?:array|binary)[.]js",
+      "^\\s*\"Y\\.js\",?\\s*$"
+    ],
+    "yarray": [
+      "^\\s*\"YArray\",?\\s*$",
+      "^\\s*\"yarray\",?\\s*$",
+      "^\\s*\"Yarray\",?\\s*$",
+      "^\\s*\"yArray\",?\\s*$",
+      "^\\s*\"YArrayEvent\",?\\s*$",
+      "^\\s*\"YArrayRefID\",?\\s*$",
+      "^\\s*\"yArray2\",?\\s*$"
+    ],
+    "yarray2": [
+      "^\\s*\"yArray2\",?\\s*$"
+    ],
+    "yarrayevent": [
+      "^\\s*\"YArrayEvent\",?\\s*$"
+    ],
+    "yarrayrefid": [
+      "^\\s*\"YArrayRefID\",?\\s*$"
+    ],
+    "ydecoder": [
+      "lazyDecoder",
+      "^\\s*\"YDecoder\",?\\s*$",
+      "^\\s*\"ydecoder\",?\\s*$",
+      "^\\s*\"yDecoder\",?\\s*$"
+    ],
+    "ydoc": [
+      "^\\s*\"YDoc\",?\\s*$",
+      "^\\s*\"ydoc\",?\\s*$",
+      "^\\s*\"Ydoc\",?\\s*$",
+      "^\\s*\"yDoc\",?\\s*$",
+      "^\\s*\"yDoc1\",?\\s*$",
+      "^\\s*\"yDoc2\",?\\s*$",
+      "^\\s*\"yDoc3\",?\\s*$",
+      "^\\s*\"yDoc4\",?\\s*$",
+      "^\\s*\"yDoc5\",?\\s*$",
+      "^\\s*\"ydoc1\",?\\s*$",
+      "^\\s*\"ydoc2\",?\\s*$",
+      "^\\s*\"ydocBase\",?\\s*$",
+      "^\\s*\"ydocClone\",?\\s*$",
+      "^\\s*\"ydocFork\",?\\s*$",
+      "^\\s*\"ydocNext\",?\\s*$",
+      "^\\s*\"ydocPrev\",?\\s*$",
+      "^\\s*\"ydocStart\",?\\s*$",
+      "^\\s*\"ydocUpdated\",?\\s*$",
+      "^\\s*\"ydocV1\",?\\s*$",
+      "^\\s*\"ydocVersion0\",?\\s*$",
+      "^\\s*\"ydocs\",?\\s*$"
+    ],
+    "ydoc1": [
+      "^\\s*\"yDoc1\",?\\s*$",
+      "^\\s*\"ydoc1\",?\\s*$"
+    ],
+    "ydoc2": [
+      "^\\s*\"yDoc2\",?\\s*$",
+      "^\\s*\"ydoc2\",?\\s*$"
+    ],
+    "ydoc3": [
+      "^\\s*\"yDoc3\",?\\s*$"
+    ],
+    "ydoc4": [
+      "^\\s*\"yDoc4\",?\\s*$"
+    ],
+    "ydoc5": [
+      "^\\s*\"yDoc5\",?\\s*$"
+    ],
+    "ydocbase": [
+      "^\\s*\"ydocBase\",?\\s*$"
+    ],
+    "ydocclone": [
+      "^\\s*\"ydocClone\",?\\s*$"
+    ],
+    "ydocfork": [
+      "^\\s*\"ydocFork\",?\\s*$"
+    ],
+    "ydocnext": [
+      "^\\s*\"ydocNext\",?\\s*$"
+    ],
+    "ydocprev": [
+      "^\\s*\"ydocPrev\",?\\s*$"
+    ],
+    "ydocs": [
+      "^\\s*\"ydocStart\",?\\s*$",
+      "^\\s*\"ydocs\",?\\s*$"
+    ],
+    "ydocstart": [
+      "^\\s*\"ydocStart\",?\\s*$"
+    ],
+    "ydocupdated": [
+      "^\\s*\"ydocUpdated\",?\\s*$"
+    ],
+    "ydocv1": [
+      "^\\s*\"ydocV1\",?\\s*$"
+    ],
+    "ydocversion0": [
+      "^\\s*\"ydocVersion0\",?\\s*$"
+    ],
+    "yencoder": [
+      "BinaryEncoder",
+      "^\\s*\"YEncoder\",?\\s*$",
+      "^\\s*\"yencoder\",?\\s*$",
+      "^\\s*\"yEncoder\",?\\s*$"
+    ],
+    "yevent": [
+      "^\\s*\"YEvent\",?\\s*$",
+      "^\\s*\"yevent\",?\\s*$",
+      "^\\s*\"yEvent\",?\\s*$",
+      "^\\s*\"YArrayEvent\",?\\s*$"
+    ],
+    "yjs": [
+      "slate\\-yjs",
+      "valtio\\-yjs",
+      "immer\\-yjs",
+      "mutative\\-yjs",
+      "react\\-yjs",
+      "mobx\\-keystone\\-yjs",
+      "yjs\\-pspdfkit",
+      "yjs\\-orderedtree",
+      "yjs\\-cf\\-ws\\-provider",
+      "go\\-yjs",
+      "lean\\-yjs",
+      "@liveblocks/yjs",
+      "@superviz/yjs",
+      "@pluv/crdt\\-yjs",
+      "Liveblocks\\ Yjs",
+      "Velt\\ YJs",
+      "SuperViz\\ Yjs\\ Provider",
+      "https://github\\.com/yjs/y\\-prosemirror",
+      "https://github\\.com/yjs/y\\-quill",
+      "https://github\\.com/yjs/y\\-codemirror",
+      "https://github\\.com/yjs/y\\-monaco",
+      "https://github\\.com/bitphinix/slate\\-yjs",
+      "https://bitphinix\\.github\\.io/slate\\-yjs\\-example",
+      "https://github\\.com/dai\\-shi/valtio\\-yjs",
+      "https://codesandbox\\.io/s/valtio\\-yjs\\-demo\\-ox3iy",
+      "https://github\\.com/sep2/immer\\-yjs",
+      "https://codesandbox\\.io/s/immer\\-yjs\\-demo\\-6e0znb",
+      "https://github\\.com/mutativejs/mutative\\-yjs",
+      "https://github\\.com/nikgraf/react\\-yjs",
+      "https://react\\-yjs\\-example\\.vercel\\.app/",
+      "https://github\\.com/xaviergonz/mobx\\-keystone/tree/master/packages/mobx\\-keystone\\-yjs",
+      "https://mobx\\-keystone\\.js\\.org/examples/yjs\\-binding",
+      "https://github\\.com/hoangqwe159/yjs\\-pspdfkit",
+      "https://docs\\.rowsncolumns\\.app/collaboration/yjs\\-collaboration",
+      "https://github\\.com/yjs/y\\-utility",
+      "https://github\\.com/Tulip\\-Writer/yjs\\-orderedtree",
+      "https://github\\.com/yjs/y\\-websocket",
+      "https://github\\.com/yjs/y\\-redis/",
+      "https://github\\.com/yjs/y\\-webrtc",
+      "https://velt\\.dev/libraries/yjs",
+      "https://liveblocks\\.io/docs/api\\-reference/liveblocks\\-yjs",
+      "https://docs\\.superviz\\.com/collaboration/integrations/YJS/overview",
+      "https://pluv\\.io/docs/storage/using\\-yjs",
+      "https://github\\.com/yjs/y\\-dat",
+      "https://github\\.com/TimoWilhelm/yjs\\-cf\\-ws\\-provider",
+      "https://github\\.com/yjs/y\\-indexeddb",
+      "https://github\\.com/yjs/ycs",
+      "https://github\\.com/antst/go\\-yjs",
+      "https://github\\.com/iasakura/lean\\-yjs",
+      "https://github\\.com/yjs/y\\-protocols",
+      "https://github\\.com/yjs/titanic",
+      "https://github\\.com/yjs/titanic/blob/main/\\.well\\-known/funding\\-manifest\\-urls",
+      "\"repo_slug\":\\s*\"yjs\"",
+      "\"repository_url\":\\s*\"https://github[.]com/yjs/yjs[.]git\"",
+      "\"path\":\\s*\"repos/yjs\"",
+      "^\\s*\"yjs\",?\\s*$",
+      "^\\s*\"Yjs\",?\\s*$",
+      "^\\s*\"YJS\",?\\s*$",
+      "^\\s*\"YJs\",?\\s*$",
+      "^\\s*\"non\\-yjs\",?\\s*$",
+      "^\\s*\"YJS14\",?\\s*$",
+      "^\\s*\"Yjs\\-compatible\",?\\s*$",
+      "^\\s*\"Yjs\\-powered\",?\\s*$",
+      "^\\s*\"Yjs\\-related\",?\\s*$",
+      "^\\s*\"yjs\\-side\",?\\s*$",
+      "^\\s*\"yjs\\-demos\",?\\s*$",
+      "^\\s*\"yjs\\-crdt\\-algorithm\",?\\s*$",
+      "^\\s*\"yjs\\-opencollective\",?\\s*$",
+      "^\\s*\"yjs\\-120x120\",?\\s*$",
+      "^\\s*\"yjs\\-512x512\",?\\s*$",
+      "^\\s*\"yjs\\.dev\",?\\s*$",
+      "^\\s*\"docs\\.yjs\\.dev\",?\\s*$",
+      "^\\s*\"discuss\\.yjs\\.dev\",?\\s*$",
+      "^\\s*\"demos\\.yjs\\.dev\",?\\s*$",
+      "^\\s*\"inspector\\.yjs\\.dev\",?\\s*$",
+      "^\\s*\"github\\.com/yjs/yjs\",?\\s*$",
+      "^\\s*\"https://github\\.com/yjs/yjs\\.git\",?\\s*$",
+      "^\\s*\"https://github\\.com/yjs/yjs\",?\\s*$",
+      "^\\s*\"https://gitter\\.im/Yjs/community\",?\\s*$"
+    ],
+    "yjs-120x120": [
+      "^\\s*\"yjs\\-120x120\",?\\s*$"
+    ],
+    "yjs-512x512": [
+      "^\\s*\"yjs\\-512x512\",?\\s*$"
+    ],
+    "yjs-compatible": [
+      "^\\s*\"Yjs\\-compatible\",?\\s*$"
+    ],
+    "yjs-crdt-algorithm": [
+      "^\\s*\"yjs\\-crdt\\-algorithm\",?\\s*$"
+    ],
+    "yjs-demos": [
+      "^\\s*\"yjs\\-demos\",?\\s*$"
+    ],
+    "yjs-opencollective": [
+      "^\\s*\"yjs\\-opencollective\",?\\s*$"
+    ],
+    "yjs-powered": [
+      "^\\s*\"Yjs\\-powered\",?\\s*$"
+    ],
+    "yjs-related": [
+      "^\\s*\"Yjs\\-related\",?\\s*$"
+    ],
+    "yjs-side": [
+      "^\\s*\"yjs\\-side\",?\\s*$"
+    ],
+    "yjs.dev": [
+      "^\\s*\"yjs\\.dev\",?\\s*$",
+      "^\\s*\"docs\\.yjs\\.dev\",?\\s*$",
+      "^\\s*\"discuss\\.yjs\\.dev\",?\\s*$",
+      "^\\s*\"demos\\.yjs\\.dev\",?\\s*$",
+      "^\\s*\"inspector\\.yjs\\.dev\",?\\s*$"
+    ],
+    "yjs14": [
+      "^\\s*\"YJS14\",?\\s*$"
+    ],
+    "ymap": [
+      "keyMap",
+      "^\\s*\"YMap\",?\\s*$",
+      "^\\s*\"ymap\",?\\s*$",
+      "^\\s*\"Ymap\",?\\s*$",
+      "^\\s*\"yMap\",?\\s*$",
+      "^\\s*\"YMapEvent\",?\\s*$",
+      "^\\s*\"YMapRefID\",?\\s*$",
+      "^\\s*\"yMap2\",?\\s*$",
+      "^\\s*\"ymapNested\",?\\s*$",
+      "^\\s*\"ymapkeys\",?\\s*$"
+    ],
+    "ymap2": [
+      "^\\s*\"yMap2\",?\\s*$"
+    ],
+    "ymapevent": [
+      "^\\s*\"YMapEvent\",?\\s*$"
+    ],
+    "ymapkeys": [
+      "^\\s*\"ymapkeys\",?\\s*$"
+    ],
+    "ymapnested": [
+      "^\\s*\"ymapNested\",?\\s*$"
+    ],
+    "ymaprefid": [
+      "^\\s*\"YMapRefID\",?\\s*$"
+    ],
+    "ynode": [
+      "^\\s*\"YNode\",?\\s*$",
+      "^\\s*\"ynode\",?\\s*$",
+      "^\\s*\"ynode2\",?\\s*$",
+      "^\\s*\"ynodeItem\",?\\s*$",
+      "^\\s*\"ynodeToJSON\",?\\s*$",
+      "^\\s*\"ynodeV1\",?\\s*$",
+      "^\\s*\"ynodes\",?\\s*$"
+    ],
+    "ynode2": [
+      "^\\s*\"ynode2\",?\\s*$"
+    ],
+    "ynodeitem": [
+      "^\\s*\"ynodeItem\",?\\s*$"
+    ],
+    "ynodes": [
+      "^\\s*\"ynodes\",?\\s*$"
+    ],
+    "ynodetojson": [
+      "^\\s*\"ynodeToJSON\",?\\s*$"
+    ],
+    "ynodev1": [
+      "^\\s*\"ynodeV1\",?\\s*$"
+    ],
+    "ytext": [
+      "^\\s*\"YText\",?\\s*$",
+      "^\\s*\"ytext\",?\\s*$",
+      "^\\s*\"Ytext\",?\\s*$",
+      "^\\s*\"yText\",?\\s*$",
+      "^\\s*\"YTextEvent\",?\\s*$",
+      "^\\s*\"YTextRefID\",?\\s*$",
+      "^\\s*\"yText5\",?\\s*$",
+      "^\\s*\"ytext2\",?\\s*$",
+      "^\\s*\"cleanupYTextFormatting\",?\\s*$"
+    ],
+    "ytext2": [
+      "^\\s*\"ytext2\",?\\s*$"
+    ],
+    "ytext5": [
+      "^\\s*\"yText5\",?\\s*$"
+    ],
+    "ytextevent": [
+      "^\\s*\"YTextEvent\",?\\s*$"
+    ],
+    "ytextrefid": [
+      "^\\s*\"YTextRefID\",?\\s*$"
+    ],
+    "yvalue": [
+      "userArrayValues",
+      "YKeyValue",
+      "^\\s*\"YValue\",?\\s*$",
+      "^\\s*\"yvalue\",?\\s*$",
+      "^\\s*\"yValue\",?\\s*$"
+    ],
+    "yxml": [
+      "^\\s*\"YXml\",?\\s*$",
+      "^\\s*\"yxml\",?\\s*$",
+      "^\\s*\"Yxml\",?\\s*$",
+      "^\\s*\"YXmlElement\",?\\s*$",
+      "^\\s*\"YXmlElementRefID\",?\\s*$",
+      "^\\s*\"YXmlEvent\",?\\s*$",
+      "^\\s*\"YXmlFragment\",?\\s*$",
+      "^\\s*\"YXmlFragmentRefID\",?\\s*$",
+      "^\\s*\"YXmlHookRefID\",?\\s*$",
+      "^\\s*\"YXmlTextRefID\",?\\s*$",
+      "^\\s*\"yxmlel\",?\\s*$"
+    ],
+    "yxmlel": [
+      "^\\s*\"YXmlElement\",?\\s*$",
+      "^\\s*\"YXmlElementRefID\",?\\s*$",
+      "^\\s*\"yxmlel\",?\\s*$"
+    ],
+    "yxmlelement": [
+      "^\\s*\"YXmlElement\",?\\s*$",
+      "^\\s*\"YXmlElementRefID\",?\\s*$"
+    ],
+    "yxmlelementrefid": [
+      "^\\s*\"YXmlElementRefID\",?\\s*$"
+    ],
+    "yxmlevent": [
+      "^\\s*\"YXmlEvent\",?\\s*$"
+    ],
+    "yxmlfragment": [
+      "^\\s*\"YXmlFragment\",?\\s*$",
+      "^\\s*\"YXmlFragmentRefID\",?\\s*$"
+    ],
+    "yxmlfragmentrefid": [
+      "^\\s*\"YXmlFragmentRefID\",?\\s*$"
+    ],
+    "yxmlhookrefid": [
+      "^\\s*\"YXmlHookRefID\",?\\s*$"
+    ],
+    "yxmltextrefid": [
+      "^\\s*\"YXmlTextRefID\",?\\s*$"
+    ]
+  }
+}

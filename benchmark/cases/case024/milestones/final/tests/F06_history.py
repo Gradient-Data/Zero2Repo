@@ -47,7 +47,7 @@ def test_f06_t02(tmp_path):
     repo = tmp_path / "provenance"
     prepare_repository(repo)
     assert fresh_history(repo, "run", 7) == 64
-    assert fresh_history(repo, "run", 7) == 64
+    assert fresh_history(repo, "rerun", 7) == 64
     assert fresh_history(repo, "version", "release-two") == 64
     snapshot = fresh_history(repo, "snapshot")
     executions = records_of(snapshot, "Execution")

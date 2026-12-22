@@ -273,6 +273,14 @@ def test_readme_validation_and_self_dependency(tmp_path):
     (path / "guide.md").write_text("Real documentation\n")
     write_project(path, base + 'readme="guide.md"\n')
     succeeded(project_cli(path, env, "check", "--strict"))
+    # Every referenced README matters, including entries after a valid first file.
+    (path / "appendix.md").write_text("Additional documentation\n")
+    multiple = base + '[tool.<legacy>]\nreadme=["guide.md", "appendix.md"]\n'
+    write_project(path, multiple)
+    succeeded(project_cli(path, env, "check"))
+    (path / "appendix.md").unlink()
+    refused(project_cli(path, env, "check"), "appendix.md")
+    assert not (path / "appendix.md").exists()
 
 
 def test_legacy_warnings_and_strict_validation(tmp_path):

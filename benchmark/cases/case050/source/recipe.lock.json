@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "case_id": "case050",
+  "base_image": "codingbench-base/ubuntu:24.04",
+  "public": true,
+  "runner": {
+    "install_command": "python3 /env-assets/install.py",
+    "build_command": "go build -buildvcs=false -mod=readonly -o /usr/local/bin/velnora ./cmd/*"
+  }
+}

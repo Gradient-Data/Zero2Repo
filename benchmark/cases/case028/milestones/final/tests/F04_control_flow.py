@@ -8,7 +8,7 @@ from F03_helpers import f03_package_compare, f03_reads
 def test_function_calls_results_recursion_and_variadics(f03_package_compare):
     # F04.T01: each result and the call record are independently observed.
     declarations = r'''
-var calls string
+var calls = ""
 func record(n int) { calls += string(rune('a' + n)) }
 func pair(n int) (int, string) { record(n); return n*n+1, string(rune('A'+n)) }
 func named(n int) (value int, text string) {
@@ -168,7 +168,7 @@ func early(n int) string {
 def test_range_subjects_callback_stop_and_invalid_iteration(f03_package_compare, f01_driver):
     # F04.T04: no map ordering is observed; bounded producers expose callback results.
     declarations = r'''
-var attempts, accepted, stopped, completed int
+var attempts, accepted, stopped, completed = 0, 0, 0, 0
 func sequence(yield func(int) bool) {
     for i := 0; i < 5; i++ {
         attempts++

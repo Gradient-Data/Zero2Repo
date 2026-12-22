@@ -270,6 +270,8 @@ def test_child_exit_and_terminate_release_real_resources():
                     assert time.monotonic() < end, 'Child exit was not delivered'
                     child.terminal.wait_and_feed(0.05)
                 assert closed.calls == [((child.terminal,), {})]
+                assert child.terminal.terminated is True
+                child.terminal.terminate()
             else:
                 child.terminal.terminate()
             assert child.terminal.terminated is True

@@ -94,31 +94,37 @@ def test_default_and_explicit_kerning_and_ligatures(tmp_path):
     environment = font_observer_environment(tmp_path / 'observer')
     # Read the independent AFM input, not the product's font metrics parser.
     afm = (ASSETS / 'F04_Times-Roman.afm').read_text()
-    a_record = next(line for line in afm.splitlines() if '; N A ;' in line)
-    a_width = float(next(field.split()[1] for field in a_record.split(';')
-                         if field.strip().startswith('WX ')))
-    pair = next(line for line in afm.splitlines() if line.startswith('KPX A V '))
-    adjustment = float(pair.split()[3])
-    assert adjustment != 0, 'The real input must exercise a kerning pair'
+    # Repeated eligible pairs expose implementations that stop after one.
+    text = 'AVAV'
+    widths = {}
+    for name in set(text):
+        record = next(line for line in afm.splitlines() if '; N ' + name + ' ;' in line)
+        widths[name] = float(next(field.split()[1] for field in record.split(';')
+                                 if field.strip().startswith('WX ')))
+    pairs = {(fields[1], fields[2]): float(fields[3])
+             for line in afm.splitlines() if line.startswith('KPX ')
+             for fields in [line.split()]}
+    assert all(pairs.get(pair, 0) != 0 for pair in zip(text, text[1:]))
     for index, switch in enumerate((None, False, True)):
         destination = tmp_path / ('kern-{}'.format(index))
         choices = {} if switch is None else {'kerning': switch}
-        assert render_font_text(destination, 'AV', supplied_typeface('type1'),
+        assert render_font_text(destination, text, supplied_typeface('type1'),
                                 ligatures=False, **choices)
         glyphs = body_glyphs(destination, environment)
-        assert len(glyphs) == 2
-        expected_advance = (a_width + (0 if switch is False else adjustment))*24/1000
-        assert glyphs[1][2][0] - glyphs[0][2][0] == pytest.approx(
-            expected_advance, abs=0.02)
+        assert len(glyphs) == len(text)
+        for left, right, first, second in zip(glyphs, glyphs[1:], text, text[1:]):
+            adjustment = 0 if switch is False else pairs.get((first, second), 0)
+            expected_advance = (widths[first] + adjustment)*24/1000
+            assert right[2][0] - left[2][0] == pytest.approx(expected_advance, abs=0.02)
         assert_glyph_outlines(destination, glyphs, environment,
-                              core='tiro', text='AV')
-    ordinary = font_expectation('fi', environment)
-    combined = font_expectation('fi', environment, feature='liga')
+                              core='tiro', text=text)
+    ordinary = font_expectation('fififl', environment)
+    combined = font_expectation('fififl', environment, feature='liga')
     assert len(combined['names']) < len(ordinary['names'])
     for index, switch in enumerate((None, False, True)):
         destination = tmp_path / ('liga-{}'.format(index))
         choices = {} if switch is None else {'ligatures': switch}
-        assert render_font_text(destination, 'fi', supplied_typeface('otf'),
+        assert render_font_text(destination, 'fififl', supplied_typeface('otf'),
                                 kerning=False, **choices)
         glyphs = body_glyphs(destination, environment)
         expected = ordinary if switch is False else combined

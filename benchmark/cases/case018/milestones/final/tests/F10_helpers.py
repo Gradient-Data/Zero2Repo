@@ -12,6 +12,9 @@ def instrumentation_program(directory):
     add $7,%rax
 write_site:
     mov %rax,(%rdi)
+    mov 16(%rdi),%r11
+    add $4,%r11
+    mov %r11,16(%rdi)
 call_site:
     call outer
 resumed:
@@ -57,6 +60,7 @@ def instrumentation_state(project, entry='_start', **kwargs):
     state.regs.rsp = 0x7fff0000
     state.regs.rdi = 0x600000
     state.memory.store(0x600000, (11).to_bytes(8, 'little'))
+    state.memory.store(0x600010, (29).to_bytes(8, 'little'))
     return state
 
 

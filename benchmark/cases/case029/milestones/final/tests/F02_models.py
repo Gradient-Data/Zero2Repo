@@ -123,13 +123,13 @@ async def test_f02_t04():
             assert body["service_tier"] == "default"
     model = AttemptModel(ValueError("first"), ValueError("second"), "Merged retry.")
     # The run overrides another backoff field only; the agent's initial delay must survive the merge.
-    result = await model_run(model, settings=retry_settings(lambda ctx: True, 1, 0.5),
+    result = await model_run(model, settings=retry_settings(lambda ctx: True, 1, 1.4),
                             run_settings=ModelSettings(retry=ModelRetrySettings(max_retries=2,
                                 backoff={"jitter": False})))
     assert result.final_output == "Merged retry."
     assert len(model.requests) == 3
-    assert model.times[1] - model.times[0] >= 0.45
-    assert model.times[2] - model.times[1] >= 0.45
+    assert model.times[1] - model.times[0] >= 1.3
+    assert model.times[2] - model.times[1] >= 1.3
 
 
 @pytest.mark.asyncio
@@ -412,9 +412,15 @@ async def test_f02_t12():
         cancelled = asyncio.CancelledError()
         model = AttemptModel(cancelled, "Must not replay.")
         if streamed:
-            result, events = await model_run(model, settings=settings, stream=True)
-            assert result.is_complete is True
-            assert result.final_output is None
+            # The promise is that an aborted request is not replayed; how the streamed run then ends (the
+            # cancellation reaching the caller, or a finished run without an answer) is not fixed.
+            try:
+                result, events = await model_run(model, settings=settings, stream=True)
+            except asyncio.CancelledError:
+                pass
+            else:
+                assert result.is_complete is True
+                assert result.final_output is None
         else:
             with pytest.raises(asyncio.CancelledError):
                 await model_run(model, settings=settings)

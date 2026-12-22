@@ -118,11 +118,12 @@ def test_f11_t03(tmp_path):
                              initial_params={k: v[0] for k, v in initial.items()})
     assert set(single.get_samples()) == {'y'}
     assert single.get_samples()['y'].shape == (25,)
+    # The refusal may come at construction or when the chain runs; the documents fix no moment.
     with pytest.raises(ValueError):
         MCMC(HMC(potential_fn=potential), num_samples=3, num_chains=2,
-             initial_params={'x': torch.zeros(3), 'y': torch.zeros(3)})
+             initial_params={'x': torch.zeros(3), 'y': torch.zeros(3)}).run()
     with pytest.raises(ValueError):
-        MCMC(HMC(potential_fn=potential), num_samples=3)
+        MCMC(HMC(potential_fn=potential), num_samples=3).run()
 
     def impossible_model():
         x = velnora.sample('x', velnora.distributions.Normal(0., 1.))

@@ -19,7 +19,17 @@ def image_asset(path, *, dpi=None, alpha=False, profile=False):
     if dpi:
         options['dpi'] = (dpi, dpi)
     if profile:
-        options['icc_profile'] = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+        # A valid matrix RGB profile with red and green primaries exchanged.
+        # Merely embedding its bytes while ignoring its color meaning changes
+        # the visible red half, unlike the former ordinary sRGB fixture.
+        import struct
+        data = bytearray(ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes())
+        count, = struct.unpack_from('>I', data, 128)
+        tags = {bytes(data[offset:offset+4]): offset
+                for offset in range(132, 132+12*count, 12)}
+        red, green = tags[b'rXYZ']+4, tags[b'gXYZ']+4
+        data[red:red+8], data[green:green+8] = data[green:green+8], data[red:red+8]
+        options['icc_profile'] = bytes(data)
     if path.suffix == '.jpg':
         options.update(quality=98, subsampling=0)
     image.save(path, **options)

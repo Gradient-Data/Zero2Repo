@@ -58,9 +58,15 @@ def test_f15_t01():
     for aggregate in (False, True):
         result = call_public(get_dependencies, grouped, (jnp.array([.2, -.4, 1.1]),),
                              {'aggregate': aggregate})
-        assert drop_empty_self(result['prior_dependencies']) == drop_empty_self({
+        expected_prior = drop_empty_self({
             'effects': {'effects': set()},
             'measurements': {'effects': set(), 'measurements': set()}})
+        if aggregate:
+            # An observation depending jointly on every group member may be reported as coupling that group.
+            assert drop_empty_self(result['prior_dependencies']) in (
+                expected_prior, {**expected_prior, 'measurements': {'effects': {'subjects'}}})
+        else:
+            assert drop_empty_self(result['prior_dependencies']) == expected_prior
         latent = {'effects': {'subjects'} if aggregate else set()}
         # The entry toward the observed site is optional; present, it carries no group.
         assert drop_empty_self(result['posterior_dependencies']) in (

@@ -5,9 +5,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from F01_helpers import translate_and_observe
-from F02_helpers import python_namespace, require_scalar
-from F05_helpers import interactive_session, require_exception
+from F00_source_support import translate_and_observe
+from F00_scalar_support import python_namespace, require_scalar
+from F00_interactive_support import interactive_session, require_exception
 
 
 def test_typed_array_boundaries(tmp_path):

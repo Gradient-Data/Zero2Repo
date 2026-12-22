@@ -109,6 +109,8 @@ def test_standard_ignore_scope():
         ('sentinel = 1\n# type: ignore\n'+base,[4,5])]:
         with workspace({'sample.py':source}) as root:
             check_configured(root, config_file(root), [root/'sample.py'], expected=[('sample.py',n,'incompatible_assignment') for n in lines])
+    with workspace({'sample.py': "# generated header\n# type: ignore\ndef f() -> None:\n    a: int = 'bad'\n"}) as root:
+        check_configured(root, config_file(root), [root/'sample.py'], expected=[])
 
 
 def test_suppression_hygiene_is_optional():

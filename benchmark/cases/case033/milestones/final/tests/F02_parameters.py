@@ -3,7 +3,7 @@
 import pytest
 import torch
 import velnora
-from torch.distributions import constraints
+from velnora.distributions import constraints
 from _helpers import isolated_state, invoke, save_and_load
 from F01_helpers import assert_close
 from F02_helpers import parameter_domain_cases, assert_parameter_domain, learn_parameter

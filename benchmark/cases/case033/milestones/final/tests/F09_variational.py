@@ -14,7 +14,7 @@ from velnora.infer.autoguide import (
     AutoLaplaceApproximation, init_to_value)
 from _helpers import isolated_state, invoke
 from F01_helpers import assert_close, finite_difference, assert_frequency, SAMPLE_COUNT
-from F09_helpers import normal_problem, normal_objective, fit_svi, energy_oracle, CubicNormal
+from F09_helpers import normal_problem, normal_objective, fit_svi, energy_oracle, CubicNormal, RecordedNormal, RecordedCubicNormal
 
 
 @pytest.fixture(autouse=True)
@@ -383,16 +383,17 @@ def test_f09_t10():
         z=velnora.sample('z',velnora.distributions.Normal(-.2,1.4))
         with velnora.plate('batch',3,dim=-1):
             with velnora.poutine.mask(mask=torch.tensor([True,False,True])), velnora.poutine.scale(scale=torch.tensor([.5,2.,1.7])):
-                a=velnora.sample('a',velnora.distributions.Normal(z+torch.tensor([-.2,.4,.8]),.6),obs=torch.tensor([.1,8.,-.7]))
-            b=velnora.sample('b',velnora.distributions.Normal(2*z+torch.tensor([.3,-.5,.2]),.4),obs=torch.tensor([.8,-.3,.4]))
-        captured.setdefault('samples',[]).append(torch.cat([a,b],-1))
+                velnora.sample('a',RecordedNormal(z+torch.tensor([-.2,.4,.8]),torch.tensor(.6),captured.setdefault('a',[])),obs=torch.tensor([.1,8.,-.7]))
+            velnora.sample('b',RecordedNormal(2*z+torch.tensor([.3,-.5,.2]),torch.tensor(.4),captured.setdefault('b',[])),obs=torch.tensor([.8,-.3,.4]))
     data=np.array([.1,8.,-.7,.8,-.3,.4])
     weights=np.array([.5,0.,1.7,1.,1.,1.])
     for beta,weight,n in ((1.,0.,2),(.7,.23,5),(1.6,.11,4)):
         captured.clear()
         value=EnergyDistance(beta=beta,prior_scale=weight,num_particles=n,max_plate_nesting=2)(model,guide)
-        # Draws observed across every model and guide execution, batched or not.
-        samples=torch.cat([s.detach().reshape(-1,6) for s in captured['samples']]).numpy()
+        # Generated observations recorded by the observation laws themselves, batched or not.
+        drawn_a=torch.cat([v.detach().reshape(-1,3) for v in captured['a']])
+        drawn_b=torch.cat([v.detach().reshape(-1,3) for v in captured['b']])
+        samples=torch.cat([drawn_a,drawn_b],-1).numpy()
         latent=torch.cat([z.detach().reshape(-1) for z in captured['z']]).numpy()
         assert samples.shape==(n,6) and latent.shape==(n,), (samples.shape,latent.shape)
         expected=energy_oracle(samples,data,weights,beta,latent,weight)
@@ -412,8 +413,7 @@ def test_f09_t11():
         captured.setdefault('z',[]).append(z)
     def model():
         z=velnora.sample('z',CubicNormal(torch.tensor(0.)))
-        y=velnora.sample('obs',CubicNormal(z*.1),obs=torch.tensor(2.))
-        captured.setdefault('y',[]).append(y)
+        velnora.sample('obs',RecordedCubicNormal(z*.1,captured.setdefault('y',[])),obs=torch.tensor(2.))
     objective=EnergyDistance(max_plate_nesting=1)
     value=objective(model,guide)
     # Draws observed across every model execution, batched or not.

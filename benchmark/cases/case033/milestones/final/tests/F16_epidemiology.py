@@ -87,7 +87,11 @@ def test_sparse_cumulative_reports_and_discrete_imputation():
             candidate = em.SparseSIRModel(41, 3., torch.tensor([0.]), torch.tensor([observed]))
             _, tr = epidemic_record(candidate, {'R0': 2., 'rho': .4},
                                      {'S2I_0': 4., 'S2O_0': 1., 'I2R_0': 0.})
-            epidemic_score(tr, 'obs_0', 0., -np.inf if observed else 0.)
+            # Where the mask is applied (inside the law or on the site) is the product's: read the site's
+            # contribution to the trace's evidence.
+            tr.compute_log_prob()
+            evidence = float(tr.nodes['obs_0']['log_prob'].sum())
+            assert evidence == (-np.inf if observed else 0.), evidence
         data = torch.tensor([0., float('nan'), 2., float('nan')])
         mask = torch.tensor([True, False, True, False])
         fitted = em.SparseSIRModel(30, 3., data, mask)
@@ -321,7 +325,9 @@ def test_time_varying_single_population_model():
         assert result['beta'].shape == (8, 24)
         assert result['S'].shape == (8, 24)
         for t in (22, 23):
-            actual = tr.nodes['obs_{}'.format(t)]['fn'].log_prob(torch.zeros(8, 1))
+            # Score zero at the law's own batch and event shape: where the draw axis sits is the product's.
+            law = tr.nodes['obs_{}'.format(t)]['fn']
+            actual = law.log_prob(torch.zeros(law.batch_shape + law.event_shape))
             expected = stats.binom.logpmf(0, result['S2I'][:, t].numpy(), result['rho2'].reshape(-1).numpy())
             np.testing.assert_allclose(actual.reshape(-1).numpy(), expected, rtol=3e-5, atol=3e-5)
             actual = tr.nodes['beta_{}'.format(t)]['fn'].log_prob(torch.ones(8, 1))
@@ -359,8 +365,8 @@ def test_unknown_start_exposure_reporting_and_time_origin():
         tr = invoke(poutine.trace(poutine.block(fitted.predict, expose=['obs_5', 'obs_6'])).get_trace, kwargs={'forecast': 2}).value
         result = tr.nodes['_RETURN']['value']
         for t in (5, 6):
-            values = torch.zeros_like(result['rho1'])
-            actual = tr.nodes['obs_{}'.format(t)]['fn'].log_prob(values)
+            law = tr.nodes['obs_{}'.format(t)]['fn']
+            actual = law.log_prob(torch.zeros(law.batch_shape + law.event_shape))
             expected = stats.binom.logpmf(0, result['S2I'][:, t].numpy(), result['rho1'].reshape(-1).numpy())
             np.testing.assert_allclose(actual.reshape(-1).numpy(), expected, rtol=3e-5, atol=3e-5)
         with pytest.raises(AssertionError):

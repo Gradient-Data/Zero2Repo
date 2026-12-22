@@ -1,0 +1,144 @@
+{
+  "schema_version": 3,
+  "step": "final",
+  "workdir": ".",
+  "test_files": [
+    "tests/F00_helpers.py",
+    "tests/F00_remote_helpers.py",
+    "tests/F01_configuration.py",
+    "tests/F01_helpers.py",
+    "tests/F02_helpers.py",
+    "tests/F02_relabeling.py",
+    "tests/F03_helpers.py",
+    "tests/F03_storage.py",
+    "tests/F04_helpers.py",
+    "tests/F04_service.py",
+    "tests/F05_discovery.py",
+    "tests/F05_helpers.py",
+    "tests/F06_helpers.py",
+    "tests/F06_scraping.py",
+    "tests/F07_expressions.py",
+    "tests/F07_helpers.py",
+    "tests/F08_analysis.py",
+    "tests/F08_helpers.py",
+    "tests/F09_access.py",
+    "tests/F09_helpers.py",
+    "tests/F10_helpers.py",
+    "tests/F10_templates.py",
+    "tests/F11_helpers.py",
+    "tests/F11_recording.py",
+    "tests/F12_alerts.py",
+    "tests/F12_helpers.py",
+    "tests/F13_helpers.py",
+    "tests/F13_notifications.py",
+    "tests/F14_remote.py",
+    "tests/F15_helpers.py",
+    "tests/F15_otlp.py",
+    "tests/F16_federation.py",
+    "tests/F17_agent.py",
+    "tests/F17_helpers.py",
+    "tests/F18_helpers.py",
+    "tests/F18_inspection.py",
+    "tests/F19_helpers.py",
+    "tests/F19_operator.py",
+    "tests/F20_helpers.py",
+    "tests/F20_tsdb.py",
+    "tests/_helpers.py"
+  ],
+  "test_command": "python3 -m pytest -p no:cacheprovider tests/F00_helpers.py tests/F00_remote_helpers.py tests/F01_configuration.py tests/F01_helpers.py tests/F02_helpers.py tests/F02_relabeling.py tests/F03_helpers.py tests/F03_storage.py tests/F04_helpers.py tests/F04_service.py tests/F05_discovery.py tests/F05_helpers.py tests/F06_helpers.py tests/F06_scraping.py tests/F07_expressions.py tests/F07_helpers.py tests/F08_analysis.py tests/F08_helpers.py tests/F09_access.py tests/F09_helpers.py tests/F10_helpers.py tests/F10_templates.py tests/F11_helpers.py tests/F11_recording.py tests/F12_alerts.py tests/F12_helpers.py tests/F13_helpers.py tests/F13_notifications.py tests/F14_remote.py tests/F15_helpers.py tests/F15_otlp.py tests/F16_federation.py tests/F17_agent.py tests/F17_helpers.py tests/F18_helpers.py tests/F18_inspection.py tests/F19_helpers.py tests/F19_operator.py tests/F20_helpers.py tests/F20_tsdb.py tests/_helpers.py",
+  "test_command_template": "python3 -m pytest -p no:cacheprovider {test_files}",
+  "execution_groups": {
+    "F00": [
+      "tests/F00_helpers.py",
+      "tests/F00_remote_helpers.py",
+      "tests/_helpers.py"
+    ],
+    "F01": [
+      "tests/F01_configuration.py",
+      "tests/F01_helpers.py"
+    ],
+    "F02": [
+      "tests/F02_helpers.py",
+      "tests/F02_relabeling.py"
+    ],
+    "F03": [
+      "tests/F03_helpers.py",
+      "tests/F03_storage.py"
+    ],
+    "F04": [
+      "tests/F04_helpers.py",
+      "tests/F04_service.py"
+    ],
+    "F05": [
+      "tests/F05_discovery.py",
+      "tests/F05_helpers.py"
+    ],
+    "F06": [
+      "tests/F06_helpers.py",
+      "tests/F06_scraping.py"
+    ],
+    "F07": [
+      "tests/F07_expressions.py",
+      "tests/F07_helpers.py"
+    ],
+    "F08": [
+      "tests/F08_analysis.py",
+      "tests/F08_helpers.py"
+    ],
+    "F09": [
+      "tests/F09_access.py",
+      "tests/F09_helpers.py"
+    ],
+    "F10": [
+      "tests/F10_helpers.py",
+      "tests/F10_templates.py"
+    ],
+    "F11": [
+      "tests/F11_helpers.py",
+      "tests/F11_recording.py"
+    ],
+    "F12": [
+      "tests/F12_alerts.py",
+      "tests/F12_helpers.py"
+    ],
+    "F13": [
+      "tests/F13_helpers.py",
+      "tests/F13_notifications.py"
+    ],
+    "F14": [
+      "tests/F14_remote.py"
+    ],
+    "F15": [
+      "tests/F15_helpers.py",
+      "tests/F15_otlp.py"
+    ],
+    "F16": [
+      "tests/F16_federation.py"
+    ],
+    "F17": [
+      "tests/F17_agent.py",
+      "tests/F17_helpers.py"
+    ],
+    "F18": [
+      "tests/F18_helpers.py",
+      "tests/F18_inspection.py"
+    ],
+    "F19": [
+      "tests/F19_helpers.py",
+      "tests/F19_operator.py"
+    ],
+    "F20": [
+      "tests/F20_helpers.py",
+      "tests/F20_tsdb.py"
+    ]
+  },
+  "support_files": [
+    "tests/F18_COVERAGE_NOTES.md"
+  ],
+  "suite_wall_seconds": 4450.581000762002,
+  "judge_timeout_sec": 14400,
+  "suite_wall_measured_on": {
+    "arch": "x86_64",
+    "os": "linux"
+  }
+}

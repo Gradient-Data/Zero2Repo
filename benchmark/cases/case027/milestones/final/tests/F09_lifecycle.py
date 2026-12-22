@@ -74,7 +74,7 @@ def test_startup_writes_lock_and_discovery_record_and_clients_find_it(tmp_path):
     root = tmp_path / "root"
     tok = unique_token()
     make_tree(root, {"a.txt": f"{tok} one\n", "sub/b.txt": f"x {tok}\n", "other.txt": "nothing\n"})
-    with ServerProcess(root, ["--no-watch"]) as srv:
+    with ServerProcess(root, ["--no-watch"], cwd=root, default_root=True) as srv:
         idx = root / INDEX_DIR_NAME
         assert (idx / LOCK_FILE).exists(), "server lock file missing while the server runs"
         record = json.loads((idx / DISCOVERY_FILE).read_text())

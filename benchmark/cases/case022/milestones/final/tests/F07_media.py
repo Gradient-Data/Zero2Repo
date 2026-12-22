@@ -68,7 +68,7 @@ def test_audio_rate_and_channel_conversion(tmp_path):
 def test_video_frames_streams_and_raw(tmp_path):
     path, frames = video_source(tmp_path)
     for source, stream in ((str(path), None), (path.read_bytes(), None), (str(path), 1)):
-        feature = Video() if stream is None else Video(stream_index=stream)
+        feature = Video(stream_index=0 if stream is None else stream)
         decoded = media_value(source, feature)
         for index in (3, 0, 4, 1):
             frame = decoded.get_frame_at(index)
@@ -109,7 +109,8 @@ def test_nifti_voxels_space_and_raw(tmp_path):
 def test_mesh_formats_geometry_and_raw(tmp_path):
     import trimesh
     vertices = np.array([[0, 0, 0], [2, 0, 0], [0, 3, 0], [0, 0, 4]], dtype=float)
-    faces = np.array([[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]])
+    # Include a repeated face: multiplicity is part of the represented geometry.
+    faces = np.array([[0, 2, 1], [0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]])
     mesh = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
     expected = mesh_triangles(mesh)
     for extension in ('glb', 'ply', 'stl'):
@@ -194,7 +195,8 @@ for feature, filename in [(Image, 'gray.png'), (Audio, 'signal.wav'), (Video, 's
     # Include lazy consumption within the prerequisite observation, but keep
     # the independent success oracle outside it so assertion errors propagate.
     try:
-        result = encoded.cast_column('media', feature())[0]['media']
+        declaration = feature(stream_index=0) if feature is Video else feature()
+        result = encoded.cast_column('media', declaration)[0]['media']
         if feature is Audio:
             result = result.get_all_samples()
         elif feature is Video:
@@ -233,7 +235,7 @@ for feature, filename in [(Image, 'gray.png'), (Audio, 'signal.wav'), (Video, 's
         np.testing.assert_allclose(result[2], (2, 3, 4), rtol=1e-7, atol=0)
     else:
         vertices = np.asarray([[0, 0, 0], [2, 0, 0], [0, 3, 0], [0, 0, 4]])
-        expected = vertices[np.asarray([[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]])]
+        expected = vertices[np.asarray([[0, 2, 1], [0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]])]
         geometry_equal(result, expected)
     print(feature.__name__, 'decoded-correctly')
 ''', args=(tmp_path,))

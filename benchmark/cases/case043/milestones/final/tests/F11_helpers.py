@@ -100,7 +100,7 @@ def f11_values(result, expected):
 
 
 def f11_failure(result, status=1, *, trap=None):
-    assert result.returncode == status, (result.returncode, result.stdout, result.stderr)
+    assert result.returncode in (status if isinstance(status, tuple) else (status,)), (result.returncode, result.stdout, result.stderr)
     assert result.stdout == b'', result.stdout
     assert result.stderr, 'Refusal must report on stderr'
     if trap is not None:

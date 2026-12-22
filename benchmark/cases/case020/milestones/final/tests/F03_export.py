@@ -45,9 +45,11 @@ def test_export_file_and_source_selection(tmp_path):
     client = recipe_client(tmp_path)
     source = recipe_file(tmp_path / 'input',
                          '    exports = "meta/*", "!meta/*.secret"\n'
-                         '    exports_sources = "src/*", "!src/*.tmp"\n')
+                         '    exports_sources = "src/*", "src/nested/*", "!src/*.tmp"\n')
     files = {'meta/license.txt': b'license material\n', 'meta/private.secret': b'private\n',
+             'meta/credits.txt': b'contributors\n',
              'src/implementation.c': b'int exported(void) { return 29; }\n',
+             'src/nested/helper.c': b'int helper(void) { return 41; }\n',
              'src/discard.tmp': b'temporary\n', 'outside.txt': b'not selected\n'}
     for name, data in files.items():
         write_file(source.parent / name, data)
@@ -55,8 +57,10 @@ def test_export_file_and_source_selection(tmp_path):
     exported = client.cache_path(reference)
     sources = client.cache_path(reference, folder='export_source')
     assert read_bytes(exported / 'velmorafile.py') == read_bytes(source)
-    assert read_bytes(exported / 'meta/license.txt') == files['meta/license.txt']
-    assert read_bytes(sources / 'src/implementation.c') == files['src/implementation.c']
+    for name in ('meta/license.txt', 'meta/credits.txt'):
+        assert read_bytes(exported / name) == files[name]
+    for name in ('src/implementation.c', 'src/nested/helper.c'):
+        assert read_bytes(sources / name) == files[name]
     for root, absent in ((exported, ('meta/private.secret', 'src/implementation.c', 'outside.txt')),
                          (sources, ('src/discard.tmp', 'meta/license.txt', 'outside.txt'))):
         for name in absent:

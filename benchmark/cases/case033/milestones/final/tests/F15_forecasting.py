@@ -22,7 +22,7 @@ def test_f15_t01():
                      torch.tensor([[-1., .6], [.2, -.5]]))
         for history in histories:
             fit = forecast_fit(CorrelatedForecast(), history, cov[:2])
-            draws = invoke(fit, history, cov, 16000).value
+            draws = fit(history, cov, 16000)
             assert draws.shape == (16000, 3, 2)
             mu, cc = conditional_normal(mean, covariance, (history-cov[:2]).numpy(), 4)
             check_draw_moments(draws, mu+cov[2:].numpy().reshape(-1), cc)
@@ -43,19 +43,19 @@ def test_f15_t02():
         expected = -multivariate_normal.logpdf(data.numpy().reshape(-1), cov=c)/data.numel()
         np.testing.assert_allclose(fit.losses, [expected]*3, rtol=1e-6)
         future = torch.zeros(5, 2)
-        check_draw_moments(invoke(fit, data, future, 12000).value,
+        check_draw_moments(fit(data, future, 12000),
             np.full(4, mean), variance*np.ones((4, 4))+.25*np.eye(4))
         velnora.clear_param_store()
-        sampled = invoke(HMCForecaster, LevelForecast(), data, cov,
-            kwargs={'num_warmup': 100, 'num_samples': 250, 'max_tree_depth': 5}, timeout=120).value
-        draws = invoke(sampled, data, future, 12000).value.reshape(12000, -1)
+        # No per-call deadline: the documents state no time budget for fitting or drawing.
+        sampled = HMCForecaster(LevelForecast(), data, cov, num_warmup=100, num_samples=250, max_tree_depth=5)
+        draws = sampled(data, future, 12000).reshape(12000, -1)
         # MCMC effective sample count is smaller than the predictive draw count.
         assert abs(draws.mean().item()-mean) < .22
         assert abs(draws[:, 0].var().item()-(variance+.25)) < .12
         velnora.clear_param_store()
         learned = forecast_fit(LevelForecast(), data, cov, num_steps=180,
                                learning_rate=.07, learning_rate_decay=1.)
-        draws = invoke(learned, data, future, 4000).value
+        draws = learned(data, future, 4000)
         assert abs(draws.mean().item()-mean) < .3
 
 
@@ -74,7 +74,7 @@ def test_f15_t03():
             expected = (normal_nll(residual.numpy()[selected]).sum()*2*4/len(selected)
                         +.5*math.log(2*math.pi))/data.numel()
             np.testing.assert_allclose(fit.losses, [expected], rtol=1e-6)
-            draws = invoke(fit, data, cov, 10000).value
+            draws = fit(data, cov, 10000)
             check_draw_moments(draws, cov[:, 2].numpy(), .25*np.eye(4))
         # A shared uncertain level must induce cross-series forecast covariance.
         velnora.clear_param_store()
@@ -83,7 +83,7 @@ def test_f15_t03():
         def global_guide(data, covariates):
             velnora.sample('level', velnora.distributions.Normal(mean, math.sqrt(variance)))
         fit = forecast_fit(GroupForecast(), data, cov[:, :2], guide=global_guide)
-        check_draw_moments(invoke(fit, data, cov, 16000).value,
+        check_draw_moments(fit(data, cov, 16000),
             cov[:, 2].numpy().reshape(-1)+mean,
             variance*np.ones((4, 4))+.25*np.eye(4))
 
@@ -97,7 +97,7 @@ def test_f15_t04():
             with pytest.raises(AssertionError):
                 engine(LevelForecast(), data, cov, **options)
             fit = invoke(engine, LevelForecast(), data, cov[:3], kwargs=options).value
-            assert invoke(fit, data, cov, 7).value.shape == (7, 2, 1)
+            assert fit(data, cov, 7).shape == (7, 2, 1)
             with pytest.raises(AssertionError):
                 fit(data, cov[:2], 7)
             for count in (0, -2, 1.5):

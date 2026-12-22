@@ -10,7 +10,7 @@ from F12_helpers import plugin_contribution
 from F15_helpers import equivalent_constraint
 from F13_helpers import maintenance_requirements
 from F19_helpers import (managed_runtime, self_cli, runtime_packages, runtime_lock,
-                         runtime_rows, plugin_records, operation_lines, fixture_pip, active_runtime_lock)
+                         runtime_rows, plugin_records, operation_lines, fixture_pip, active_runtime_lock, preview_versions)
 
 
 def test_runtime_add_remove_lock_and_project_isolation(tmp_path, current_product_wheel):
@@ -108,7 +108,11 @@ def test_runtime_previews_report_operations_without_installing(tmp_path, current
         action = 'Updating' if target > current_version else 'Downgrading'
         update = (action, 'velnora', (Version(before['velnora']), target), False)
         if target == current_version:
-            update = ('Installing', 'velnora', (Version(before['velnora']),), True)
+            # An already satisfied request proposes nothing for the product; how it is reported is open.
+            update = None
+        available = [*wheels, *releases, current_product_wheel,
+                     *Path('/opt/offline-wheels').glob('*.whl'),
+                     *(config.parent / 'foreign-releases').glob('*.whl')]
         cases = [
             (('update', '>=2.5.0,<2.5.1'), update),
             (('add', 'runtime-extra==1.0'), ('Installing', 'runtime-extra', (Version('1.0'),), False)),
@@ -117,12 +121,25 @@ def test_runtime_previews_report_operations_without_installing(tmp_path, current
         ]
         for arguments, record in cases:
             report = succeeded(self_cli(project, env, *arguments, '--dry-run'))
-            assert record in operation_lines(report.stdout), report.stdout
+            roots = {'velnora', 'runtime-extension'}
+            if arguments[0] == 'add':
+                roots.add(record[1])
+            operations = preview_versions(report.stdout, before, available, roots=roots)
+            if record is None:
+                assert not [r for r in operations if r[1] == 'velnora' and not r[3]], report.stdout
+            else:
+                assert record in operations, report.stdout
+            if arguments[0] != 'update':
+                expected = {record}
+                if arguments[0] == 'remove':
+                    expected.add(('Removing', 'runtime-leaf', (Version('1.0'),), False))
+                assert {row for row in operations if not row[3]} == expected, report.stdout
             assert runtime_packages(project, env)[0] == before
             assert snapshot_tree(runtime_path) == files_before
         current = before['velnora']
         report = succeeded(self_cli(project, env, 'update', current, '--dry-run'))
-        assert ('Installing', 'velnora', (Version(current),), True) in operation_lines(report.stdout), report.stdout
+        operations = preview_versions(report.stdout, before, available,
+                                      roots={'velnora', 'runtime-extension'})
         assert not [r for r in operation_lines(report.stdout) if r[1] == 'velnora' and not r[3]], report.stdout
         assert runtime_packages(project, env)[0] == before
         assert snapshot_tree(runtime_path) == files_before
@@ -211,7 +228,8 @@ def test_runtime_update_constraint_release_and_source_isolation(tmp_path, curren
             current_version = Version(before_preview['velnora'])
             action = 'Updating' if target > current_version else 'Downgrading'
             expected = (action, 'velnora', (Version(before_preview['velnora']), target), False)
-            assert expected in operation_lines(report.stdout), report.stdout
+            assert expected in preview_versions(report.stdout, before_preview, available,
+                                               roots={'velnora'}), report.stdout
             assert runtime_packages(project, env)[0] == before_preview
         assert read_toml(config / 'pyproject.toml')['tool'][legacy_key()]['source'] == sources
         assert snapshot_tree(project) == project_before

@@ -41,7 +41,7 @@ def exercise(s):
     with temporary_project() as project:
         path = project.write('too_many.pyx', 'def read(int[:,:,:,:,:,:,:,:] value):\n    return 0\n')
         result = translate_source(project, path)
-        assert result.returncode != 0
+        assert result.returncode == 1
         assert source_diagnostics(result, path), result.text('stderr')
 
 
@@ -143,7 +143,7 @@ def exercise(s):
     with temporary_project() as project:
         path = project.write('pointer_elements.pyx', 'cdef int*[:] value\n')
         result = translate_source(project, path)
-        assert result.returncode != 0
+        assert result.returncode == 1
         assert source_diagnostics(result, path), result.text('stderr')
 
 
@@ -165,7 +165,7 @@ def exercise(s):
     with temporary_project() as project:
         path = project.write('const_write.pyx', 'def write(const int[:] value):\n    value[0] = 7\n')
         result = translate_source(project, path)
-        assert result.returncode != 0
+        assert result.returncode == 1
         assert source_diagnostics(result, path), result.text('stderr')
 
 
