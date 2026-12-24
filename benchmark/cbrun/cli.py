@@ -170,6 +170,8 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         prog="cbrun",
         description="Solver benchmark runner: develop from PRD+Contract, score with hidden tests.",
     )
+    parser.add_argument("--reference-root", type=Path,
+                        help="Directory of built reference workspaces by case. Check before starting each agent.")
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--case", action="append", default=[], help="Case id (repeatable).")
     selection.add_argument("--all", action="store_true", help="Run every case under --cases-root.")
@@ -447,6 +449,7 @@ def main(argv: list[str] | None = None) -> int:
                 block_github=args.block_github,
                 allow_emulated=args.allow_emulated,
                 init_slots=args.init_slots,
+                reference_root=args.reference_root,
             )
         except Exception as exc:  # noqa: BLE001 - record, never crash the matrix
             result = TrialResult(
@@ -497,6 +500,9 @@ def main(argv: list[str] | None = None) -> int:
     summary_path = write_summary(results, args.out)
     print(format_reward_matrix(results))
     print(f"\nsummary: {summary_path}")
+    if args.reference_root is not None and any(r.score_status != "verified" for r in results):
+        print("Incomplete verification. Do not publish this batch.", file=sys.stderr)
+        return 2
     return 0
 
 

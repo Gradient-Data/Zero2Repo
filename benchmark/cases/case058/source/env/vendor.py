@@ -38,6 +38,20 @@ def load_metadata(path):
     return metadata
 
 
+def checked_entries(name, entries, versions, checksums):
+    if name in versions:
+        entries = [entry for entry in entries if entry['vers'] in versions[name]]
+        if {entry['vers'] for entry in entries} != versions[name]:
+            raise ValueError(f'missing pinned index entry: {name}')
+    for entry in entries:
+        key = (name, entry['vers'])
+        if key in checksums and entry['cksum'] != checksums[key]:
+            raise ValueError(f'index checksum mismatch: {name} {entry["vers"]}')
+        if key in checksums and entry["yanked"] is not False:
+            raise ValueError(f'pinned version unavailable for fresh offline resolution: {name} {entry["vers"]}')
+    return entries
+
+
 def main():
     metadata = load_metadata('/env-assets/crates.json')
     packages = metadata['packages']
@@ -111,14 +125,7 @@ def main():
             raw = pathlib.Path(temp) / 'index'
             fetch('https://index.crates.io/' + path, raw)
             entries = [json.loads(line) for line in raw.read_text().splitlines()]
-        if name in versions:
-            entries = [entry for entry in entries if entry['vers'] in versions[name]]
-            if {entry['vers'] for entry in entries} != versions[name]:
-                raise ValueError(f'missing pinned index entry: {name}')
-        for entry in entries:
-            key = (name, entry['vers'])
-            if key in checksums and entry['cksum'] != checksums[key]:
-                raise ValueError(f'index checksum mismatch: {name} {entry["vers"]}')
+        entries = checked_entries(name, entries, versions, checksums)
         data = bytearray(b'\x03\x02\x00\x00\x00etag: "offline"\x00')
         for entry in entries:
             data.extend(entry['vers'].encode() + b'\x00' + json.dumps(entry, separators=(',', ':')).encode() + b'\x00')

@@ -86,31 +86,30 @@ def test_f11_t01():
 def test_f11_t02():
     # This tests accuracy, not latency. Allow storage/scheduling pauses during
     # the long population experiment, as the batch helper already does.
-    with Server() as server, server.client(timeout=120) as c:
-        # Sparse/small and large/dense regimes, including both probability
-        # edges; no Cartesian expansion. One probe per fresh population.
-        for cap, p, default in [(1, .001, False), (100, .001, False),
-                                (100, .01, True), (10000, .1, False)]:
-            def trial(rng, i):
-                values = population(rng, cap)
-                probe = nonmember(rng, values)
-                commands = [('DEL', 'b')]
-                if not default:
-                    commands.append(('BF.RESERVE', 'b', p, cap))
-                commands.append(('BF.MADD', 'b', *values))
-                batch(c, commands)
-                assert c.execute('BF.EXISTS', 'b', values[0]) == 1
-                slot = rng.randrange(len(values) + 1)
-                queries = values[:slot] + [probe] + values[slot:]
-                members = c.execute('BF.MEXISTS', 'b', *queries)
-                assert isinstance(members, list) and len(members) == len(values) + 1, members
-                assert members[:slot] + members[slot+1:] == [1] * len(values)
-                assert members[slot] in (0, 1), members
-                result = c.execute('BF.EXISTS', 'b', probe)
-                assert result in (0, 1), result
-                return result, members[slot]
-            statistical_run(f'bloom/{cap}/{p}/default={default}', 3*p, 11020 + cap, trial, client=c,
-                            channels=('individual', 'batch'))
+    # Sparse/small and large/dense regimes, including both probability
+    # edges; no Cartesian expansion. One probe per fresh population.
+    for cap, p, default in [(1, .001, False), (100, .001, False),
+                            (100, .01, True), (10000, .1, False)]:
+        def trial(c, rng, i):
+            values = population(rng, cap)
+            probe = nonmember(rng, values)
+            commands = [('DEL', 'b')]
+            if not default:
+                commands.append(('BF.RESERVE', 'b', p, cap))
+            commands.append(('BF.MADD', 'b', *values))
+            batch(c, commands)
+            assert c.execute('BF.EXISTS', 'b', values[0]) == 1
+            slot = rng.randrange(len(values) + 1)
+            queries = values[:slot] + [probe] + values[slot:]
+            members = c.execute('BF.MEXISTS', 'b', *queries)
+            assert isinstance(members, list) and len(members) == len(values) + 1, members
+            assert members[:slot] + members[slot+1:] == [1] * len(values)
+            assert members[slot] in (0, 1), members
+            result = c.execute('BF.EXISTS', 'b', probe)
+            assert result in (0, 1), result
+            return result, members[slot]
+        statistical_run(f'bloom/{cap}/{p}/default={default}', 3*p, 11020 + cap, trial,
+                        channels=('individual', 'batch'))
 
 
 def test_f11_t03():
@@ -150,27 +149,26 @@ def test_f11_t03():
 def test_f11_t04():
     # This tests accuracy, not latency. Allow storage/scheduling pauses during
     # the long population experiment, as the batch helper already does.
-    with Server() as server, server.client(timeout=120) as c:
-        for deleted in (False, True):
-            def trial(rng, i):
-                values = population(rng, 1024)
-                probe = values[0] if deleted else nonmember(rng, values)
-                batch(c, [('DEL', 'c')] + [('CF.ADD', 'c', v) for v in values])
-                assert c.execute('CF.EXISTS', 'c', values[0]) == 1
-                if deleted:
-                    assert c.execute('CF.DEL', 'c', probe) == 1
-                retained = values[1:] if deleted else values
-                slot = rng.randrange(len(retained) + 1)
-                queries = retained[:slot] + [probe] + retained[slot:]
-                members = c.execute('CF.MEXISTS', 'c', *queries)
-                assert isinstance(members, list) and len(members) == len(retained) + 1, members
-                assert members[:slot] + members[slot+1:] == [1] * len(retained)
-                assert members[slot] in (0, 1), members
-                result = c.execute('CF.EXISTS', 'c', probe)
-                assert result in (0, 1), result
-                return result, members[slot]
-            statistical_run(f'cuckoo/deleted={deleted}', .05, 11040 + deleted, trial, client=c,
-                            channels=('individual', 'batch'))
+    for deleted in (False, True):
+        def trial(c, rng, i):
+            values = population(rng, 1024)
+            probe = values[0] if deleted else nonmember(rng, values)
+            batch(c, [('DEL', 'c')] + [('CF.ADD', 'c', v) for v in values])
+            assert c.execute('CF.EXISTS', 'c', values[0]) == 1
+            if deleted:
+                assert c.execute('CF.DEL', 'c', probe) == 1
+            retained = values[1:] if deleted else values
+            slot = rng.randrange(len(retained) + 1)
+            queries = retained[:slot] + [probe] + retained[slot:]
+            members = c.execute('CF.MEXISTS', 'c', *queries)
+            assert isinstance(members, list) and len(members) == len(retained) + 1, members
+            assert members[:slot] + members[slot+1:] == [1] * len(retained)
+            assert members[slot] in (0, 1), members
+            result = c.execute('CF.EXISTS', 'c', probe)
+            assert result in (0, 1), result
+            return result, members[slot]
+        statistical_run(f'cuckoo/deleted={deleted}', .05, 11040 + deleted, trial,
+                        channels=('individual', 'batch'))
 
 
 def test_f11_t05():
@@ -202,27 +200,26 @@ def test_f11_t05():
 def test_f11_t06():
     # This tests accuracy, not latency. Allow storage/scheduling pauses during
     # the long population experiment, as the batch helper already does.
-    with Server() as server, server.client(timeout=120) as c:
-        for path, seed in [('single', 11060), ('union', 11061), ('merge', 11062)]:
-            def trial(rng, i):
-                n = (1000, 10000)[i] if i < 2 else rng.randrange(1000, 10001)
-                values = population(rng, n)
-                if path == 'single':
-                    batch(c, [('DEL', 'h'), ('PFADD', 'h', *values)])
-                    estimate = c.execute('PFCOUNT', 'h')
+    for path, seed in [('single', 11060), ('union', 11061), ('merge', 11062)]:
+        def trial(c, rng, i):
+            n = (1000, 10000)[i] if i < 2 else rng.randrange(1000, 10001)
+            values = population(rng, n)
+            if path == 'single':
+                batch(c, [('DEL', 'h'), ('PFADD', 'h', *values)])
+                estimate = c.execute('PFCOUNT', 'h')
+            else:
+                # The overlap has an independently known distinct union.
+                batch(c, [('DEL', 'h', 'h1', 'h2'),
+                          ('PFADD', 'h1', *values[:3*n//4]),
+                          ('PFADD', 'h2', *values[n//4:])])
+                if path == 'union':
+                    estimate = c.execute('PFCOUNT', 'h1', 'h2')
                 else:
-                    # The overlap has an independently known distinct union.
-                    batch(c, [('DEL', 'h', 'h1', 'h2'),
-                              ('PFADD', 'h1', *values[:3*n//4]),
-                              ('PFADD', 'h2', *values[n//4:])])
-                    if path == 'union':
-                        estimate = c.execute('PFCOUNT', 'h1', 'h2')
-                    else:
-                        assert c.execute('PFMERGE', 'h', 'h1', 'h2', 'h1') == b'OK'
-                        estimate = c.execute('PFCOUNT', 'h')
-                assert isinstance(estimate, int), estimate
-                return abs(estimate - n) > .05*n
-            statistical_run(f'hll/1000..10000/{path}', .01, seed, trial, client=c)
+                    assert c.execute('PFMERGE', 'h', 'h1', 'h2', 'h1') == b'OK'
+                    estimate = c.execute('PFCOUNT', 'h')
+            assert isinstance(estimate, int), estimate
+            return abs(estimate - n) > .05*n
+        statistical_run(f'hll/1000..10000/{path}', .01, seed, trial)
 
 
 def test_f11_t07():

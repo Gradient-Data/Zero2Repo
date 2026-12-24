@@ -17,6 +17,10 @@ benchmark/cases/*/controls/
 
 # Internal harness tests. Not part of the released benchmark.
 benchmark/tests/
+benchmark/cbrun/tests/
+benchmark/coding_bench_harbor/test_harbor_isolation.py
+benchmark/coding_bench_harbor/test_pytest_summary.py
+benchmark/coding_bench_harbor/test_test_counts.py
 
 # Local agent CLI image and patches. Support is the runner; this tree is not published.
 benchmark/cbrun/openhands_cli/

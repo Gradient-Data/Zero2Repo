@@ -168,6 +168,7 @@ def run_trial(
     block_github: bool = True,
     allow_emulated: bool = False,
     init_slots: int = DEFAULT_INIT_SLOTS,
+    reference_root: Path | None = None,
 ) -> TrialResult:
     """Run one (case, backend/spec, model) trial and return its result."""
     case_dir = Path(case_dir)
@@ -210,6 +211,18 @@ def run_trial(
             backend=image_backend,
             enforce_denylist=enforce_denylist,
         )
+
+        reference_count = None
+        if reference_root is not None:
+            from .judge_canaries import verify_environment
+
+            reference_count = verify_environment(
+                case_dir=case_dir, image=image.agent_image_id,
+                tests_final_dir=image.tests_cache_dir / "final",
+                workspace_dir=reference_root / case.case_id,
+                artifacts_dir=out_dir / "preflight",
+                test_timeout_sec=limits.max_test_timeout_sec,
+            )
 
         gpus = case.docker_gpus or None
         # The spec read once above decides both the image and the command.
@@ -323,6 +336,13 @@ def run_trial(
         _record_transcript_scan(out_dir, result, case_dir)
         result.finished_at = utc_now()
 
+    if reference_count is not None:
+        result.provenance["reference_test_count"] = reference_count
+        if result.test_count == reference_count:
+            result.reference_verified = True
+        elif result.test_count is not None:
+            result.run_valid = False
+            result.invalid_reason = "judge:reference_count_mismatch"
     return result
 
 
@@ -631,6 +651,7 @@ def _record_submit_outcome(
     A session the wall clock cut off is judged as it stands, submitted or not.
     """
     submitted = is_valid_submit(_read_submit_text(container))
+    result.submitted = submitted
     result.terminal_status = classify_terminal(
         exit_code=solve.exit_code,
         timed_out=solve.timed_out,
@@ -821,20 +842,26 @@ def _run_step(
         result.logs["final_tests_log"] = str(tests_log)
     final = outcome.report.get("final") if isinstance(outcome.report, dict) else None
     if isinstance(final, dict):
+        result.test_errors = final.get("error_count")
         total = final.get("total_count")
         if isinstance(total, int):
             result.test_count = total
         failed = final.get("failed_tests") or []
         if isinstance(failed, list):
             result.failed_tests = [str(item) for item in failed]
-    _record_infra_signals(out_dir, result, submitted=is_valid_submit(_read_submit_text(container)))
+    _record_infra_signals(out_dir, result, submitted=result.submitted)
 
-    return outcome.reward >= 1.0 and not outcome.judge_error
+    return result.passed and not outcome.judge_error
 
 
 def _apply_judge_outcome(result: TrialResult, outcome: JudgeOutcome) -> None:
     """Copy judge fields. An incomplete judge is not a valid model score."""
-    result.reward = outcome.reward
+    # Keep the raw judge report for diagnostics. A deadline snapshot cannot
+    # earn credit without a valid submission at the end of the solve.
+    if result.terminal_status == TerminalStatus.TIMEOUT.value and result.submitted is None:
+        raise ValueError("Solve timeout requires a recorded submission status")
+    result.reward = (0.0 if result.terminal_status == TerminalStatus.TIMEOUT.value
+                     and not result.submitted else outcome.reward)
     result.judge_error = outcome.judge_error
     result.substrates_missing = list(outcome.substrates_missing)
     if outcome.substrates_missing:

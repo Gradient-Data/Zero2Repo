@@ -6,7 +6,7 @@ import json
 import shutil
 
 from _helpers import (
-    cargo_build, parse_json_lines, product_directory, run_command, rust_project,
+    cargo_build, parse_json_lines, rust_library_directory, run_command, rust_project,
 )
 
 
@@ -119,7 +119,7 @@ def f01_database_caller():
     manifest = (
         '[package]\nname = "f01_file_caller"\nversion = "0.0.0"\n'
         'edition = "2024"\n[dependencies]\n'
-        f'velnora = {{ path = {json.dumps(str(product_directory()))} }}\n'
+        f'velnora = {{ path = {json.dumps(str(rust_library_directory()))} }}\n'
     )
     cargo = shutil.which("cargo")
     if cargo is None:

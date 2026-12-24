@@ -245,6 +245,26 @@ def canary_shadow_pytest(
     )
 
 
+def verify_environment(
+    *, image: str, case_dir: Path, tests_final_dir: Path, workspace_dir: Path,
+    artifacts_dir: Path, test_timeout_sec: float,
+) -> int:
+    """Check the built reference and empty workspace on the trial image."""
+    if not workspace_dir.is_dir() or not any(workspace_dir.iterdir()):
+        raise ValueError(f"Missing or empty built reference: {workspace_dir}")
+    options = dict(image=image, case_dir=case_dir, tests_final_dir=tests_final_dir,
+                   artifacts_dir=artifacts_dir, test_timeout_sec=test_timeout_sec)
+    reference = canary_workspace(workspace_dir=workspace_dir, **options)
+    if not reference.ok or reference.reward != 1 or not reference.total:
+        raise RuntimeError(f"Reference evaluation failed: {reference}")
+    empty = canary_empty_app(**options)
+    if not empty.ok or empty.reward != 0 or empty.judge_error and not (
+        empty.judge_error.startswith("pytest execution was incomplete")
+    ):
+        raise RuntimeError(f"Empty workspace check failed: {empty}")
+    return reference.total
+
+
 def run_canaries(
     *,
     case_dir: Path,

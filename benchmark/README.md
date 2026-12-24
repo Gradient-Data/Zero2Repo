@@ -28,8 +28,19 @@ cd benchmark
 pip install -e .
 # Optional:
 pip install -e ".[harbor]"
-pip install -e ".[cost]"
 ```
+
+Cost reporting uses the vendored CalLLMCost source. To check the installation
+and build one case without calling a model, run these commands from this directory.
+The first build needs Docker and network access.
+
+```bash
+cbrun --help
+cbrun --case case001 --build-images
+```
+
+For a full run with `cbrun --all` or a run with `--supply`, first
+[record the local dependency locks](cbrun/README.md#full-suite-supply-local-store-and-proxy).
 
 ## Hardware and scheduling
 
@@ -46,8 +57,9 @@ or another scheduler, configure the worker limits and exclusive slots explicitly
   alone cannot establish the number of idle physical cores.
 - **Time** — the default [limits](cbrun/limits.py) are **2 hours to solve** and
   **2 hours to judge**, with three longer judge budgets below. A solve timeout
-  still sends the saved workspace to the judge. Keep the resulting score even
-  when no explicit submit marker was written.
+  still sends the saved workspace to the judge. Without a valid submission at the
+  deadline the trial earns zero. Retain the snapshot report for diagnosis only.
+  Missing judge results do not imply zero hidden tests passed.
 - **Concurrency** — start with one trial, measure peak RAM, CPU and disk pressure,
   then increase concurrency for shared cases. The estimates below are planning
   guidance. No universal safe job count has been established.
@@ -60,15 +72,19 @@ alongside others when the host has sufficient capacity.
 
 | Case IDs | Scheduling | Requirements and planning guidance |
 | --- | --- | --- |
-| 001–008, 010–020, 023–026, 028–031, 034–036, 038–043, 045–046, 048–056, 058, 060–064 | Shared | Standard CPU worker. No additional exclusive slot or special filesystem is declared. Allow disk space for images, build output, test assets and saved workspaces. |
+| 001–008, 010–017, 019–020, 023–026, 028–031, 034–036, 038, 040–043, 045–046, 048–056, 058, 060–062, 064 | Shared | Standard CPU worker. No additional exclusive slot or special filesystem is declared. Allow disk space for images, build output, test assets and saved workspaces. |
 | 009 | Shared with filesystem support | Supply writable Linux scratch space supporting `FICLONE`, such as reflink-enabled XFS or Btrfs. Set `CBRUN_COW_SCRATCH` to that directory. The [provider](cbrun/substrates.py) can also create a 384 MiB XFS image with `xfsprogs` and loop-mount support. A missing substrate is an environment issue. |
+| [018](cases/case018/source/env/README.md) | Shared | Use a Linux worker with process creation enabled. Each complete test runs in its own child process. |
 | 021 | Exclusive | Reserve **four otherwise idle physical cores** on Linux, a CPU quota allowing four cores, and native parallel compilation. The [public specification](cases/case021/public/Full_PRD.md) compares four-worker and one-core median times. |
 | 022 | Exclusive | Allow **at least four idle cores** and a quota of at least four CPUs. Use separate physical cores for the [scaling comparison](cases/case022/public/Full_PRD.md). |
 | 027 | Shared | The [product profile](cases/case027/public/Hardware_Requirements.md) estimates about 4 GB RAM and a few GB of build space. Provide writable temporary storage, loopback TCP and filesystem notifications. Budget separately for Docker. |
-| 032–033 | Shared, start with one | Numerical workloads may create many threads or consume substantial memory. Measure CPU throttling and peak memory before adding workers. |
+| [032](cases/case032/source/env/README.md) | Shared, start with one | Monitor peak memory during nested sampling. The reference fits the 16 GiB cap. Some implementations need over 19 GiB. Use 32 GiB for a separately reported comparison across all models. |
+| [033](cases/case033/source/env/README.md) | Shared, start with one | Avoid CPU oversubscription. The numerical tests limit Torch intra-op parallelism within isolated state. |
+| [039](cases/case039/source/env/README.md) | Shared, start with one | Budget for the full 60,000-vector index and 10,000 queries. Check CPU use and query progress before attributing a timeout. |
 | 037, 057, 059 | Shared, long judge | Allow **4 hours for judging** at the default multiplier, in addition to the solve budget. |
-| 044 | Shared, start with one | Server and pipeline tests depend on scheduling and network timing. Monitor CPU and I/O contention and compare timeouts against an isolated run. |
-| 047 | Shared, start with one | The [record-size contract](cases/case047/public/Full_PRD.md) allows up to 3 GiB per key or value and 3.75 GiB combined. Copies and temporary buffers count toward the same 16 GiB limit. Monitor memory events and scratch space. |
+| [044](cases/case044/source/env/README.md) | Shared, start with one | Provide disk-backed workspaces and at least 64 MiB of writable /dev/shm for independent statistical populations. Monitor write volume and space. |
+| [047](cases/case047/source/env/README.md) | One per storage volume to start | The [record-size contract](cases/case047/public/Full_PRD.md) allows up to 3 GiB per key or value and 3.75 GiB combined. Copies and temporary buffers count toward the same 16 GiB limit. Monitor memory events, free space and disk wait during concurrent writes. |
+| [063](cases/case063/source/env/README.md) | Shared | Preserve the build outputs. Monitor memory during repeated incremental parsing of million-character inputs. |
 
 ### Checking a run
 

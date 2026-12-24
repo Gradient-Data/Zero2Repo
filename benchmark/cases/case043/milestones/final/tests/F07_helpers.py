@@ -175,7 +175,7 @@ fn f7Run(argc:usize,argv:[*][*:0]u8) !void {
             const slot=number(argv[pos]); const path=argv[pos+1]; pos+=2;
             const b=f3_bytes(path); defer f7c.wasm_byte_vec_delete(@constCast(&b));
             mods[slot]=eng.compile(@as([*]const u8,@ptrCast(b.data))[0..b.size]) catch |err| {
-                switch(err) { error.ParseFailed,error.ValidateFailed=>{},else=>return err }
+                switch(@as(anyerror, err)) { error.ParseFailed,error.ValidateFailed=>{},else=>return err }
                 _=printf("{\"accepted\":false}"); f7_flush(); continue;
             };
             _=printf("{\"accepted\":true}");
@@ -204,7 +204,7 @@ fn f7Run(argc:usize,argv:[*][*:0]u8) !void {
                 const na=number(argv[pos+1]); const n=3+2*na; if(n+1>args.len) return error.AdapterArguments;
                 @memcpy(args[1..][0..n],argv[pos..][0..n]); pos+=n; var at:usize=0;
                 f4Op(inst,n+1,&args,&at) catch |err| {
-                    switch(err) { error.AdapterArguments,error.AdapterType,error.AdapterOperation,error.MissingMemory,error.MissingGlobal,error.MissingTable,error.InvalidCharacter,error.Overflow=>return err,else=>{} }
+                    switch(@as(anyerror, err)) { error.AdapterArguments,error.AdapterType,error.AdapterOperation,error.MissingMemory,error.MissingGlobal,error.MissingTable,error.InvalidCharacter,error.Overflow=>return err,else=>{} }
                     _=printf("{\"error\":\"%s\"}",@as([*:0]const u8,@errorName(err))); };
             } else return error.AdapterOperation;
         }

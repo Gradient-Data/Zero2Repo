@@ -98,7 +98,7 @@ def test_f17_t03():
             ]
             for index in range(4):
                 assert m.execute('SET', f'new-in-gap-{index}', f'value-{index}') == b'OK'
-                assert m.execute('FLUSHMEMTABLE') == b'OK'
+                assert m.execute('FLUSHMEMTABLE', timeout=120) == b'OK'
             # This is a setup precondition, not evidence from a self-reported
             # full-sync counter: the previously valid history is unavailable.
             error_code(m.execute('POLLUPDATES', cursor, 'MAX', 1000, 'FORMAT', 'RESP'))

@@ -18,31 +18,31 @@
 Zero2Repo evaluates real-world vibe coding on **64 tasks** drawn from existing software projects.
 An agent reads a natural-language specification, designs the architecture, and implements the
 project in a terminal. A separate offline container runs hidden acceptance tests on the final
-workspace. An attempt earns 1 only if every test passes. Otherwise it earns 0.
+workspace. Credit requires a valid submission by the deadline and a complete pass.
 
 ## Zero2Repo v1 results
 
-Nine model and agent configurations made three attempts per task. **306 of 1,728 attempts passed.**
-Together, the configurations solved 23 of 64 tasks, including four of the 21 new tasks.
-GPT-6.3 Astra solved 22 of those 23. **41 tasks** saw no passes in 27 attempts each.
+Nine model and agent configurations made three attempts per task. **305 of 1,728 attempts passed.**
+Together, the configurations solved 24 of 64 tasks, including five of the 21 new tasks.
+GPT-6.3 Astra solved 22 of those 24. **40 tasks** saw no passes in 27 attempts each.
 
 | Model | Agent | Pass@1 | Pass@3 | All three |
 |---|---|---:|---:|---:|
 | GPT-6.3 Astra | Codex | 30.2% | 22/64 | 17/64 |
 | GPT-6 Astra | Codex | 26.0% | 20/64 | 14/64 |
-| GPT-6.1 Sol | Codex | 25.0% | 19/64 | 13/64 |
+| GPT-6.1 Sol | Codex | 25.5% | 20/64 | 13/64 |
 | Opus 5.5 | Claude Code | 23.4% | 20/64 | 11/64 |
 | Sonnet 5.5 | Claude Code | 17.7% | 13/64 | 9/64 |
 | DeepSeek 1214 | Claude Code | 11.5% | 10/64 | 5/64 |
 | Kimi K3.1 Pro | Claude Code | 10.4% | 8/64 | 6/64 |
 | DeepSeek 1017 | Claude Code | 9.9% | 7/64 | 5/64 |
-| Qwen 3.8 Max | Claude Code | 5.2% | 5/64 | 2/64 |
+| Qwen 3.8 Max | Claude Code | 4.2% | 5/64 | 0/64 |
 
 **Pass@1** is the share of 192 attempts that passed for each configuration.
 **Pass@3** counts tasks solved at least once. **All three** counts tasks solved on every attempt.
 
 The [interactive leaderboard](https://zero2repo.ai/#leaderboard) includes confidence intervals
-and a task-by-task breakdown. Scores include work graded at the time limit.
+and a task-by-task breakdown. Deadline snapshots without a valid submission earn zero even if every test passes.
 Four unsuccessful Opus attempts recorded a model switch.
 
 <p align="center">
@@ -151,15 +151,12 @@ Case 009 needs a reflink-capable scratch filesystem.
 
 ```bash
 git clone https://github.com/Gradient-Data/Zero2Repo.git
-cd Zero2Repo
-
-# vendor dependency used by cost reporting
-git submodule update --init --recursive 2>/dev/null || true
-
-cd benchmark
+cd Zero2Repo/benchmark
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e .
 # Optional: pip install -e ".[harbor]"
-# Optional cost reporting: pip install -e ".[cost]"
+cbrun --help
 ```
 
 USD cost for a run is computed with [CalLLMCost](https://github.com/Amorth/CalLLMCost), a small dependency-free library that normalizes provider `usage` payloads into four token buckets and prices them from a pinned table. It is vendored here for the benchmark, and it is handy on its own whenever you need the same accounting.
@@ -167,14 +164,16 @@ USD cost for a run is computed with [CalLLMCost](https://github.com/Amorth/CalLL
 ### Configure an agent
 
 ```bash
-cd benchmark/local_agents
+# Run the remaining commands from Zero2Repo/benchmark.
+cd local_agents
 cp codex.env.example codex.env          # set OPENAI_API_KEY / MODEL
 # or: cp opencode.env.example opencode.env
 # or: cp claude-code.env.example claude-code.env
 # or: cp cursor.env.example cursor.env
+cd ..
 ```
 
-### Build case images from recipe (no per-case download)
+### Build a case image from its recipe
 
 Each case ships `source/recipe.lock.json`. The lock names
 `codingbench-base/ubuntu:24.04`, which is official `ubuntu:24.04` plus a
@@ -183,7 +182,6 @@ is missing, cbrun pulls `ubuntu:24.04` and builds the toolchain image once
 (`benchmark/cbrun/base_image/`), then rebuilds `:deliverable` locally:
 
 ```bash
-cd benchmark
 cbrun --case case001 --build-images
 # or, on the first trial, cbrun builds it automatically
 # or, once by hand:
@@ -193,17 +191,17 @@ cbrun --case case001 --build-images
 ### Smoke-test the container wiring
 
 ```bash
-cd benchmark
 ./local_agents/run_smoke.sh codex
 ```
 
 ### Run one case
 
 ```bash
-cd benchmark
 set -a && source local_agents/codex.env && set +a
 cbrun --case case001 --backend codex --model "$MODEL"
 ```
+
+For a first run, use the single-case command above. The full suite requires [local dependency locks](benchmark/cbrun/README.md#full-suite-supply-local-store-and-proxy).
 
 Results land under `benchmark/output/` (reward, logs, trajectories).
 
@@ -225,7 +223,8 @@ submits by writing an explicit submit file; after a valid submit the harness
 copies `/app` into a fresh container, injects the hidden suite and runs the
 judge. Ending the CLI session is not a submission.
 
-Scoring is black-box: only the hidden suite decides the reward.
+At the solve deadline the judge also tests unsubmitted snapshots for diagnostics.
+A missing judge report is an incomplete evaluation. See the [score review guide](benchmark/cbrun/README.md#verifying-scores-before-publication).
 
 ---
 

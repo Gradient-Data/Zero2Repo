@@ -14,7 +14,7 @@ from _helpers import observe
 from F02_helpers import datatype_failure, datatype_rejection
 from F04_helpers import context_results
 from F06_helpers import (SCHEMA_NS, SCHEMA_NAMESPACES, schema_document,
-                         typed_schema, schema_value, AcceptanceSchemaProxy)
+                         typed_schema, schema_value, schema_proxy)
 
 
 def test_schema_atomization_and_type_tests():
@@ -71,13 +71,13 @@ def test_schema_tests_constructors_and_casts():
     assert schema_value(schema, root, 'count(() cast as s:Small?)') == 0
     assert schema_value(schema, root, '() castable as s:Small?') is True
     assert schema_value(schema, root, '() castable as s:Small') is False
-    parser = XPath2Parser(namespaces=SCHEMA_NAMESPACES, schema=AcceptanceSchemaProxy(schema))
+    parser = XPath2Parser(namespaces=SCHEMA_NAMESPACES, schema=schema_proxy(schema))
     # Undeclared names in schema node tests are static errors (XPST0008).
     for expression in ('count(schema-element(s:absent))',
                        'count(attribute::schema-attribute(s:absent))'):
         datatype_failure(expression, VelunaraError, 'XPST0008', parser=parser,
                          context=XPathContext(root, namespaces=SCHEMA_NAMESPACES,
-                                              schema=AcceptanceSchemaProxy(schema)))
+                                              schema=schema_proxy(schema)))
     datatype_failure('s:Small("13")', VelunaraValueError, 'FORG0001', parser=parser)
     datatype_failure('"1" cast as s:Small', VelunaraValueError, 'FORG0001', parser=parser)
     # Exercise construction and enumeration constraints through schema binding.
@@ -88,7 +88,7 @@ def test_schema_tests_constructors_and_casts():
 
 def test_schema_proxy_declarations_conversions_and_failures():
     schema = typed_schema()
-    proxy = AcceptanceSchemaProxy(schema)
+    proxy = schema_proxy(schema)
     for lookup, name, expected in ((proxy.get_type, 'Small', schema.types['Small']),
                                    (proxy.get_element, 'amount', schema.elements['amount']),
                                    (proxy.get_attribute, 'level', schema.attributes['level'])):
@@ -193,7 +193,7 @@ def test_schema_defaults_fixed_values_and_identifiers():
                         'every $v in data((s:defaulted, s:fixed, s:entry/@defaulted, '
                         's:entry/@fixed)) satisfies $v instance of xs:decimal') is True
     # Read source elements through the public result conversion, not wrappers.
-    options = dict(namespaces=SCHEMA_NAMESPACES, schema=AcceptanceSchemaProxy(schema))
+    options = dict(namespaces=SCHEMA_NAMESPACES, schema=schema_proxy(schema))
     assert select(root, 'id("target")', **options) == [root[3]]
     assert select(root, 'id("decoy")', **options) == []
     # Every whitespace-separated IDREF is resolved, results in document order;

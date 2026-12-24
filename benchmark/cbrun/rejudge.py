@@ -206,6 +206,7 @@ def rejudge_workspace(
             json.dumps(
                 {
                     "reward": 0.0,
+                    "requires_review": True,
                     "judge_error": None,
                     "denylist_violation": violation,
                     "failed_tests": [],
@@ -252,6 +253,10 @@ def rejudge_workspace(
         final = {}
     payload = {
         "reward": outcome.reward,
+        "passed_count": final.get("passed_count"),
+        "requires_review": bool(outcome.reward != 1 or outcome.judge_error
+                                or not getattr(outcome, "completed", None)
+                                or final.get("error_count") != 0 or not final.get("total_count")),
         "judge_error": outcome.judge_error,
         "completed": getattr(outcome, "completed", True),
         "incomplete_reason": getattr(outcome, "incomplete_reason", None),

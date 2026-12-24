@@ -112,7 +112,7 @@ fn f4Run(data:[]const u8,mode:c_int,argc:usize,argv:[*][*:0]u8) !void {
     while(pos<argc) {
         if(!first) _=printf(","); first=false;
         f4Op(&inst,argc,argv,&pos) catch |err| {
-            switch(err) {
+            switch(@as(anyerror, err)) {
                 error.AdapterArguments, error.AdapterType, error.AdapterOperation,
                 error.MissingMemory, error.MissingGlobal, error.MissingTable,
                 error.InvalidCharacter, error.Overflow => return err,

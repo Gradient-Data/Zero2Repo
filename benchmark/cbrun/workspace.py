@@ -14,9 +14,13 @@ from .state import atomic_json
 MANIFEST = "workspace-manifest.json"
 
 
-def _entries(app: Path) -> dict[str, str]:
+def require_app_directory(app: Path) -> None:
     if app.is_symlink() or not app.is_dir():
         raise ValueError(f"Expected an exported application directory at {app}")
+
+
+def _entries(app: Path) -> dict[str, str]:
+    require_app_directory(app)
     entries = {}
 
     def visit(directory: Path) -> None:
@@ -47,6 +51,7 @@ def record_workspace(app: Path) -> None:
 
 
 def verify_workspace(app: Path, *, required: bool = False) -> None:
+    require_app_directory(app)
     manifest = app.parent / MANIFEST
     if manifest.is_symlink():
         raise ValueError(f"Refusing linked workspace manifest: {manifest}")

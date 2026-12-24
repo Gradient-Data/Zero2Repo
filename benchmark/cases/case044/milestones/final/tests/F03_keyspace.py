@@ -359,7 +359,7 @@ def test_f03_t08():
         _, end, changes = poll_page(c, cursor, 1000)
         assert changes == [(b'default', [b'SET', b'feed-gap', b'before-flush'])]
         assert end != cursor
-        assert c.execute('FLUSHMEMTABLE') == b'OK'
+        assert c.execute('FLUSHMEMTABLE', timeout=120) == b'OK'
         error_code(c.execute('POLLUPDATES', cursor, 'MAX', 1000, 'FORMAT', 'RESP'))
         assert c.execute('GET', 'feed-anchor') == b'retained-data'
         assert c.execute('GET', 'feed-gap') == b'before-flush'

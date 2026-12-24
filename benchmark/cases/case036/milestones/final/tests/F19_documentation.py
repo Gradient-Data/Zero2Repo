@@ -211,9 +211,12 @@ const reference=doc.querySelector('#introduction-container .doc a[href="#Paint%2
 reference.click(); await pause();
 const keywordTarget=decodeURIComponent(frame.contentWindow.location.hash.slice(1));
 const typeLink=doc.getElementById('Paint Item').querySelector('a.type[data-typedoc="Shade"]');
-typeLink.click(); await pause();
+// Chromium can schedule the first transition frame after the initial pause.
+const visible=()=>Number(frame.contentWindow.getComputedStyle(doc.getElementById('modal-background')).opacity)>0;
+typeLink.click();
+for(let attempts=0; attempts<40 && !visible(); attempts++) await pause();
 const modal=doc.querySelector('#modal-content #type-modal-Shade');
-const typeVisible=Number(frame.contentWindow.getComputedStyle(doc.getElementById('modal-background')).opacity)>0;
+const typeVisible=visible();
 const members=Array.from(modal.querySelectorAll('.enum-member')).map(e=>e.textContent.trim());
 const typeDescription=modal.querySelector('.dtdoc').textContent;
 doc.querySelector('.modal-close-button').click();

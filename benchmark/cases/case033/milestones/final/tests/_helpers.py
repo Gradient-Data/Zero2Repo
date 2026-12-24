@@ -185,6 +185,9 @@ def isolated_state(*, seed=None, validation=True, dtype=None, device=None):
     old_dtype = _torch.get_default_dtype()
     old_device = _torch.get_default_device()
     with _contextlib.ExitStack() as stack:
+        # Small tensor operations must not fan out across the entire judge host.
+        stack.callback(_torch.set_num_threads, _torch.get_num_threads())
+        _torch.set_num_threads(1)
         stack.callback(_random.setstate, python_rng)
         stack.callback(_numpy.random.set_state, numpy_rng)
         stack.callback(_torch.set_rng_state, cpu_rng)

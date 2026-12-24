@@ -10,17 +10,13 @@ split package names, discovery service, project checkout or project manifest
 are used. The blob URLs explicitly identify the dependency metadata input;
 `Accept: application/vnd.github.raw+json` selects its checksum-pinned format.
 
-The resulting coordinates and download addresses are unchanged: 296 archives
-use Alibaba Cloud and one uses the official crates.io archive source. Each
-package's registry selection is fixed; failures never trigger source switching.
-The Git blob metadata API has no Alibaba Cloud source. Rust 1.97.0 also uses
-its official distribution server because the Alibaba rustup mirror does not
-serve pinned releases. Downloads have retries, connection timeouts and minimum
+All 297 archives use the official crates.io archive source. Rust 1.97.0
+comes from its official distribution server. Downloads have retries, connection timeouts and minimum
 transfer speeds. All third-party content is downloaded during installation;
 these portable assets contain only text installation code and dependency pins.
 
 `vendor.py` fails visibly on failed retrieval, metadata integrity mismatch,
-archive checksum mismatch, or disagreement between a pinned archive checksum
+archive checksum mismatch, a yanked pinned version, or disagreement between a pinned archive checksum
 and its registry index record. It provisions a durable Cargo index, archive
 cache and extracted sources under `/opt/cargo`. Files and extraction markers
 are readable by the non-root judge. Cargo is configured offline; the build
