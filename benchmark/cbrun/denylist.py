@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import ast
+from email.parser import BytesHeaderParser
+import os
 import hashlib
 import json
 import re
@@ -42,6 +44,7 @@ __all__ = [
     "SHIMMED_INSTALLERS",
     "line_imports_token",
     "scan_workspace_imports",
+    "scan_workspace_packages",
     "validate_denylist_artifact",
     "validate_denylist_payload",
     "import_root_from_ban_token",
@@ -879,6 +882,7 @@ class ImportHit:
 @dataclass(frozen=True)
 class InstalledHit:
     package: str
+    path: str = ""
 
 
 @dataclass
@@ -888,7 +892,7 @@ class ScanResult:
 
     @property
     def has_hard_violation(self) -> bool:
-        return bool(self.import_hits)
+        return bool(self.import_hits or self.installed_warnings)
 
 
 def install_ban_hashes(install_ban: tuple[str, ...] | list[str]) -> list[str]:
@@ -1074,6 +1078,47 @@ def scan_workspace_imports(workspace: Path, spec: DenylistSpec) -> list[ImportHi
     return hits
 
 
+def scan_workspace_packages(workspace: Path, spec: DenylistSpec) -> list[InstalledHit]:
+    """Inspect shipped distributions without running any submitted code."""
+    if not spec.install_ban:
+        return []
+    hits = []
+    python_bans = {normalize_pkg_name(name) for name in spec.install_ban
+                   if "/" not in name and not name.startswith("@")}
+
+    def fail(error: OSError) -> None:
+        raise error
+
+    for folder, dirs, files in os.walk(workspace, onerror=fail):
+        dirs[:] = [name for name in dirs if name not in {".git", "__pycache__"}]
+        path = Path(folder)
+        if path.name.endswith(".dist-info") and "METADATA" in files:
+            metadata = path / "METADATA"
+            if metadata.is_file() and not metadata.is_symlink():
+                with metadata.open("rb") as stream:
+                    name = BytesHeaderParser().parse(stream).get("Name")
+                if name and normalize_pkg_name(name) in python_bans:
+                    hits.append(InstalledHit(name, str(metadata.relative_to(workspace))))
+        # Only an installed package root is authoritative. Dependencies may
+        # ship test fixtures containing intentionally malformed manifests.
+        node_package = path.parent.name == "node_modules" or (
+            path.parent.name.startswith("@") and path.parent.parent.name == "node_modules"
+        )
+        if node_package and "package.json" in files:
+            package = path / "package.json"
+            if package.is_file() and not package.is_symlink():
+                name = json.loads(package.read_text(encoding="utf-8")).get("name")
+                if name and name in spec.install_ban:
+                    hits.append(InstalledHit(name, str(package.relative_to(workspace))))
+        for file in files:
+            if (file.endswith(".whl") and file.count("-") >= 4
+                    and not (path / file).is_symlink()):
+                name = file.partition("-")[0]
+                if normalize_pkg_name(name) in python_bans:
+                    hits.append(InstalledHit(name, str((path / file).relative_to(workspace))))
+    return hits
+
+
 def scan_installed_warnings(packages: list[str], spec: DenylistSpec) -> list[InstalledHit]:
     if not spec.install_ban:
         return []
@@ -1088,7 +1133,9 @@ def scan_installed_warnings(packages: list[str], spec: DenylistSpec) -> list[Ins
     return warnings
 
 
-def build_fix_instruction(base_instruction: str, hits: list[ImportHit]) -> str:
+def build_fix_instruction(
+    base_instruction: str, hits: list[ImportHit], packages: tuple[InstalledHit, ...] = (),
+) -> str:
     lines = [
         base_instruction.rstrip(),
         "",
@@ -1103,6 +1150,9 @@ def build_fix_instruction(base_instruction: str, hits: list[ImportHit]) -> str:
         "Violations detected:",
         "",
     ]
+    for package in packages:
+        location = f" in `{package.path}`" if package.path else ""
+        lines.append(f"- Prohibited installed or bundled package `{package.package}`{location}")
     for hit in hits:
         lines.append(f"- `{hit.token}` at `{hit.path}` line {hit.line}: `{hit.line_text}`")
     lines.extend(

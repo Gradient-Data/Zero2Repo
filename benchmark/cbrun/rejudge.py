@@ -15,7 +15,7 @@ from coding_bench_harbor.test_assets import load as load_test_assets
 from coding_bench_harbor.test_assets import materialize as materialize_test_assets
 
 from .assets import load_case
-from .denylist import require_denylist, scan_workspace_imports
+from .denylist import require_denylist, scan_workspace_imports, scan_workspace_packages
 from .docker_env import Container
 from .images import ensure_agent_image
 from .isolation import synthesize_task_toml
@@ -130,11 +130,17 @@ def static_scan_violation(workspace: Path, denylist, out_dir: Path) -> str | Non
     if denylist is None:
         return None
     hits = scan_workspace_imports(workspace, denylist)
+    packages = scan_workspace_packages(workspace, denylist)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / DENYLIST_SCAN_REPORT).write_text(
-        json.dumps({"import_hits": [hit.__dict__ for hit in hits]}, indent=2) + "\n",
+        json.dumps({
+            "import_hits": [hit.__dict__ for hit in hits],
+            "installed_hits": [hit.__dict__ for hit in packages],
+        }, indent=2) + "\n",
         encoding="utf-8",
     )
+    if packages:
+        return "prohibited dependency in workspace: " + ", ".join(hit.package for hit in packages)
     if not hits:
         return None
     summary = "; ".join(f"{hit.token}@{hit.path}:{hit.line}" for hit in hits[:5])

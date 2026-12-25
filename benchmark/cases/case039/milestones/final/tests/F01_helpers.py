@@ -5,6 +5,8 @@ F01_CARGO_CONFIG optionally selects an offline Cargo source configuration.
 CARGO_TARGET_DIR, CARGO_HOME, CC and NODE retain their usual explicit meanings.
 No build or execution failure is converted into a successful observation.
 """
+from functools import cache
+import tempfile
 import json
 import os
 import shutil
@@ -18,6 +20,43 @@ def product_root():
     return Path(os.environ.get("VELNORA_ROOT", "/app")).resolve(strict=True)
 
 
+@cache
+def _offline_dependencies(root, target, features):
+    """Preserve rustc's path-sensitive crate identity in an isolated build."""
+    scratch = tempfile.TemporaryDirectory(prefix="client-dependencies-")
+    wrapper = Path(scratch.name) / "rustc-wrapper"
+    wrapper.write_text('#!/bin/sh\nexec "$@" "--remap-path-prefix=$CLIENT_PATH_MAP"\n')
+    wrapper.chmod(0o700)
+    env = dict(os.environ, RUSTC_WRAPPER=str(wrapper),
+               CLIENT_PATH_MAP=f"{scratch.name}={target}")
+    command = ["cargo"]
+    if "F01_CARGO_CONFIG" in os.environ:
+        command += ["--config", os.environ["F01_CARGO_CONFIG"]]
+    command += ["build", "--frozen", "--release", "--features", ",".join(features),
+                "--target-dir", scratch.name]
+    result = run_command(command, cwd=root, timeout=900, env=env)
+    return scratch, result
+
+
+@cache
+def _client_dependencies(root, target, features):
+    shipped = target / "release/deps"
+    present = {p.name for p in shipped.glob("lib*-*.rlib") if p.is_file()}
+    expected = set()
+    for manifest in shipped.glob("*.d"):
+        if manifest.is_file():
+            for line in manifest.read_text().splitlines():
+                output = Path(line.partition(":")[0])
+                if output.match("lib*-*.rlib"):
+                    expected.add(output.name)
+    paths = ["-L", "dependency=" + str(shipped)]
+    if present and expected <= present:
+        return paths
+    scratch, result = _offline_dependencies(root, target, features)
+    assert result.returncode == 0, (result.command, result.stdout, result.stderr)
+    return paths + ["-L", "dependency=" + str(Path(scratch.name) / "release/deps")]
+
+
 def build_rust_client(source, directory, *, features=("ffi", "heap-profile"), environment=None):
     root = product_root()
     directory = Path(directory)
@@ -28,12 +67,16 @@ def build_rust_client(source, directory, *, features=("ffi", "heap-profile"), en
         # under each external client's unrelated Cargo profile is unnecessary.
         target = Path(os.environ.get("CARGO_TARGET_DIR", str(root / "target")))
         library = locate_artifact(target / "release/libvelnora.rlib", root=root)
-        binary, _ = build_artifact(
-            ["rustc", "--edition=2021", "-C", "opt-level=3", "-C", "panic=abort",
-             "-L", "dependency=" + str(target / "release/deps"),
-             "--extern", "velnora=" + str(library), str(directory / "src/main.rs"),
-             "-o", str(directory / "f01-client")], cwd=directory,
-            artifact=directory / "f01-client", timeout=120, executable=True)
+        try:
+            binary, _ = build_artifact(
+                ["rustc", "--edition=2021", "-C", "opt-level=3", "-C", "panic=abort",
+                 *_client_dependencies(root, target, tuple(features)),
+                 "--extern", "velnora=" + str(library), str(directory / "src/main.rs"),
+                 "-o", str(directory / "f01-client")], cwd=directory,
+                artifact=directory / "f01-client", timeout=120, executable=True)
+        except subprocess.CalledProcessError as error:
+            sys.stderr.buffer.write(error.stderr)
+            raise
         return binary
     (directory / "Cargo.toml").write_text(
         '[package]\nname = "f01-client"\nversion = "0.1.0"\nedition = "2021"\n'

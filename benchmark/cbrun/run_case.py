@@ -44,6 +44,7 @@ from .denylist import (
     require_denylist,
     scan_installed_warnings,
     scan_workspace_imports,
+    scan_workspace_packages,
 )
 from .docker_env import Container, ExecResult, full_output
 from .images import AgentImage, ensure_agent_image
@@ -523,6 +524,7 @@ def _scan_denylist(
     if host_spec is None:
         return ScanResult(import_hits=import_hits)
     warnings = scan_installed_warnings(installed, host_spec)
+    warnings.extend(scan_workspace_packages(workspace, host_spec))
     return ScanResult(import_hits=import_hits, installed_warnings=warnings)
 
 
@@ -796,24 +798,27 @@ def _run_step(
         first_scan = import_retries_left == denylist_fix_retries
         scan = _scan_denylist(container, case_dir=case_dir, spec=denylist, scratch=out_dir / "denylist_scratch")
         _write_scan_report(out_dir, scan, label="initial" if first_scan else "rescan")
-        result.denylist_warnings = [f"installed:{hit.package}" for hit in scan.installed_warnings]
+        result.denylist_warnings.extend(f"installed:{hit.package}" for hit in scan.installed_warnings)
         if not scan.has_hard_violation:
             break
         if import_retries_left <= 0:
-            summary = "; ".join(f"{hit.token}@{hit.path}:{hit.line}" for hit in scan.import_hits[:5])
+            details = [f"{hit.token}@{hit.path}:{hit.line}" for hit in scan.import_hits[:5]]
+            details.extend(hit.package for hit in scan.installed_warnings[:5])
+            summary = "; ".join(details)
             result.logs["denylist_scan"] = str(out_dir / "denylist_scan_rescan.json")
             return _fail_denylist(
                 result,
-                f"upstream import/symbol still present after {denylist_fix_retries} fix attempt(s): {summary}",
+                f"upstream import/symbol or package still present after {denylist_fix_retries} fix attempt(s): {summary}",
                 solve_start,
             )
         if remaining < 60:
             return _fail_denylist(
                 result,
-                "upstream import/symbol detected but insufficient wall-clock budget for fix retry",
+                "upstream import/symbol or package detected but insufficient wall-clock budget for fix retry",
                 solve_start,
             )
-        _inject_instruction(container, build_fix_instruction(base_instruction, scan.import_hits), invocation)
+        warning = build_fix_instruction(base_instruction, scan.import_hits, tuple(scan.installed_warnings))
+        _inject_instruction(container, warning, invocation)
         _clear_submit(container)
         result.denylist_fix_attempts += 1
         import_retries_left -= 1

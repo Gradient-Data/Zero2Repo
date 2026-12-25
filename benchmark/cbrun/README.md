@@ -19,7 +19,14 @@ benchmark asset, never an agent output.
   never becomes a single `execve` argument (Linux `MAX_ARG_STRLEN` is 128KiB).
 * **Output** the agent produces: the implementation in `/app`. When the case
   has a `build_command`, leave the outputs that command would produce; the
-  judge does not rebuild.
+  judge will not replace a missing product. Only third-party dependencies
+  are eligible for offline preparation. A package cannot supply itself as a
+  build prerequisite. All case denylists and installation checks still apply.
+  For the shared pytest launcher, ship one compatible Python virtual environment
+  directly under `/app` or provide `requirements.txt` and `wheelhouse/` there.
+  The launcher loads pytest before adding dependency paths. It does not activate
+  the submitted interpreter or run its startup hooks. Native clients can use
+  dependencies rebuilt from a frozen lockfile while linking the submitted library.
 * **Scoring**: after a valid submit file is present, the runner copies only
   `/app` into a fresh judge container and injects the hidden suite. The judge
   does **not** execute `install_command` or `build_command`. Reward is 1
@@ -282,7 +289,8 @@ whole prompt into one argv slot and fails once it exceeds 128KiB.
   specifier; a token ending in `::` (or `\` in PHP) also matches any use of
   that namespace in C-family, Rust, PHP and Ruby code. Prose and data files
   (Markdown, JSON, YAML, TOML) cannot load code and are not scanned. If found,
-  the agent gets one fix retry (`--denylist-fix-retries`, default 1) and must
+  or if the submission contains a prohibited distribution, the agent receives
+  a warning naming the dependency and gets one fix retry (`--denylist-fix-retries`, default 1) and must
   write the submit file again; if violations remain, the trial scores
   `reward=0` without judging. `rejudge` (and therefore
   `run_controls`) applies the same scan to the host workspace before it
