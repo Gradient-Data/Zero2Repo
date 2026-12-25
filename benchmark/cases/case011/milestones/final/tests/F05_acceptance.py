@@ -13,6 +13,8 @@ Comparators and logic are FP-06. Evaluation options are not supplied.
 
 from __future__ import annotations
 
+import json
+
 from pathsel import compile, search  # noqa: F401 — public search/compile surface
 
 from F02_helpers import (
@@ -456,6 +458,17 @@ def test_top_level_multiselect_list():
     print(f"top_list={observed!r}", flush=True)
 
 
+def test_multiselect_list_starting_with_object_wildcard():
+    # Only a complete [*] starts a list wildcard.
+    for document, expected in (
+        ([], [None]),
+        ({}, [[]]),
+        ({"row": {"x": 1}}, [[[1]]]),
+    ):
+        require_oneshot_equals("[*.*]", document, expected)
+        assert compile_once_then_search("[*.*]", document) == expected
+
+
 def test_runtime_multiselect_list_and_null_current():
     root = local_ident()
     keep, inner, field, common, bad = (
@@ -852,6 +865,19 @@ def test_json_literal_whitespace_unicode_and_escaped_backtick():
     )
     assert escaped == "foo`bar"
     assert "`" in escaped
+
+
+def test_escaped_backslashes_before_literal_delimiter():
+    field = local_ident()
+    for value in ("\\", local_ident() + "\\", "\\\\"):
+        # FP-05 accepts both JSON strings and their encoded contents.
+        encoded = json.dumps(value)
+        for text in (encoded, encoded[1:-1]):
+            literal = "`" + text + "`"
+            expression = f"{literal}.{{{field}: @}}"
+            require_oneshot_equals(literal, [], value)
+            require_oneshot_equals(expression, [], {field: value})
+            assert compile_once_then_search(expression, []) == {field: value}
 
 
 def test_json_literal_is_independent_of_document():
