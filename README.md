@@ -54,9 +54,7 @@ Four unsuccessful Opus attempts recorded a model switch.
 - The **`cbrun`** harness (recommended)
 - An optional **Harbor** adapter
 
-Model trajectories on the first 43 cases (`case001`–`case043`) and their reference
-solutions, each verified at reward 1.0 against the same hidden tests, are published
-on Hugging Face.
+Hugging Face hosts model trajectories and reference solutions for all 64 cases (`case001`–`case064`). Each reference solution passed its hidden acceptance tests with a reward of 1.0.
 
 ---
 
