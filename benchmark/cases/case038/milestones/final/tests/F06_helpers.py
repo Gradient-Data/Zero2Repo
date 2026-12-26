@@ -6,19 +6,22 @@ from xmlschema.xpath import XMLSchemaProxy
 from F02_helpers import datatype_expression
 
 
-class AcceptanceSchemaProxy(XMLSchemaProxy):
-    """Bind real processor declarations through the public product methods.
+def schema_proxy(schema):
+    # Resolve required product methods during the test, not during collection.
+    class AcceptanceSchemaProxy(XMLSchemaProxy):
+        """Bind real processor declarations through the public product methods.
 
-    Membership, conversion and atomic-type enumeration are supplied by the
-    real processor; parser registration and declaration lookup are exercised
-    through the product's public base implementation.
-    """
-    bind_parser = AbstractSchemaProxy.bind_parser
-    # Exercise the product's public lookup implementations, while the real
-    # processor continues to provide type membership and conversion.
-    get_type = AbstractSchemaProxy.get_type
-    get_element = AbstractSchemaProxy.get_element
-    get_attribute = AbstractSchemaProxy.get_attribute
+        Membership, conversion and atomic-type enumeration are supplied by the
+        real processor; parser registration and declaration lookup are exercised
+        through the product's public base implementation.
+        """
+        bind_parser = AbstractSchemaProxy.bind_parser
+        # Exercise the product's public lookup implementations, while the real
+        # processor continues to provide type membership and conversion.
+        get_type = AbstractSchemaProxy.get_type
+        get_element = AbstractSchemaProxy.get_element
+        get_attribute = AbstractSchemaProxy.get_attribute
+    return AcceptanceSchemaProxy(schema)
 
 
 SCHEMA_NS = 'urn:acceptance:schema'
@@ -60,7 +63,7 @@ def typed_schema(*, version='1.0'):
 
 def schema_value(schema, root, expression, *, parser_class=XPath2Parser,
                  xsd_version=None):
-    proxy = AcceptanceSchemaProxy(schema)
+    proxy = schema_proxy(schema)
     options = dict(namespaces=SCHEMA_NAMESPACES, schema=proxy)
     if xsd_version is not None:
         options['xsd_version'] = xsd_version

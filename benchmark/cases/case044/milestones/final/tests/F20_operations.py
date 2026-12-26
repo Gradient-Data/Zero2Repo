@@ -268,7 +268,7 @@ def test_f20_t07():
         assert c.execute('SET', 'maintain', b'live\x00value') == b'OK'
         assert c.execute('HSET', 'hash', 'f', 'v') == 1
         for operation in ('FLUSHMEMTABLE', 'COMPACT', 'FLUSHBLOCKCACHE'):
-            assert c.execute(operation) == b'OK'
+            assert c.execute(operation, timeout=120) == b'OK'
             assert c.execute('GET', 'maintain') == b'live\x00value'
             assert c.execute('HGET', 'hash', 'f') == b'v'
         for key in ('maintain', 'hash'):

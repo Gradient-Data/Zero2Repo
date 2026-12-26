@@ -15,7 +15,7 @@ _SESSION_RUNTIME = None
 
 
 def prepare_product_runtime(root, wheel_directory):
-    """Build and install this candidate using only the image's offline artifacts."""
+    """Install the product with offline third-party dependencies."""
     from F12_helpers import shared_product_wheel
 
     root.mkdir(parents=True)
@@ -28,9 +28,36 @@ def prepare_product_runtime(root, wheel_directory):
     succeeded(run_cli((sys.executable, "-m", "venv"), (str(runtime),), cwd=root, env=env))
     python = str(runtime / "bin" / "python")
     pip = (python, "-m", "pip")
+    # Make bundled dependencies available to the build backend and CLI.
+    # Never let a previously installed copy satisfy a self-dependency.
+    site = Path(succeeded(run_cli((python,), ("-c",
+        "import sysconfig; print(sysconfig.get_path('purelib'))"),
+        cwd=root, env=env)).stdout.strip())
+    sources = []
+    prepared = os.environ.get("CODING_BENCH_DEPENDENCY_SITE")
+    sites = ([Path(prepared)] if prepared else
+             [cfg.parent / site.relative_to(runtime)
+              for cfg in Path("/app").glob("*/pyvenv.cfg")])
+    if len(sites) > 1:
+        raise RuntimeError("Ambiguous submission: multiple Python environments")
+    for bundled in sites:
+        dependencies = root / f"dependencies-{len(sources)}"
+        dependencies.mkdir()
+        for entry in bundled.iterdir():
+            if entry.name == "velnora" or entry.match("velnora-*.dist-info"):
+                continue
+            (dependencies / entry.name).symlink_to(entry)
+        sources.append(str(dependencies))
+    (site / "bundled.pth").write_text("".join(path + "\n" for path in sources),
+                                      encoding="utf-8")
     declaration = read_toml(Path('/app/pyproject.toml'))
     build_requirements = declaration["build-system"]["requires"]
     if build_requirements:
+        from packaging.requirements import Requirement
+
+        if any(canonicalize_name(Requirement(item).name) == "velnora"
+               for item in build_requirements):
+            raise ValueError("Product cannot be its own build dependency")
         succeeded(run_cli(pip, ("install", "--no-index", *build_requirements),
                           cwd=root, env=env, timeout=120))
     wheel = shared_product_wheel(wheel_directory, python, env)

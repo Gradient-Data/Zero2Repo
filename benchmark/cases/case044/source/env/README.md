@@ -20,3 +20,24 @@ hash field expiration. The archive is downloaded and SHA256-checked during
 installation, not shipped with the environment assets. There is no Alibaba
 Cloud source listed for Redis release archives; the pin uses Redis's official
 release server. Existing build dependency pins and recipe commands are unchanged.
+
+## Statistical judge resources
+
+Use writable local scratch space and loopback networking. Begin with a
+single judge and monitor CPU, write volume, free space and service latency.
+A four-logical-CPU, 16 GiB worker completed the reference suite. Write
+volume depends on the submitted persistence strategy.
+
+Independent statistical populations use bounded server lifetimes to avoid
+accumulating the entire prior write history. Keep each population intact,
+preserve the random stream and retain the original sample sizes and cutoffs.
+A complete run must report all 150 tests.
+
+For independent accuracy trials, provide at least 64 MiB of writable
+container-local tmpfs at /dev/shm. The reference passed all 150 tests
+with this allocation. Start a fresh service between populations once the
+block reaches 1 MiB of requests. The previous 16 MiB block exhausted
+64 MiB of tmpfs in the reference run because service logs and storage
+metadata also consume space. The request threshold does not cap actual
+space usage. Check for ENOSPC before interpreting a failure. Keep the
+normal filesystem for persistence and restart tests.

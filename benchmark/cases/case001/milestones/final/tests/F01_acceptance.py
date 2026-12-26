@@ -10,6 +10,8 @@ feature points.
 
 from __future__ import annotations
 
+import string
+
 from tomlparse import TOMLDecodeError, loads  # noqa: F401 — public string-parse surface
 
 from F01_helpers import (
@@ -182,6 +184,20 @@ def test_bare_digit_key_is_string_not_int():
     assert 1234 not in doc
     assert require_path(doc, "1234") == 1
     assert _is_int(require_path(doc, "1234"))
+
+
+def test_bare_key_ascii_alphabet():
+    key = string.ascii_letters + string.digits + "_-"
+    assert _parse_mapping(f"{key} = 1") == {key: 1}
+
+
+def test_non_ascii_key_characters_require_quotes():
+    stem = runtime_token()
+    # Greek letter, non-ASCII decimal digit, and combining accent.
+    for char in ("\u03bc", "\u0661", "\u0301"):
+        for key in (char, stem + char):
+            assert _parse_mapping(f'"{key}" = 1') == {key: 1}
+            _refuse(f"{key} = 1")
 
 
 def test_hyphen_underscore_bare_keys_distinct():

@@ -1,11 +1,39 @@
 # feature: F18
 """Bounded observations of real scheduling and tty output."""
 import contextlib
+import os
+import select
+import threading
+from concurrent.futures import ThreadPoolExecutor
 import socket
 import time
 import velnora
 from _helpers import deadline
 from F17_helpers import emitted_glyphs, tty_output
+
+
+@contextlib.contextmanager
+def terminal_sink(peer):
+    """Start consuming unobserved frames only after the final screen assertion."""
+    stop = threading.Event()
+
+    def drain():
+        while not stop.is_set():
+            if select.select([peer], [], [], 0.03)[0] and not os.read(peer, 65536):
+                raise RuntimeError("Terminal closed during event processing")
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        pending = []
+
+        def start():
+            pending.append(executor.submit(drain))
+
+        try:
+            yield start
+        finally:
+            stop.set()
+            for task in pending:
+                task.result()
 
 
 def exit_loop(*args):

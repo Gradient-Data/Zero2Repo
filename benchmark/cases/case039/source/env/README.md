@@ -400,3 +400,27 @@ crate). `install.py` verifies both archives by SHA-256 and size and installs
 them under `/usr/local`. Verified: the reference builds offline with
 `cargo build --frozen --release --target wasm32-unknown-unknown --lib
 --no-default-features --features wasm` followed by `wasm-bindgen --target web`.
+
+## Vector judge resources
+
+Use a CPU worker with writable temporary storage for the two verified
+Fashion-MNIST archives, decoded pixels and retrieval output. The reference
+completed the 132-test suite in about six minutes in a four-logical-CPU,
+16 GiB replay. This measurement is specific to the replay host.
+
+The public recall workload uses all 60,000 training vectors, 10,000 queries
+and 784 dimensions. Inspect index construction and the number of completed
+queries separately. A full scan per query evaluates 600 million distances.
+Do not subsample the corpus or infer recall from a partial output file.
+
+An archived implementation that scanned and sorted all rows before
+applying the result limit took about 111 and 113 minutes in two full
+replays on four logical CPUs with 16 GiB. Record CPU contention and the
+judge deadline with each run. The small margin under two hours is specific
+to this implementation and host.
+
+The native workload opens its result file only after the 60,000 individual
+inserts, transaction commit and index construction. A missing file alone
+cannot identify the slow stage. Measure insert throughput before diagnosing
+a slow query. Copying the accumulated table on each insert entails quadratic
+work even before the first nearest-neighbor search.

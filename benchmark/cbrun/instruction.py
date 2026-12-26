@@ -86,9 +86,9 @@ def _environment_notes(*, has_hardware: bool, agent_timeout_sec: float) -> str:
 
 ## Scoring
 
-* After a valid submit, or when the time budget runs out, the hidden acceptance
-  tests run against your final `{WORKSPACE_CONTAINER_PATH}` and give a binary
-  pass/fail reward.
+* Credit requires a valid submit file by the deadline and a pass on every
+  hidden acceptance test. An unsubmitted workspace at the deadline receives
+  zero credit even if all diagnostic tests pass.
 """
 
 

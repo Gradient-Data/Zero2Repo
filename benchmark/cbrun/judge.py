@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .docker_env import Container, _shq, full_output
 from .images import _agent_user_snippet
-from .workspace import record_workspace
+from .workspace import record_workspace, require_app_directory
 
 __all__ = [
     "JudgeOutcome",
@@ -94,10 +94,14 @@ def validate_judge_report(report: dict | None) -> tuple[float, str | None]:
         return 0.0, "invalid non-binary reward in judge report"
     if not isinstance(final, dict) or final.get("counts_parsed") is not True or not final.get("total_count"):
         return 0.0, "judge report has no verified test counts"
-    if reward == 1.0 and (
-        final.get("failed_count", 0) or final.get("error_count", 0) or not final.get("passed_count")
-    ):
-        return 0.0, "passing reward contradicts test counts"
+    counts = [final.get(k) for k in ("passed_count", "failed_count", "error_count", "total_count")]
+    if any(type(value) is not int or value < 0 for value in counts):
+        return 0.0, "judge report has invalid test counts"
+    passed, failed, errors, total = counts
+    if passed + failed + errors != total or final.get("skipped_count"):
+        return 0.0, "judge report has inconsistent test counts"
+    if bool(reward) != (passed == total):
+        return 0.0, "reward contradicts test counts"
     return reward, None
 
 
@@ -119,10 +123,9 @@ def export_app(container: Container, dest: Path) -> Path:
 
 def import_app(container: Container, host_app: Path) -> None:
     """Copy a host ``/app`` tree into *container* at ``/app``."""
-    container.exec(f"mkdir -p {CONTAINER_APP}")
     host_app = Path(host_app)
-    if not host_app.is_dir():
-        return
+    require_app_directory(host_app)
+    container.exec(f"mkdir -p {CONTAINER_APP}")
     for child in sorted(host_app.iterdir()):
         container.cp_to(child, f"{CONTAINER_APP}/")
     container.exec(f"chmod -R a+rX {CONTAINER_APP}")
@@ -309,7 +312,9 @@ def run_judge(
     if not LAUNCHER_SRC.is_file():
         raise RuntimeError(f"pytest_launcher.py not found at {LAUNCHER_SRC}")
 
-    container.exec(f"rm -rf {CONTAINER_TESTS_FINAL} && mkdir -p {CONTAINER_TESTS_FINAL}")
+    setup = container.exec(f"rm -rf {CONTAINER_TESTS_FINAL} && mkdir -p {CONTAINER_TESTS_FINAL}")
+    if setup.exit_code != 0:
+        raise RuntimeError(f"judge directory setup failed (exit {setup.exit_code}): {setup.tail}")
     for child in sorted(Path(tests_final_dir).iterdir()):
         container.cp_to(child, f"{CONTAINER_TESTS_FINAL}/")
 
@@ -318,7 +323,9 @@ def run_judge(
     container.cp_to(TEST_COUNTS_SRC, "/tests/test_counts.py")
     container.cp_to(LAUNCHER_SRC, CONTAINER_LAUNCHER_PATH)
     ban_env = _import_ban_env(denylist)
-    container.exec(f"mkdir -p {CONTAINER_VERIFIER_DIR}")
+    setup = container.exec(f"mkdir -p {CONTAINER_VERIFIER_DIR}")
+    if setup.exit_code != 0:
+        raise RuntimeError(f"judge directory setup failed (exit {setup.exit_code}): {setup.tail}")
     _ensure_pytest_user(container)
 
     env = {

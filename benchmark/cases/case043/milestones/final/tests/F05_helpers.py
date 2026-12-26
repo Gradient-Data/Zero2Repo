@@ -91,7 +91,7 @@ fn f5Run(data:[]const u8,mode:c_int,argc:usize,argv:[*][*:0]u8) !void {
     while(pos<argc) {
         if(pos>4) _=printf(",");
         f5Op(&inst,argc,argv,&pos) catch |err| {
-            switch(err) {
+            switch(@as(anyerror, err)) {
                 error.AdapterArguments,error.AdapterType,error.AdapterOperation,
                 error.MissingMemory,error.MissingGlobal,error.MissingTable,
                 error.InvalidCharacter,error.Overflow => return err,

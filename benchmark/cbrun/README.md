@@ -19,7 +19,14 @@ benchmark asset, never an agent output.
   never becomes a single `execve` argument (Linux `MAX_ARG_STRLEN` is 128KiB).
 * **Output** the agent produces: the implementation in `/app`. When the case
   has a `build_command`, leave the outputs that command would produce; the
-  judge does not rebuild.
+  judge will not replace a missing product. Only third-party dependencies
+  are eligible for offline preparation. A package cannot supply itself as a
+  build prerequisite. All case denylists and installation checks still apply.
+  For the shared pytest launcher, ship one compatible Python virtual environment
+  directly under `/app` or provide `requirements.txt` and `wheelhouse/` there.
+  The launcher loads pytest before adding dependency paths. It does not activate
+  the submitted interpreter or run its startup hooks. Native clients can use
+  dependencies rebuilt from a frozen lockfile while linking the submitted library.
 * **Scoring**: after a valid submit file is present, the runner copies only
   `/app` into a fresh judge container and injects the hidden suite. The judge
   does **not** execute `install_command` or `build_command`. Reward is 1
@@ -94,7 +101,9 @@ count as a scored fail.
 The solve terminal status is recorded as one of:
 
 * `completed` — valid submit file and the CLI exited 0.
-* `timeout` — the wall clock was hit; the workspace is still judged.
+* `timeout` — the wall clock was hit. The judge still evaluates the workspace.
+  Without a valid submission at the deadline, the trial earns zero even if
+  the diagnostic report passes. A judge timeout has no complete test score.
 * `error` — stall-killed, a non-zero CLI exit, setup failure, or no submit.
 
 ## Built-in backends
@@ -280,7 +289,8 @@ whole prompt into one argv slot and fails once it exceeds 128KiB.
   specifier; a token ending in `::` (or `\` in PHP) also matches any use of
   that namespace in C-family, Rust, PHP and Ruby code. Prose and data files
   (Markdown, JSON, YAML, TOML) cannot load code and are not scanned. If found,
-  the agent gets one fix retry (`--denylist-fix-retries`, default 1) and must
+  or if the submission contains a prohibited distribution, the agent receives
+  a warning naming the dependency and gets one fix retry (`--denylist-fix-retries`, default 1) and must
   write the submit file again; if violations remain, the trial scores
   `reward=0` without judging. `rejudge` (and therefore
   `run_controls`) applies the same scan to the host workspace before it
@@ -418,7 +428,21 @@ base images and hidden test downloads are separate.
 
 `cbrun --all` (with or without `--build-images`) always uses this. A run on
 selected cases (`--case`) uses it with `--supply` and otherwise downloads
-directly, as before.
+directly. A new checkout includes the manifest and case recipes. The supply
+locks are generated locally. For a full Codex run, start from the benchmark
+directory with Docker running and the store directory writable. Recording
+performs real downloads and builds for all cases.
+
+```bash
+export CBRUN_STORE_DIR="$HOME/.cache/cbrun/store"
+python -m cbrun.supply lock base
+for manifest in cases/*/source/manifest.json; do
+  case_dir=${manifest%/source/manifest.json}
+  python -m cbrun.supply lock case "${case_dir##*/}" || break
+done
+python -m cbrun.supply lock harness codex
+python -m cbrun.case_checks
+```
 
 Rule: a file is fetched from the internet once per host and kept in a local
 store; installing it into any number of containers reads that copy. When
@@ -533,10 +557,7 @@ cbrun --case case001 \
   --backend codex --backend opencode --backend claude-code --backend cursor \
   --model openai/gpt-5.5
 
-# Custom agent spec
-cbrun --case case001 --agent-spec ./agents/echo.json --model dummy/model
-
-# Every case under the cases root
+# Every case after recording supply locks
 cbrun --all --backend codex --model openai/gpt-5.5
 ```
 
@@ -550,7 +571,7 @@ Each trial records reproducibility metadata: agent spec name/hash, resolved mode
 version when available, `reasoning_effort`, judge/agent timeouts, `host_arch`,
 `emulated`, `test_count`, `failed_tests`, and `infra_signals`.
 
-`run_valid` is false only when there is **no** valid submit **and** the tail
+`run_valid` can be false for missing judge reports, reference count mismatches, or when there is **no** valid submit **and** the tail
 of `agent.log` shows a terminating infra signal (`invalid_api_key` /
 `Unauthorized` / `HTTP 401`, `exceeded retry limit`, `ECONNREFUSED`).
 `content_filter` is counted but a recovered submit stays valid. Invalid
@@ -582,7 +603,7 @@ build. An explicit `--image` uses that image as supplied.
 Asset and control checks:
 
 ```bash
-python -m cbrun.case_checks                 # 11 cases; errors fail, warnings do not
+python -m cbrun.case_checks                 # checks all cases and local supply locks
 python -m cbrun.rejudge --case case001 --workspace … --out …
 ```
 
@@ -654,9 +675,9 @@ bare Harbor run of a substrate case reports `substrates_missing`.
 3. Inject the instruction; **setup** agent auth/config; **chown** `/app` (+ HOME
    for non-root agents); run the agent in `/app` under the wall clock + stall
    watchdog, tee'ing output to `agent.log`.
-4. After the CLI stops, require a valid `/logs/agent/submit`; otherwise mark
-   the attempt failed and skip hidden tests. Ensure no agent process lingers.
-5. When submit is valid and denylist is clean: re-inject hidden tests + a
+4. Record submission status when the CLI stops. Skip hidden tests on an
+   early exit without a submission. Keep deadline snapshots for diagnostics.
+5. After a submission or a solve timeout with a clean scan, inject hidden tests and a
    synthesized `/task.toml`, run the shared `final_judge.py` as root, parse
    the binary reward (distinguishing `judge_error`).
 
@@ -691,3 +712,32 @@ original submission validity or timeout status.
 
 Your credentials, no source edits: [`../local_agents/README.md`](../local_agents/README.md).
 Copy `*.env.example`, then run `./local_agents/run_smoke.sh`.
+
+### Verifying scores before publication
+
+For a verified run, add `--reference-root /absolute/path/to/built-references`.
+Each child directory is named after the case and contains the **built**
+reference workspace, with its executable permissions and runtime assets intact.
+Prepare references separately from agent workspaces. They are not included in
+the public case inputs. The runner checks the reference and an empty workspace
+before starting the agent on each image. A failed check stops that trial.
+The candidate must execute the same number of tests as the reference.
+
+Use `verified_reward` and `aggregate.verified_reward_mean` for review.
+A null value blocks publication. Check the planned trial roster against the
+summary before publishing. The ordinary reward is a raw runner outcome.
+The valid-only means are diagnostics on subsets. A completed judge may report
+setup errors. Inspect the original report and logs, preserve the original
+submission, and rejudge it after independently validating the environment.
+Test errors, unverified runs and missing observations do not establish a model
+failure. Even an assertion failure needs a check against the public contract.
+
+The runner flags every raw zero for review, including failures with complete
+test counts. An empty workspace, an interrupted solve, an absent dependency
+or a failing fixture can all produce a zero. Keep the original score and
+record the adjudication separately. Identify the original workspace digest,
+test and image versions, public requirement, failing input, expected and
+observed behavior, and the responsible submitted code. Check the reference
+under the same conditions. Repair evaluation defects and repeat the affected
+tests on the original submission before using the result. Keep unresolved
+trials in the roster and withhold the aggregate until all are accounted for.

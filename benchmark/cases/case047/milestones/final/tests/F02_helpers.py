@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from _helpers import cargo_build, product_directory, run_command, rust_project
+from _helpers import cargo_build, rust_library_directory, run_command, rust_project
 
 
 F02_STORAGE = r'''
@@ -291,7 +291,7 @@ def f02_project(files, *, no_std=False, features=(), panic="abort"):
     if cargo is None:
         raise RuntimeError("Cargo is required")
     selected = (["experimental-api-5"] if no_std else []) + list(features)
-    dependency = {"path": str(product_directory()), "default-features": not no_std, "features": selected}
+    dependency = {"path": str(rust_library_directory()), "default-features": not no_std, "features": selected}
     # JSON values are also TOML inline-table values, except object separators.
     dep = ', '.join(f'{key} = {json.dumps(value)}' for key, value in dependency.items())
     manifest = ('[package]\nname = "f02_storage_caller"\nversion = "0.0.0"\nedition = "2024"\n'

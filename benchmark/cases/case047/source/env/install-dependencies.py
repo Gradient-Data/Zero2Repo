@@ -44,6 +44,8 @@ def registry_records(package):
     matches = [record for record in records if record['vers'] == package['version'] and record['cksum'] == package['checksum']]
     if len(matches) != 1 or ('name' in package and matches[0]['name'] != package['name']):
         raise RuntimeError(f'Pinned registry record missing or ambiguous for {package}')
+    if package["archive"] and matches[0]["yanked"] is not False:
+        raise RuntimeError(f'Pinned archive is yanked: {matches[0]["name"]} {matches[0]["vers"]}')
     return matches[0]
 
 

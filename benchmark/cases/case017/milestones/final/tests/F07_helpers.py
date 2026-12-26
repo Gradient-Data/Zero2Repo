@@ -10,7 +10,7 @@ stayed", or "the allocator refused so the call counts as success".
 from __future__ import annotations
 
 import secrets
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterator, Mapping, Sequence
 
 from F01_helpers import (
     PUBLIC_U64_SAMPLES,
@@ -305,25 +305,19 @@ def spread_3000_f07() -> tuple[list[int], int, list[int]]:
     return left, survivor, right_only
 
 
-def difference_high_prefix_f07() -> tuple[list[int], list[int], list[int]]:
-    """A left set with a high prefix to empty and values to keep.
+def difference_high_prefix_f07() -> Iterator[tuple[list[int], list[int], list[int]]]:
+    """Empty each relative position among three distinct nonzero prefixes.
 
-    Returns ``(left, right, kept)``. *right* holds exactly the values that
-    must disappear. Those values share one prefix at or above 2^16.
+    Only prefix zero is exempt from reclamation, even when the first
+    occupied prefix is nonzero. Keep all generated values unpublished.
     """
-    drop_prefix = _fresh_prefix(set())
-    keep_a = _one_per_prefix(2, set(), above=1 << 32)
-    blocked = {drop_prefix} | {value >> 16 for value in keep_a}
-    drop = [_value_on_prefix(drop_prefix, set(keep_a)) for _ in range(3)]
-    if len(set(drop)) != 3:
-        raise HarnessError("difference drop values collided")
-    if any((value >> 16) < 1 for value in drop):
-        raise HarnessError("difference drop prefix is below 2^16")
-    if set(drop) & set(keep_a):
-        raise HarnessError("difference drop overlaps the kept values")
-    _ = blocked
-    left = keep_a + drop
-    return left, drop, keep_a
+    values = sorted(_one_per_prefix(3, set(), above=1 << 32))
+    for i, value in enumerate(values):
+        kept = values[:i] + values[i + 1:]
+        drop = [value]
+        while len(drop) < 3:
+            drop.append(_value_on_prefix(value >> 16, set(kept + drop)))
+        yield kept + drop, drop, kept
 
 
 def low_prefix_arm_f07() -> tuple[list[int], list[int], list[int]]:

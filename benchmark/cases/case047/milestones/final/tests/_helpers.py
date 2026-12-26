@@ -28,7 +28,7 @@ import time as _time
 
 __all__ = [
     "HelperError", "CommandResult", "CargoResult", "ManagedProcess",
-    "product_directory", "temporary_directory", "rust_project",
+    "product_directory", "rust_library_directory", "temporary_directory", "rust_project",
     "parse_json", "parse_json_lines", "run_command", "run_python",
     "start_process", "cargo_build",
 ]
@@ -75,6 +75,26 @@ def _argv(command):
     if not arguments:
         raise ValueError("command must not be empty")
     return arguments
+
+
+def rust_library_directory():
+    """Resolve the public Rust package in a single package or a Cargo workspace."""
+    result = run_command(("cargo", "metadata", "--offline", "--no-deps",
+                          "--format-version", "1", "--manifest-path",
+                          str(product_directory() / "Cargo.toml")))
+    assert result.returncode == 0, result.stderr
+    metadata = _json.loads(result.stdout)
+    members = set(metadata["workspace_members"])
+    libraries = [
+        _Path(package["manifest_path"]).resolve().parent
+        for package in metadata["packages"]
+        if package["id"] in members and package["name"] == "velnora"
+        and any(target["name"] == "velnora" and {"lib", "rlib"}.intersection(target["crate_types"])
+                for target in package["targets"])
+    ]
+    assert len(libraries) == 1, libraries
+    assert libraries[0].is_relative_to(product_directory()), libraries
+    return libraries[0]
 
 
 def product_directory():

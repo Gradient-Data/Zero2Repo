@@ -158,14 +158,18 @@ def build_contract_notes(
     workdir: str = ".",
     test_env: dict[str, str] | None = None,
 ) -> str:
-    """Tell the agent how the judge locates build outputs. Judge never builds."""
+    """Tell the agent how the judge locates build outputs. The judge may prepare dependencies offline."""
     cmd = (build_command or "").strip()
     wd = (workdir or ".").strip() or "."
     header = (
         "## Build contract\n\n"
-        "* The judge does **not** run any install or build step for you. "
-        "The hidden acceptance tests run against your final `/app` exactly as "
-        "you leave it.\n"
+        "* The judge does **not** run any install or build command to replace missing product outputs. "
+        "Keep allowed third-party dependencies in `/app` or supply an offline "
+        "dependency declaration and its artifacts. A product cannot depend "
+        "on itself to build. The judge can prepare dependencies offline and "
+        "still checks installation when required.\n"
+        "* For Python, ship one compatible virtual environment directly under "
+        "`/app` or provide `requirements.txt` with a local `wheelhouse/`.\n"
     )
     launch = _launch_notes(test_env)
     if _is_noop_build(cmd):

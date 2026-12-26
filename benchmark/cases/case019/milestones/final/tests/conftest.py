@@ -15,7 +15,8 @@ _PROJECT = Path('/app')
 def _outside_project(entry):
     # A launcher may expose an earlier build below the mounted project. Keeping
     # it alongside this installation duplicates distribution entry points.
-    return not Path(entry).resolve().is_relative_to(_PROJECT)
+    prepared = os.environ.get('CODING_BENCH_DEPENDENCY_SITE')
+    return entry != prepared and not Path(entry).resolve().is_relative_to(_PROJECT)
 
 
 def pytest_configure(config):
@@ -63,12 +64,33 @@ def pytest_configure(config):
                 result.stdout.decode('utf-8', errors='backslashreplace'),
                 result.stderr.decode('utf-8', errors='backslashreplace')))
 
+    # Keep the installed product authoritative, but expose its bundled
+    # dependencies without registering the product entry points twice.
+    dependencies = target.parent / 'dependencies'
+    dependencies.mkdir()
+    sites = [_PROJECT / '.build']
+    prepared = os.environ.get('CODING_BENCH_DEPENDENCY_SITE')
+    if prepared:
+        sites.append(Path(prepared))
+    else:
+        version = f'python{sys.version_info.major}.{sys.version_info.minor}'
+        sites.extend(cfg.parent / 'lib' / version / 'site-packages'
+                     for cfg in _PROJECT.glob('*/pyvenv.cfg'))
+    for site in sites:
+        if not site.is_dir():
+            continue
+        for entry in site.iterdir():
+            if (entry.name in {'bin', '__pycache__'} or entry.match('talvo-*.dist-info')
+                    or (target / entry.name).exists() or (dependencies / entry.name).exists()):
+                continue
+            (dependencies / entry.name).symlink_to(entry)
+
     # Use the generated package, resources and distribution registrations in
     # collection and fresh Python/CLI/Sphinx processes.
-    sys.path[:] = [str(target), *filter(_outside_project, sys.path)]
+    sys.path[:] = [str(target), str(dependencies), *filter(_outside_project, sys.path)]
     os.environ['PATH'] = os.pathsep.join(
         (str(target / 'bin'), os.environ['PATH']))
     os.environ['PYTHONPATH'] = os.pathsep.join(
-        (str(target), *(entry for entry in
+        (str(target), str(dependencies), *(entry for entry in
                        os.environ.get('PYTHONPATH', '').split(os.pathsep)
                        if entry and _outside_project(entry))))

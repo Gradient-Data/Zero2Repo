@@ -15,8 +15,8 @@ from _helpers import (ManagedProcess, RespClient, RespError, Workspace,
 
 class Server:
     """An isolated foreground server; no implicit authentication or data changes."""
-    def __init__(self, settings=None, *, config=True, overrides=None):
-        self.workspace = Workspace(prefix="f01-")
+    def __init__(self, settings=None, *, config=True, overrides=None, workspace_parent=None):
+        self.workspace = Workspace(prefix="f01-", parent=workspace_parent)
         self.root = self.workspace.root
         with reserve_tcp_port() as reservation:
             self.port = reservation.getsockname()[1]
@@ -56,7 +56,7 @@ class Server:
                     local.settimeout(min(1, max(.001, deadline - time.monotonic())))
                     local.connect(str(self.settings["unixsocket"]))
             return True
-        self.process.wait_ready(probe, timeout=20)
+        self.process.wait_ready(probe, timeout=120)
         return self
 
     def __enter__(self):

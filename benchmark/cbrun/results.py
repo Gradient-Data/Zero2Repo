@@ -51,6 +51,8 @@ class TrialResult:
     platform: str | None = None
     test_files: dict[str, str] = field(default_factory=dict)
     test_count: int | None = None
+    test_errors: int | None = None
+    reference_verified: bool = False
     failed_tests: list[str] = field(default_factory=list)
     artifact_errors: list[str] = field(default_factory=list)
     provenance: dict = field(default_factory=dict)
@@ -76,9 +78,33 @@ class TrialResult:
     # Full-suite runs only: the solve went through the supply proxy; lists the
     # requests it refused (code hosts) and TLS handshakes clients rejected.
     supply_proxy: dict = field(default_factory=dict)
+    # Captured when the solve ends, before any diagnostic replay.
+    submitted: bool | None = None
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        return {**asdict(self), "score_status": self.score_status,
+                "verified_reward": self.reward if self.score_status == "verified" else None}
+
+    @property
+    def score_status(self) -> str:
+        """Separate raw reward from results eligible for release."""
+        if not self.run_valid or self.judge_error or self.artifact_errors or self.error:
+            return "invalid"
+        if self.emulated is not False or self.needs_review or self.test_errors:
+            return "review"
+        if not self.reference_verified or self.test_errors is None or not self.test_count:
+            return "unverified"
+        if self.reward not in (0.0, 1.0) or self.judge_exit_code != 0 or self.setup_ok is not True:
+            return "invalid"
+        if self.terminal_status not in ("completed", "timeout"):
+            return "invalid"
+        # A failed assertion can originate in a fixture or a missing artifact.
+        # The runner cannot certify causal attribution from counts alone.
+        if self.reward == 0:
+            return "review"
+        if self.reward == 1 and self.failed_tests:
+            return "invalid"
+        return "verified"
 
     @property
     def passed(self) -> bool:
@@ -107,17 +133,22 @@ def _aggregate(results: list[TrialResult]) -> dict:
         by_status[status.value] = sum(1 for r in results if r.terminal_status == status.value)
     judge_errors = sum(1 for r in results if r.judge_error)
     invalid = [r for r in results if not r.run_valid]
-    all_valid = [r for r in results if r.run_valid]
+    all_valid = [r for r in results if r.run_valid and not r.judge_error
+                 and not r.test_errors and not r.artifact_errors and not r.error]
+    verified = [r for r in results if r.score_status == "verified"]
     native_valid = [r for r in all_valid if not r.emulated]
     return {
         "total": total,
+        "verified_trials": len(verified),
+        "verified_reward_mean": sum(r.reward for r in verified) / total
+        if total and len(verified) == total else None,
         "passed": passed,
-        "reward_mean": (sum(r.reward for r in results) / total) if total else 0.0,
+        "reward_mean": (sum(r.reward for r in results) / total) if total and len(all_valid) == total else None,
         "reward_mean_valid": (
-            (sum(r.reward for r in native_valid) / len(native_valid)) if native_valid else 0.0
+            (sum(r.reward for r in native_valid) / len(native_valid)) if native_valid else None
         ),
         "reward_mean_all_valid": (
-            (sum(r.reward for r in all_valid) / len(all_valid)) if all_valid else 0.0
+            (sum(r.reward for r in all_valid) / len(all_valid)) if all_valid else None
         ),
         "terminal_status": by_status,
         "judge_errors": judge_errors,
@@ -186,11 +217,14 @@ def format_reward_matrix(results: list[TrialResult]) -> str:
                 if not r.run_valid:
                     signal = (r.invalid_reason or "infra").split(":", 1)[-1]
                     token = f"INFRA({signal})"
+                elif r.test_errors:
+                    token = f"REVIEW({r.test_errors} errors)"
                 elif r.judge_error:
                     token = "JUDGE_ERR"
+                elif not r.passed:
+                    token = f"REVIEW(raw FAIL, {r.terminal_status})"
                 else:
-                    mark = "PASS" if r.passed else "FAIL"
-                    token = f"{mark}({r.terminal_status})"
+                    token = f"PASS({r.terminal_status})"
             if r is not None and r.needs_review:
                 token += "*REVIEW"
             row.append(token.ljust(col_w))

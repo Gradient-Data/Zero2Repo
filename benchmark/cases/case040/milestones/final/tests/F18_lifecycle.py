@@ -11,7 +11,7 @@ import pytest
 import velnora
 from _helpers import deadline, run_process, environment, capture_call
 from F17_helpers import tty_screen, tty_resize, tty_output, VTModel
-from F18_helpers import exit_loop, run_to, watch_lifecycle, terminal_letters, socket_pair, ApplicationDriver, terminal_mouse_modes
+from F18_helpers import terminal_sink, exit_loop, run_to, watch_lifecycle, terminal_letters, socket_pair, ApplicationDriver, terminal_mouse_modes
 
 
 def test_select_scheduling_and_callback_failures():
@@ -177,7 +177,7 @@ def test_exit_error_and_temporary_terminal_handoff():
             app = velnora.MainLoop(velnora.Filler(velnora.Text('Before'), valign='top'),
                                  screen=screen, unhandled_input=seen.append)
             driver = ApplicationDriver(app)
-            with socket_pair() as (reader, writer):
+            with socket_pair() as (reader, writer), terminal_sink(peer) as drain_output:
                 reader.settimeout(1)
                 app.watch_file(reader.fileno(), lambda: seen.append(reader.recv(1)))
                 def handoff(loop, data):
@@ -232,6 +232,7 @@ def test_exit_error_and_temporary_terminal_handoff():
                     vt.feed(tty_output(peer))
                     assert vt.find('Returned') == (0, 0)
                     assert all('other' not in vt.text(row) for row in range(26))
+                    drain_output()
                     os.write(peer, b'y\x1b[<0;3;2M')
                     driver.alarm(0.08, finish)
                 def finish(loop, data):

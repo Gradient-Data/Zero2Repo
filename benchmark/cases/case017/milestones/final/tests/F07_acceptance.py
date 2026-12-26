@@ -569,7 +569,11 @@ def test_inplace_intersection_of_3000_keeps_length_until_cleanup_then_shortens()
 
 
 def test_inplace_difference_keeps_emitted_length_until_cleanup():
-    left, right, kept = difference_high_prefix_f07()
+    for left, right, kept in difference_high_prefix_f07():
+        _check_difference_cleanup(left, right, kept)
+
+
+def _check_difference_cleanup(left: list[int], right: list[int], kept: list[int]) -> None:
     report = run_f07_probe(
         r"""
     const l_ins = [_]u64{ __L_INS__ };

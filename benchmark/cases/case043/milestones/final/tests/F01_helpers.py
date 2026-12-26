@@ -52,7 +52,8 @@ pub export fn f01_zig_probe(ptr: [*]const u8, len: usize) c_int {
     var engine = zw.Engine.init(std.heap.c_allocator, .{}) catch |err| return f01_error("Engine.init", @errorName(err));
     defer engine.deinit();
     var module = engine.compile(ptr[0..len]) catch |err| {
-        switch (err) {
+        // Keep the unexpected-error branch valid for narrower inferred error sets.
+        switch (@as(anyerror, err)) {
             error.ParseFailed, error.ValidateFailed => {
                 _ = printf("{\"loaded\":false,\"error\":\"%s\"}", @as([*:0]const u8, @errorName(err)));
                 return 0;

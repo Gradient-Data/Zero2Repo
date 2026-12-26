@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import os
 import json
+import subprocess
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -187,6 +189,34 @@ class ExecutionAudit:
                 "reports": self.reports, "issues": self.issues}
 
 
+def _dependency_site(workspace: Path, scratch: Path) -> Path | None:
+    """Expose one compatible environment or resolve a bundled wheelhouse offline."""
+    version = f"python{sys.version_info.major}.{sys.version_info.minor}"
+    sites = [cfg.parent / "lib" / version / "site-packages"
+             for cfg in sorted(workspace.glob("*/pyvenv.cfg")) if cfg.is_file()]
+    wheels = workspace / "wheelhouse"
+    requirements = workspace / "requirements.txt"
+    if len(sites) > 1:
+        raise RuntimeError("Ambiguous submission: multiple Python environments")
+    if sites:
+        site = sites[0]
+        if not site.is_dir() or not _under_workspace(site, workspace):
+            raise RuntimeError(f"Missing or incompatible submission environment: {site}")
+        return site
+    if wheels.is_dir() and requirements.is_file():
+        if not all(_under_workspace(p, workspace) for p in (wheels, requirements)):
+            raise RuntimeError("Offline dependencies must be inside the submission")
+        target = scratch / "site"
+        subprocess.run(
+            [sys.executable, "-I", "-m", "pip", "--isolated", "install",
+             "--no-index", "--no-cache-dir", "--only-binary=:all:",
+             "--find-links", str(wheels), "--target", str(target),
+             "-r", str(requirements)], cwd=workspace, check=True,
+        )
+        return target
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     workspace = Path(os.environ.get("CODING_BENCH_WORKSPACE", "/app"))
     tests_final = Path(os.environ.get("CODING_BENCH_TESTS_FINAL", "/tests/final"))
@@ -202,10 +232,6 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
 
-    for raw in os.environ.get("CODING_BENCH_PRODUCT_PATHS", "").split(":"):
-        if raw:
-            sys.path.insert(0, raw)
-
     # `runuser` resets PATH from login.defs, so the judge's node shim dir is
     # re-applied here, inside the process that spawns the hidden tests.
     shim_dir = os.environ.get("CODING_BENCH_NODE_SHIM_DIR", "").strip()
@@ -216,6 +242,19 @@ def main(argv: list[str] | None = None) -> int:
 
     _install_import_ban(workspace)
     _install_side_effect_ban(workspace)
+
+    # Load pytest and install policy hooks before adding candidate paths.
+    # Do not run the candidate interpreter, startup hooks or pytest plugins.
+    scratch = tempfile.TemporaryDirectory(prefix="submission-deps-")
+    site = _dependency_site(workspace, Path(scratch.name))
+    os.environ.pop("CODING_BENCH_DEPENDENCY_SITE", None)
+    if site is not None:
+        os.environ["CODING_BENCH_DEPENDENCY_SITE"] = str(site)
+        sys.path.append(str(site))
+        os.environ["PYTHONPATH"] = str(site)
+    for raw in os.environ.get("CODING_BENCH_PRODUCT_PATHS", "").split(":"):
+        if raw:
+            sys.path.insert(0, raw)
 
     os.environ["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     cache = Path("/tmp/cb-pytest-cache")
