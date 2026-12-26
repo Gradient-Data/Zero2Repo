@@ -22,27 +22,30 @@ workspace. Credit requires a valid submission by the deadline and a complete pas
 
 ## Zero2Repo v1 results
 
-Nine model and agent configurations made three attempts per task. **305 of 1,728 attempts passed.**
+Nine model and agent configurations made three attempts per task. **294 of 1,728 attempts passed.**
+All attempts used the final public requirements and interface contracts for their tasks.
 Together, the configurations solved 24 of 64 tasks, including five of the 21 new tasks.
 GPT-6.3 Astra solved 22 of those 24. **40 tasks** saw no passes in 27 attempts each.
 
 | Model | Agent | Pass@1 | Pass@3 | All three |
 |---|---|---:|---:|---:|
 | GPT-6.3 Astra | Codex | 30.2% | 22/64 | 17/64 |
-| GPT-6 Astra | Codex | 26.0% | 20/64 | 14/64 |
-| GPT-6.1 Sol | Codex | 25.5% | 20/64 | 13/64 |
+| GPT-6 Astra | Codex | 25.5% | 20/64 | 13/64 |
+| GPT-6.1 Sol | Codex | 24.0% | 19/64 | 12/64 |
 | Opus 5.5 | Claude Code | 23.4% | 20/64 | 11/64 |
 | Sonnet 5.5 | Claude Code | 17.7% | 13/64 | 9/64 |
-| DeepSeek 1214 | Claude Code | 11.5% | 10/64 | 5/64 |
-| Kimi K3.1 Pro | Claude Code | 10.4% | 8/64 | 6/64 |
-| DeepSeek 1017 | Claude Code | 9.9% | 7/64 | 5/64 |
+| Kimi K3.1 Pro | Claude Code | 9.9% | 7/64 | 6/64 |
+| DeepSeek 1214 | Claude Code | 9.4% | 9/64 | 3/64 |
+| DeepSeek 1017 | Claude Code | 8.9% | 7/64 | 4/64 |
 | Qwen 3.8 Max | Claude Code | 4.2% | 5/64 | 0/64 |
 
 **Pass@1** is the share of 192 attempts that passed for each configuration.
 **Pass@3** counts tasks solved at least once. **All three** counts tasks solved on every attempt.
 
-The [interactive leaderboard](https://zero2repo.ai/#leaderboard) includes confidence intervals
-and a task-by-task breakdown. Deadline snapshots without a valid submission earn zero even if every test passes.
+We added four checks to cases 001 and 011 and reran the tests on the saved workspaces.
+Eleven previously passing attempts failed the new checks. The public specifications did not change.
+
+Deadline snapshots without a valid submission earn zero even if every test passes.
 Four unsuccessful Opus attempts recorded a model switch.
 
 <p align="center">
@@ -60,9 +63,7 @@ Four unsuccessful Opus attempts recorded a model switch.
 - The **`cbrun`** harness (recommended)
 - An optional **Harbor** adapter
 
-Model trajectories on the first 43 cases (`case001`–`case043`) and their reference
-solutions, each verified at reward 1.0 against the same hidden tests, are published
-on Hugging Face.
+Hugging Face hosts model trajectories and reference solutions for all 64 cases.
 
 ---
 
